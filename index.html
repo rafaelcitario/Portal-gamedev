@@ -409,57 +409,213 @@ label.check{display:flex;gap:10px;align-items:flex-start;background:var(--card);
 .readerbox .close{background:var(--card2);color:var(--text);border:1px solid var(--line)}
 footer{max-width:1120px;margin:auto;padding:18px 18px 40px;color:var(--muted);border-top:1px solid var(--line);font-size:13px;line-height:1.7}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ===== Design Lovable aprovado (2026-12-19): header branco, fundo azul
+   blueprint, painéis brancos arredondados, conteúdo real da API ===== */
+:root{--blue:#1450b4;--blue2:#0d3f8f;--navy:#0d2a52;--ink:#17365e;--mut:#5b7290;--line2:#d7e6fa;--soft:#f4f8ff}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+ background-color:#1553b8;
+ background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+ background-size:140px 140px,140px 140px,28px 28px,28px 28px}
+::selection{background:var(--blue);color:#fff}
+a{color:var(--blue)}
+header.sitehead{position:sticky;top:0;z-index:60;background:#fff;box-shadow:0 6px 24px rgba(6,32,74,.18);padding:0}
+.topbar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 18px 8px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.logomark{width:42px;height:42px;flex:0 0 auto;border-radius:12px;background:var(--blue);display:grid;place-items:center}
+.brand b{font-size:21px;letter-spacing:-.02em;color:var(--blue);line-height:1.05;display:block}
+.brand small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:2px}
+.topactions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.searchbtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);background:var(--soft);color:var(--blue);font-size:19px;cursor:pointer}
+.searchbtn:hover{border-color:var(--blue)}
+nav#nav{max-width:1180px;margin:auto;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 18px 10px;background:#fff;border:0;box-shadow:none;scrollbar-width:none;position:static}
+nav#nav::-webkit-scrollbar{display:none}
+nav#nav button{flex:0 0 auto;background:transparent;color:var(--blue);border:0;border-radius:999px;padding:8px 10px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+nav#nav button:hover{background:var(--soft)}
+nav#nav button.active{background:var(--blue);color:#fff;font-weight:800}
+.searchpanel{display:none;max-width:1180px;margin:auto;padding:0 18px 12px;position:relative}
+.searchpanel.open{display:block}
+.searchpanel input{width:100%;height:46px;border:1.5px solid var(--line2);border-radius:12px;padding:0 15px;font-size:16px;color:var(--navy);background:var(--soft);margin:0}
+.searchpanel input:focus{outline:none;border-color:var(--blue);background:#fff}
+.searchresults{position:absolute;left:18px;right:18px;top:52px;background:#fff;border:1px solid var(--line2);border-radius:14px;box-shadow:0 18px 44px rgba(6,32,74,.28);overflow:hidden;z-index:70}
+.searchresults:empty{display:none}
+.searchresults button{display:flex;width:100%;gap:10px;align-items:baseline;text-align:left;background:#fff;border:0;border-bottom:1px solid #eaf1fd;padding:12px 15px;cursor:pointer;font-size:14.5px;color:var(--navy)}
+.searchresults button:hover{background:var(--soft)}
+.searchresults button span{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+main{max-width:1180px;margin:auto;padding:18px 14px 30px}
+section{scroll-margin-top:118px}
+.panel{background:#fff;border-radius:24px;padding:clamp(18px,3.4vw,34px);margin:0 0 18px;box-shadow:0 14px 38px rgba(6,32,74,.20)}
+main>section:not(#inicio){background:#fff;border-radius:24px;padding:clamp(18px,3.4vw,34px);box-shadow:0 14px 38px rgba(6,32,74,.20);margin-bottom:18px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
+.sechead{display:flex;align-items:flex-end;gap:16px;margin-bottom:16px}
+.sechead>div{flex:1;min-width:0}
+.sechead h2,main>section>h2{font-size:clamp(23px,3.6vw,32px);line-height:1.15;letter-spacing:-.02em;color:var(--navy);margin:0 0 6px}
+.sechead p,.sub{color:var(--mut);font-size:14.5px;line-height:1.6;margin:0;max-width:760px}
+.vertudo{flex:0 0 auto;background:var(--soft);color:var(--blue);border:1px solid var(--line2);border-radius:999px;padding:9px 16px;font-weight:700;font-size:13.5px;cursor:pointer}
+.vertudo:hover{border-color:var(--blue)}
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.04;letter-spacing:-.025em;color:var(--navy);margin:0 0 12px}
+.hero h1 span{color:var(--blue)}
+.hero .lead{color:var(--mut);font-size:15.5px;line-height:1.6;margin:0 0 18px;max-width:560px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cta{border-radius:12px;padding:13px 22px;font-size:15px;font-weight:800;cursor:pointer;border:1.5px solid var(--blue)}
+.cta.primary{background:var(--blue);color:#fff}
+.cta.primary:hover{background:var(--blue2)}
+.cta.ghost{background:#fff;color:var(--blue)}
+.cta.ghost:hover{background:var(--soft)}
+.guarantees{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin:0}
+.featuredlabel{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:16px}.hero h1{font-size:32px}.hero .lead{font-size:14.5px;margin-bottom:14px}.cta{padding:12px 18px}}
+/* Estatísticas */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}
+@media(min-width:900px){.stats{grid-template-columns:repeat(6,1fr)}}
+.stat{background:var(--soft);border:1px solid var(--line2);border-radius:16px;padding:18px;font-size:12px;line-height:1.35;color:var(--mut)}
+.stat b{display:block;font-size:26px;line-height:1.1;color:var(--blue);letter-spacing:-.02em;margin-bottom:2px}
+/* Cards de vídeo */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:16px;align-items:stretch}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#f7faff;border:1px solid var(--line2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:none}
+.thumbwrap{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0d3f8f,#2f7fe0);cursor:pointer;flex:0 0 auto}
+.thumbwrap img{width:100%;height:100%;object-fit:cover;display:block}
+.playov{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:19px;padding-left:3px;box-shadow:0 8px 22px rgba(6,32,74,.35);transition:transform .18s}
+.thumbwrap:hover .playov{transform:translate(-50%,-50%) scale(1.08)}
+.assistir{position:absolute;left:10px;bottom:10px;background:var(--blue);color:#fff;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;border-radius:999px;padding:5px 10px}
+.player{aspect-ratio:16/9;background:#06204a;position:relative}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.card.cinema{grid-column:1/-1}
+.card.cinema .player{max-height:78vh}
+.playerbar{display:flex;justify-content:flex-end;padding:7px 10px;background:#eef4fd;border-bottom:1px solid var(--line2)}
+.expandbtn{background:#fff;color:var(--blue);border:1px solid var(--line2);border-radius:999px;padding:6px 13px;cursor:pointer;font-size:13px;font-weight:700}
+.suboverlay{position:absolute;left:4%;right:4%;bottom:9%;text-align:center;pointer-events:none;z-index:3}
+.suboverlay span{display:inline-block;background:rgba(0,0,0,.78);color:#fff;font-size:clamp(15px,2.4vw,24px);line-height:1.35;padding:4px 12px;border-radius:8px}
+.pad{padding:20px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.pad h3{margin:0;font-size:16px;line-height:1.32;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pad p{color:var(--mut);font-size:13.5px;line-height:1.55;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.cinema .pad h3,.card.cinema .pad p{-webkit-line-clamp:none}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;font-size:11px;color:var(--blue);background:#e7f0fe;border:0;border-radius:999px;padding:3px 9px;margin:0;line-height:1.5;font-weight:600}
+.tag.leg{background:#fff;color:var(--blue);border:1px solid var(--blue);font-weight:800}
+.tag.dub{background:var(--blue);color:#fff;font-weight:800}
+.source{font-size:12px;color:var(--mut);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.source b{color:var(--ink)}
+.cat{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.actions button,.btn{flex:1;background:#fff;color:var(--blue);border:1px solid var(--line2);border-radius:11px;padding:9px 8px;cursor:pointer;font-size:13.5px;font-weight:700;text-align:center;text-decoration:none;white-space:nowrap}
+.actions button:hover,.btn:hover{border-color:var(--blue)}
+.actions button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* Hub, passos, formulários */
+#homeContent{display:grid;gap:14px}
+.hubitem{background:#f7faff;border:1px solid var(--line2);border-radius:18px;padding:24px 26px}
+.hubitem h3{font-size:19px;line-height:1.3;margin:7px 0 10px;color:var(--navy)}
+.hubitem p{color:var(--ink);font-size:14.5px;line-height:1.66;margin:0 0 11px}
+.hubitem .src{color:var(--mut);font-size:12px}
+#homeContentToggle{width:100%;padding:13px;font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.stepcard{border:1px solid var(--line2);background:#f7faff;border-radius:18px;padding:24px;text-align:left;cursor:pointer;font-family:inherit}
+.stepcard:hover{border-color:var(--blue)}
+.stepcard .num{font-size:26px;font-weight:800;color:var(--blue);letter-spacing:-.02em}
+.stepcard h3{margin:8px 0 6px;font-size:16.5px;color:var(--navy)}
+.stepcard p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.55}
+.stepcard .arrow{color:var(--blue);font-weight:800;margin-top:10px;display:block}
+input[type=search]{width:100%;height:48px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line2);background:var(--soft);color:var(--navy);font-size:15.5px;margin:0 0 14px}
+input[type=search]:focus{outline:none;border-color:var(--blue);background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.chip{background:#fff;color:var(--blue);border:1px solid var(--line2);border-radius:999px;padding:8px 15px;cursor:pointer;font-size:13.5px;font-weight:600}
+.chip:hover{border-color:var(--blue)}
+.chip.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:800}
+.posthead{display:flex;gap:10px;align-items:center;padding:14px 15px 0}
+.miniav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--blue);color:#fff;flex:0 0 auto}
+.posthead b{display:block;font-size:14px;color:var(--navy)}
+.posthead span{color:var(--mut);font-size:12px}
+.step,details.guide{background:#f7faff;border:1px solid var(--line2);border-radius:16px;padding:20px 22px;margin:0 0 12px}
+.step h3{margin:0 0 6px;color:var(--navy)}
+.step p,details.guide p,details.guide li{color:var(--ink);line-height:1.62;font-size:14.5px}
+details.guide summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details.guide summary span{color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:4px}
+label.check{display:flex;gap:10px;align-items:flex-start;background:#f7faff;border:1px solid var(--line2);border-radius:12px;padding:13px 15px;margin:0 0 9px;cursor:pointer;line-height:1.45;color:var(--ink)}
+.empty{border:1.5px dashed var(--line2);border-radius:18px;padding:22px;color:var(--mut);line-height:1.65;background:#f7faff}
+.reader{background:rgba(6,32,74,.74)}
+.readerbox{background:#fff;border:0;color:var(--ink)}
+.readerbox p{color:var(--ink)}
+.readerbox .close{background:var(--soft);color:var(--blue);border:1px solid var(--line2)}
+footer{max-width:1180px;margin:auto;padding:6px 18px 44px;color:#dbe8fb;font-size:13px;line-height:1.7;border:0}
+footer .footlinks{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+footer .footlinks button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:600}
+footer .footlinks button:hover{background:rgba(255,255,255,.24)}
+footer .sign{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#bcd6fb}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:600px){.pad{padding:18px}.hubitem{padding:20px}.stepcard{padding:20px}main{padding:14px 10px 26px}.panel,main>section:not(#inicio){border-radius:20px;padding:18px 16px}.brand b{font-size:19px}.topbar{padding:9px 14px 6px}nav#nav{padding:2px 14px 9px}section{scroll-margin-top:112px}}
 </style>
 </head>
 <body>
-<header>
-  <button id="themeBtn" class="themebtn" onclick="toggleTheme()" aria-label="Alternar tema claro e escuro">☀ Claro</button>
-  <script>document.getElementById("themeBtn").textContent=document.documentElement.dataset.theme==="claro"?"☾ Escuro":"☀ Claro";</script>
-  <p class="kicker">Portal brasileiro de gamedev e game design</p>
-  <h1>Portal <span>Gamedev</span></h1>
-  <p class="lead">Aprenda a fazer jogos, estude como os grandes jogos nasceram e lance o seu. Protótipos oficiais de jogos famosos todos os dias, trilhas em todas as áreas, tutoriais oficiais, ferramentas gratuitas e vitrine indie — do zero ao lançamento.</p>
-  <div class="stats" id="stats"></div>
+<header class="sitehead">
+  <div class="topbar">
+    <button class="brand" onclick="go('inicio')" aria-label="Portal Gamedev — início">
+      <span class="logomark"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M18 3h3a2 2 0 0 1 2 2v3M23 18v3a2 2 0 0 1-2 2h-3M8 23H5a2 2 0 0 1-2-2v-3"/><path d="M10.5 9.5v7l6-3.5z" fill="#fff" stroke="none"/></svg></span>
+      <span><b>Portal Gamedev</b><small>Vídeos · Curadoria brasileira</small></span>
+    </button>
+    <div class="topactions">
+      <button class="searchbtn" onclick="toggleSearch()" aria-label="Buscar no portal">⌕</button>
+    </div>
+  </div>
+  <div class="searchpanel" id="searchPanel">
+    <input type="search" id="globalSearch" placeholder="Buscar vídeo, palestra, tutorial, contato…" aria-label="Buscar no portal">
+    <div class="searchresults" id="searchResults"></div>
+  </div>
+  <nav id="nav"><button data-tab="inicio" class="active">Início</button><button data-tab="prototipos">Protótipos</button><button data-tab="gdc">GDC</button><button data-tab="tutoriais">Tutoriais</button><button data-tab="conceitos">Conceitos</button><button data-tab="gdd">GDD</button><button data-tab="marketing">Marketing</button><button data-tab="otimizacao">Otimização</button><button data-tab="ferramentas">Ferramentas</button><button data-tab="portais">Portais essenciais</button><button data-tab="oportunidades">Oportunidades</button><button data-tab="contatos">Contatos</button></nav>
 </header>
-<nav id="nav">
-  <button data-tab="inicio" class="active">Início</button>
-  <button data-tab="prototipos">Protótipos</button>
-  <button data-tab="gdc">GDC</button>
-  <button data-tab="tutoriais">Tutoriais</button>
-  <button data-tab="aprender">Aprender</button>
-  <button data-tab="conceitos">Conceitos</button>
-  <button data-tab="gdd">GDD</button>
-  <button data-tab="marketing">Marketing</button>
-  <button data-tab="otimizacao">Otimização</button>
-  <button data-tab="ferramentas">Ferramentas e assets</button>
-  <button data-tab="portais">Portais essenciais</button>
-  <button data-tab="indies">Indies</button>
-  <button data-tab="oportunidades">Oportunidades</button>
-  <button data-tab="contatos">Contatos</button>
-  <button data-tab="sobre">Sobre</button>
-</nav>
 <main>
   <section id="inicio" class="active">
-    <div class="hero">
-      <h2 id="todayTitle">Protótipos oficiais de hoje</h2>
-      <p class="sub">Apenas protótipos oficiais de jogos famosos, divulgados pelos próprios criadores e estúdios. Sem vazamentos, sem fan-made, sem repetição. Atualizado diariamente.</p>
+    <div class="panel hero">
+      <div>
+        <p class="eyebrow">Curadoria brasileira de gamedev</p>
+        <h1>Grandes jogos começam com <span>boas perguntas.</span></h1>
+        <p class="lead">Assista aqui dentro: protótipos oficiais de jogos famosos, palestras da GDC, tutoriais oficiais e marketing indie — curadoria diária em português, do zero ao lançamento do seu jogo.</p>
+        <div class="ctas">
+          <button class="cta primary" onclick="openFeatured()">▶ Assistir destaque</button>
+          <button class="cta ghost" onclick="go('prototipos')">Explorar acervo</button>
+        </div>
+        <p class="guarantees">Players incorporados · Fontes creditadas · Acesso gratuito</p>
+      </div>
+      <div>
+        <p class="featuredlabel"><span>Em destaque · GDC</span><span>001 / Palestra</span></p>
+        <div id="featuredCard"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="panel">
+      <div class="sechead"><div><p class="eyebrow">Protótipos oficiais</p><h2>Protótipos de jogos que você conhece</h2><p>Só material oficial dos criadores e estúdios, sem vazamentos e sem repetição. Curadoria nova todos os dias às 11h.</p></div><button class="vertudo" onclick="go('prototipos')">Ver todos</button></div>
       <div class="grid" id="todayGrid"></div>
     </div>
-    <h2>Conteúdo novo das fontes</h2>
-    <p class="sub">Matérias e discussões coletadas dos portais essenciais, resumidas e comentadas em português, com link para a fonte no final de cada uma.</p>
-    <div id="homeContent"></div>
-    <div class="actions" style="margin:12px 0 4px"><button id="homeContentToggle" onclick="toggleHomeContent()" style="display:none"></button></div>
-    <h2>Palestras da GDC em destaque</h2>
-    <p class="sub">Post-mortems de jogos famosos, incorporados. Aperte o play sem sair do portal.</p>
-    <div class="grid" id="homeGdc"></div>
-    <h2>Comece por aqui</h2>
-    <p class="sub">Três portas de entrada, dependendo de onde você está.</p>
-    <div class="grid">
-      <article class="card"><div class="pad"><span class="cat">Nunca fiz um jogo</span><h3>Trilha do zero ao primeiro jogo lançado</h3><p>Game design, prototipagem, engine, arte, áudio, produção solo, playtest e lançamento, na ordem certa.</p><div class="actions"><button onclick="go('aprender')">Ver a trilha</button></div></div></article>
-      <article class="card"><div class="pad"><span class="cat">Quero me inspirar</span><h3>Biblioteca de protótipos famosos</h3><p>Como Zelda, Splatoon, Smash Bros., God of War e outros nasceram feios, simples e geniais.</p><div class="actions"><button onclick="go('prototipos')">Abrir a biblioteca</button></div></div></article>
-      <article class="card"><div class="pad"><span class="cat">Quero produzir</span><h3>Ferramentas e assets gratuitos</h3><p>Engines, arte 2D e 3D, áudio e assets com licença verificada para você não gastar nada para começar.</p><div class="actions"><button onclick="go('ferramentas')">Ver ferramentas</button></div></div></article>
+    <div class="panel">
+      <div class="sechead"><div><p class="eyebrow">Atualizado diariamente</p><h2>Novo no acervo</h2><p>Tutoriais, otimização e marketing que entraram na curadoria mais recente.</p></div><button class="vertudo" onclick="go('tutoriais')">Ver tutoriais</button></div>
+      <div class="grid" id="newGrid"></div>
+    </div>
+    <div class="panel">
+      <div class="sechead"><div><p class="eyebrow">Game Developers Conference</p><h2>Palestras da GDC em destaque</h2><p>Post-mortems de jogos famosos, incorporados para assistir sem sair do portal.</p></div><button class="vertudo" onclick="go('gdc')">Ver todas</button></div>
+      <div class="grid" id="homeGdc"></div>
+    </div>
+    <div class="panel">
+      <div class="sechead"><div><p class="eyebrow">Portais essenciais</p><h2>Conteúdo novo das fontes</h2><p>Matérias coletadas dos portais essenciais, resumidas e comentadas em português, com link para a fonte no final de cada uma.</p></div></div>
+      <div id="homeContent"></div>
+      <div class="actions" style="margin:14px 0 0"><button id="homeContentToggle" onclick="toggleHomeContent()" style="display:none"></button></div>
+    </div>
+    <div class="panel">
+      <div class="sechead"><div><p class="eyebrow">Trilha do zero ao lançamento</p><h2>Comece por aqui</h2><p>Três passos para sair do zero e lançar seu primeiro jogo.</p></div></div>
+      <div class="steps">
+        <button class="stepcard" onclick="go('aprender')"><span class="num">01</span><h3>Aprenda o caminho</h3><p>Trilha completa e mapa das áreas: design, engine, arte, áudio e produção solo, na ordem certa.</p><span class="arrow">Ver a trilha →</span></button>
+        <button class="stepcard" onclick="go('tutoriais')"><span class="num">02</span><h3>Pratique com tutoriais oficiais</h3><p>Godot, Unity, Unreal, Blender e Aseprite, com busca por assunto e filtros por engine.</p><span class="arrow">Abrir tutoriais →</span></button>
+        <button class="stepcard" onclick="go('ferramentas')"><span class="num">03</span><h3>Produza e lance</h3><p>Ferramentas e assets gratuitos, marketing indie e contatos de publishers para o lançamento.</p><span class="arrow">Ver ferramentas →</span></button>
+      </div>
+      <button class="cta primary" style="width:100%" onclick="go('aprender')">Iniciar minha trilha</button>
     </div>
   </section>
-
 
   <section id="prototipos">
     <h2>Biblioteca de protótipos oficiais</h2>
@@ -567,7 +723,16 @@ footer{max-width:1120px;margin:auto;padding:18px 18px 40px;color:var(--muted);bo
 </main>
 <div class="reader" id="reader" onclick="if(event.target===this)closeReader()"><div class="readerbox"><button class="close" onclick="closeReader()">X fechar</button><div id="readerBody"></div></div></div>
 <footer>
-  Portal Gamedev — do zero ao lançamento. Conteúdo curado diariamente: apenas protótipos oficiais de jogos famosos, sem vazamentos. Vídeos incorporados dos canais oficiais/originais no YouTube. Favoritos, assistidos e checklist ficam salvos neste navegador.
+  <div class="footlinks">
+    <button onclick="go('aprender')">Aprender</button>
+    <button onclick="go('indies')">Vitrine indie</button>
+    <button onclick="go('sobre')">Sobre</button>
+    <button onclick="go('tutoriais')">Tutoriais</button>
+    <button onclick="go('portais')">Fontes essenciais</button>
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">Voltar ao topo ↑</button>
+  </div>
+  <p>Portal Gamedev — do zero ao lançamento. Curadoria diária: apenas protótipos oficiais de jogos famosos, sem vazamentos. Vídeos incorporados dos canais oficiais/originais, com a fonte creditada em cada card. Favoritos, assistidos e checklist ficam salvos neste navegador.</p>
+  <p class="sign">Feito para a comunidade brasileira de jogos · Aprender · Criar · Compartilhar</p>
 </footer>
 <script>
 let VIDEOS=[
@@ -802,9 +967,13 @@ window.onYouTubeIframeAPIReady=initYtPlayers;
 const VIDEO_INDEX={};
 function thumbUrl(v){const id=v.id||v.video;return id?`https://i.ytimg.com/vi/${id}/mqdefault.jpg`:""}
 function card(v){
+ const uid=v.id||v.video||v.embed||"";
+ if(uid)VIDEO_INDEX[uid]=v;
  const f=favs.includes(v.id),sd=seen.includes(v.id);
- const tags=Array.isArray(v.tags)?v.tags:String(v.tags||"").split(" ").filter(Boolean);
- return `<article class="card"><div class="posthead"><div class="miniav">${esc((v.studio||"G")[0])}</div><div><b>${esc(v.studio||"")}</b><span>curadoria oficial · Portal Gamedev</span></div></div>${playerHtml(v,v.game||v.title)}<div class="pad"><h3>${esc(v.game||v.title||"")}</h3><p>${esc(v.desc||"")}</p><div class="tagrow">${badges(v)}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>${v.id?`<div class="actions"><button class="${f?"on":""}" onclick="toggle('favs','${v.id}')">${f?"★ Favorito":"☆ Favoritar"}</button><button class="${sd?"on":""}" onclick="toggle('seen','${v.id}')">${sd?"✓ Assistido":"Marcar assistido"}</button></div>`:""}</div></article>`;
+ const tags=(Array.isArray(v.tags)?v.tags:String(v.tags||"").split(" ").filter(Boolean)).slice(0,2);
+ const th=thumbUrl(v);
+ const dur=v.duracao||v.duration||"";
+ return `<article class="card" data-uid="${esc(uid)}"><div class="thumbwrap" onclick="openVideo(this.parentElement)" role="button" aria-label="Assistir: ${esc(v.game||v.title||"")}">${th?`<img src="${th}" alt="" loading="lazy" onerror="this.remove()">`:""}<span class="playov">▶</span><span class="assistir">Assistir aqui</span>${dur?`<span class="assistir" style="left:auto;right:10px;background:rgba(6,32,74,.85)">${esc(dur)}</span>`:""}</div><div class="pad"><div class="tagrow">${badges(v)}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><h3>${esc(v.game||v.title||"")}</h3><p>${esc(v.desc||"")}</p><p class="source">Fonte: <b>${esc(v.studio||"Portal Gamedev")}</b></p>${v.id?`<div class="actions"><button data-toggle="favs:${v.id}" class="${f?"on":""}" onclick="toggle('favs','${v.id}')">${f?"★ Favorito":"☆ Favoritar"}</button><button data-toggle="seen:${v.id}" class="${sd?"on":""}" onclick="toggle('seen','${v.id}')">${sd?"✓ Assistido":"Assistido"}</button></div>`:""}</div></article>`;
 }
 function openVideo(el){
  if(el.querySelector("iframe"))return;
@@ -816,15 +985,47 @@ function openVideo(el){
 }
 function tutAsVideo(t){return {...t,game:t.title,studio:(t.engine||"")+(t.kind?" · "+t.kind:""),tags:String(t.tags||"").split(" ").filter(Boolean)}}
 let OTIM=[];let CONCEPTS=[],GDDS=[],MKT=[];
+function videoCount(){const n=a=>(a||[]).filter(v=>v&&(v.id||v.embed||v.video)).length;return VIDEOS.length+GDC.length+TUTS.length+n(OTIM)+n(CONCEPTS)+n(GDDS)+n(MKT)}
+function renderStats(){
+ const el=document.getElementById("stats");if(!el)return;
+ el.innerHTML=`<div class="stat"><b>${videoCount()}</b>vídeos no acervo</div><div class="stat"><b>${VIDEOS.length}</b>protótipos oficiais</div><div class="stat"><b>${GDC.length}</b>palestras da GDC</div><div class="stat"><b>${TUTS.length}</b>tutoriais oficiais</div><div class="stat"><b>${PORTALS.length}</b>fontes essenciais</div><div class="stat"><b>Diário</b>atualização às 11h</div>`;
+}
+function openFeatured(){const c=document.querySelector("#featuredCard .card");if(!c)return;c.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>openVideo(c),350)}
+function toggleSearch(){const p=document.getElementById("searchPanel");p.classList.toggle("open");if(p.classList.contains("open"))document.getElementById("globalSearch").focus()}
+function globalSearch(q){
+ const box=document.getElementById("searchResults");q=q.trim().toLowerCase();
+ if(q.length<2){box.innerHTML="";return}
+ const src=[["Protótipos","prototipos",VIDEOS],["GDC","gdc",GDC],["Tutoriais","tutoriais",TUTS.map(tutAsVideo)],["Otimização","otimizacao",OTIM],["Marketing","marketing",MKT],["Conceitos","conceitos",CONCEPTS],["GDD","gdd",GDDS]];
+ let out=[];
+ for(const [label,tab,list] of src){for(const v of list){const t=(v.game||v.title||"");if((t+" "+(v.studio||"")+" "+(v.desc||"")).toLowerCase().includes(q))out.push({label,tab,t});if(out.length>=8)break}if(out.length>=8)break}
+ for(const c of CONTACTS){if(out.length>=8)break;if((c.name+" "+c.desc).toLowerCase().includes(q))out.push({label:"Contatos",tab:"contatos",t:c.name})}
+ box.innerHTML=out.length?out.map(r=>`<button data-tab="${r.tab}" data-q="${esc(r.t)}"><span>${r.label}</span>${esc(r.t)}</button>`).join(""):`<button data-tab="" data-q=""><span>Busca</span>Nada encontrado para essa busca.</button>`;
+ box.querySelectorAll("button[data-tab]").forEach(b=>b.onclick=()=>{
+  const tab=b.dataset.tab,title=b.dataset.q;if(!tab)return;
+  document.getElementById("searchPanel").classList.remove("open");
+  go(tab);
+  if(tab==="prototipos"){const i=document.getElementById("search");i.value=title;renderVideos(title)}
+  if(tab==="gdc"){const i=document.getElementById("gdcSearch");i.value=title;renderGdc(title)}
+  if(tab==="tutoriais"){const i=document.getElementById("tutSearch");i.value=title;tutQuery=title;renderTuts()}
+  if(tab==="contatos"){const i=document.getElementById("contactSearch");i.value=title;contactQuery=title;renderContacts()}
+ });
+}
 function renderHome(){
- const d=latestDate();
- const today=VIDEOS.filter(v=>v.date===d);
- const tt=document.getElementById("todayTitle");
- if(tt&&d)tt.textContent="Protótipos oficiais — "+d.split("-").reverse().join("/");
+ renderStats();
+ const feat=GDC[0];
+ const fc=document.getElementById("featuredCard");
+ if(fc&&feat)fc.innerHTML=card(feat);
+ const protos=VIDEOS.slice(0,6);
  const tg=document.getElementById("todayGrid");
- if(tg)tg.innerHTML=(today.length?today:VIDEOS.slice(0,6)).map(card).join("");
+ if(tg)tg.innerHTML=protos.map(card).join("");
+ const used=new Set([feat&&feat.id,...protos.map(v=>v.id)]);
+ const fresh=[];
+ const cand=[TUTS[0]&&tutAsVideo(TUTS[0]),OTIM[0],MKT.find(v=>v.id),TUTS[12]&&tutAsVideo(TUTS[12]),CONCEPTS.find(v=>v.id),OTIM[1]];
+ for(const v of cand){if(v&&!used.has(v.id)&&fresh.length<4){fresh.push(v);used.add(v.id)}}
+ const ng=document.getElementById("newGrid");
+ if(ng)ng.innerHTML=fresh.map(card).join("");
  const hg=document.getElementById("homeGdc");
- if(hg)hg.innerHTML=GDC.slice(0,3).map(card).join("");
+ if(hg)hg.innerHTML=GDC.slice(1,4).map(card).join("");
 }
 function latestDate(){return VIDEOS.reduce((a,v)=>v.date>a?v.date:a,"")}
 function renderVideos(q=""){
@@ -835,10 +1036,10 @@ function renderVideos(q=""){
   if(onlyFavs)list=list.filter(v=>favs.includes(v.id));
   document.getElementById("libGrid").innerHTML=list.length?list.map(card).join(""):"<p class='sub'>Nenhum vídeo encontrado.</p>";
   document.getElementById("favFilter").innerHTML=`<button class="chip ${onlyFavs?"":"active"}" onclick="setFavs(false)">Todos (${VIDEOS.length})</button><button class="chip ${onlyFavs?"active":""}" onclick="setFavs(true)">★ Favoritos (${favs.length})</button>`;
-  document.getElementById("stats").innerHTML=`<div class="stat"><b>${VIDEOS.length}</b>protótipos oficiais</div><div class="stat"><b>${GDC.length}</b>palestras da GDC</div><div class="stat"><b>${TUTS.length}</b>tutoriais oficiais</div><div class="stat"><b>${TOOLS.length}</b>ferramentas e assets</div><div class="stat"><b>${PORTALS.length}</b>portais essenciais</div><div class="stat"><b>Diário</b>atualização às 11h</div>`;
+  renderStats();
 }
 function setFavs(v){onlyFavs=v;renderVideos(document.getElementById("search").value)}
-function toggle(k,id){let a=store.get(k,[]);a=a.includes(id)?a.filter(x=>x!==id):[...a,id];store.set(k,a);favs=store.get("favs",[]);seen=store.get("seen",[]);renderVideos(document.getElementById("search").value)}
+function toggle(k,id){let a=store.get(k,[]);a=a.includes(id)?a.filter(x=>x!==id):[...a,id];store.set(k,a);favs=store.get("favs",[]);seen=store.get("seen",[]);const on=a.includes(id);document.querySelectorAll(`[data-toggle="${k}:${id}"]`).forEach(b=>{b.classList.toggle("on",on);b.textContent=k==="favs"?(on?"★ Favorito":"☆ Favoritar"):(on?"✓ Assistido":"Assistido")});const ff=document.getElementById("favFilter");if(ff)ff.innerHTML=`<button class="chip ${onlyFavs?"":"active"}" onclick="setFavs(false)">Todos (${VIDEOS.length})</button><button class="chip ${onlyFavs?"active":""}" onclick="setFavs(true)">★ Favoritos (${favs.length})</button>`;if(onlyFavs)renderVideos(document.getElementById("search").value)}
 function guideHtml(g){return `<details class="guide"><summary><span>${esc(g.cat)}</span>${esc(g.title)}</summary>${g.body}</details>`}
 function renderTools(){
  const cats=["Todas",...new Set(TOOLS.map(t=>t.cat))];
@@ -895,6 +1096,7 @@ function renderTuts(){
 function setTut(e){tutFilter=e;renderTuts()}
 function setTutSubject(e){tutSubject=e;renderTuts()}
 document.getElementById("tutSearch").addEventListener("input",e=>{tutQuery=e.target.value;renderTuts()});
+document.getElementById("globalSearch").addEventListener("input",e=>globalSearch(e.target.value));
 renderTuts();
 
 

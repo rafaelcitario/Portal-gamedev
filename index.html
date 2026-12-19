@@ -96,6 +96,9 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
   <button data-tab="gdc">GDC</button>
   <button data-tab="tutoriais">Tutoriais</button>
   <button data-tab="aprender">Aprender</button>
+  <button data-tab="conceitos">Conceitos</button>
+  <button data-tab="gdd">GDD</button>
+  <button data-tab="marketing">Marketing</button>
   <button data-tab="ferramentas">Ferramentas e assets</button>
   <button data-tab="portais">Portais essenciais</button>
   <button data-tab="indies">Indies</button>
@@ -161,6 +164,22 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
   </section>
 
 
+
+  <section id="conceitos">
+    <h2>Conceitos e concept art</h2>
+    <p class="sub">Concept art, direção visual e pré-produção em imagem, GIF e vídeo — em português, dublados ou com legendas em português (ative as legendas no player quando indicado).</p>
+    <div class="grid" id="conceptGrid"></div>
+  </section>
+  <section id="gdd">
+    <h2>GDD — Game Design Document</h2>
+    <p class="sub">Como documentar seu jogo sem travar a produção: GDD de uma página, documento vivo e exemplos reais, em português ou legendado.</p>
+    <div class="grid" id="gddGrid"></div>
+  </section>
+  <section id="marketing">
+    <h2>Marketing e lançamento</h2>
+    <p class="sub">Wishlists, página da Steam, demo, trailer, GIFs e divulgação sem orçamento — em português ou com legendas em português.</p>
+    <div class="grid" id="mktGrid"></div>
+  </section>
   <section id="ferramentas">
     <h2>Ferramentas e assets gratuitos</h2>
     <p class="sub">Catálogo inicial só com opções gratuitas ou com plano gratuito real, sempre no site oficial. Confira a licença de cada asset antes de usar comercialmente.</p>
@@ -364,7 +383,7 @@ const CHECKS=["Protótipo divertido validado com playtest","Escopo fechado e lis
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 let favs=store.get("favs",[]),seen=store.get("seen",[]),done=store.get("done",[]),onlyFavs=false,toolCat="Todas";
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function card(v){const f=favs.includes(v.id),s=seen.includes(v.id);return `<article class="card"><div class="posthead"><div class="miniav">${esc((v.studio||"G")[0])}</div><div><b>${esc(v.studio)}</b><span>curadoria oficial · Portal Gamedev</span></div></div><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(v.game)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="pad"><h3>${esc(v.game)}</h3><p>${esc(v.desc)}</p><div><span class="tag">${esc(v.studio)}</span>${v.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><div class="actions"><button class="${f?"on":""}" onclick="toggle('favs','${v.id}')">${f?"★ Favorito":"☆ Favoritar"}</button><button class="${s?"on":""}" onclick="toggle('seen','${v.id}')">${s?"✓ Assistido":"Marcar assistido"}</button></div></div></article>`}
+function card(v){const f=favs.includes(v.id),s=seen.includes(v.id);return `<article class="card"><div class="posthead"><div class="miniav">${esc((v.studio||"G")[0])}</div><div><b>${esc(v.studio)}</b><span>curadoria oficial · Portal Gamedev</span></div></div><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?cc_load_policy=1&hl=pt-BR" title="${esc(v.game)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="pad"><h3>${esc(v.game)}</h3><p>${esc(v.desc)}</p><div><span class="tag">${esc(v.studio)}</span>${v.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><div class="actions"><button class="${f?"on":""}" onclick="toggle('favs','${v.id}')">${f?"★ Favorito":"☆ Favoritar"}</button><button class="${s?"on":""}" onclick="toggle('seen','${v.id}')">${s?"✓ Assistido":"Marcar assistido"}</button></div></div></article>`}
 function latestDate(){return VIDEOS.reduce((a,v)=>v.date>a?v.date:a,"")}
 function renderVideos(q=""){
   const d=latestDate();
@@ -451,6 +470,30 @@ function readItem(kind,i){const x=kind==="tool"?TOOLS[i]:OPPS[i];openReader(`<sp
 document.getElementById("homeGdc").innerHTML=GDC.slice(0,3).map(card).join("");
 document.getElementById("homeContent").innerHTML=HUB.slice(0,6).map(h=>`<article class="hubitem"><span class="cat">${esc(h.cat)} · ${esc(h.src)}</span><h3>${esc(h.title)}</h3>${h.body}<p class="src">Fonte: ${esc(h.src)} · coletado em ${h.date.split("-").reverse().join("/")}</p>${h.url?`<p><a href="${h.url}" target="_blank" rel="noopener">Ler a publicação original na fonte ↗</a></p>`:""}</article>`).join("");
 
+
+
+const CONCEPTS=[
+ {id:"J7vmC7NJ724",game:"Concept de cenário e props com 3 valores",studio:"Xia Taptara · legendas em português no player",desc:"Pintar ambientes e props legíveis com luz, meio-tom e sombra, do concept 2D ao kit modular 3D para Unity e Unreal.",tags:["concept art","cenário","legendado PT"]},
+ {img:"https://tips.clip-studio.com/pt-br/articles/1647",game:"Renderização rápida para concept art",studio:"Dado Almeida · Clip Studio TIPS em português",desc:"Processo brasileiro de pintura digital para concept de personagem: volumes, cor e materiais em lotes, pronto para produção.",tags:["concept art","personagem","PT-BR"]},
+ {img:"https://cursogame.dev/blog/concept-art-de-cenario",game:"Concept de cenário para jogo 2D",studio:"CursoGame.Dev · em português",desc:"Thumbnails em cinza, pintura-chave, paleta do bioma e faixa jogável marcada antes de produzir qualquer tile.",tags:["concept art","2D","PT-BR"]}
+];
+const GDDS=[
+ {id:"nWP2mT73IMg",game:"Você já faz GDD e nem sabe",studio:"NoneClass · em português",desc:"GDD não é documento chato: é o que organiza ideias, segura o escopo e responde as perguntas certas do seu jogo.",tags:["GDD","PT-BR","iniciante"]},
+ {id:"M-ZwTCNcoLI",game:"GDD de uma página na prática",studio:"Danilo Filitto · em português",desc:"Brainstorming e One-Page GDD dentro de um projeto real na Unity, do conceito ao polimento.",tags:["GDD","one-page","PT-BR"]},
+ {id:"G_tkJSjbiPw",game:"Do GDD ao protótipo jogável",studio:"Solo Game Dev · em português",desc:"Entrevista para fechar o GDD, direção de arte e planta de level design antes de abrir a engine.",tags:["GDD","protótipo","PT-BR"]}
+];
+const MKT=[
+ {id:"kpb2Ab8x7Zg",game:"Por que wishlists importam",studio:"Chris Zukowski · legendas em português no player",desc:"O especialista em marketing indie explica o que a lista de desejos da Steam realmente faz pelo lançamento.",tags:["Steam","wishlist","legendado PT"]},
+ {img:"https://cursogame.dev/blog/como-divulgar-jogo-indie",game:"Divulgar jogo indie sem dinheiro",studio:"CursoGame.Dev · em português",desc:"Plano de divulgação com orçamento zero: página da Steam cedo, GIF de 5 a 10 segundos, demo e calendário realista.",tags:["marketing","Steam","PT-BR"]},
+ {img:"https://ai-game.dev/pt-br/blog/indie-game-marketing-steam-wishlists",game:"Wishlists antes do lançamento",studio:"ai-game.dev · em português",desc:"Página Em breve de 6 a 12 meses antes, cápsula impossível de ignorar, demo no Next Fest e criadores do seu gênero.",tags:["marketing","wishlist","PT-BR"]}
+];
+function mediaCard(v){
+ if(v.id)return card(v);
+ return `<article class="card"><div class="pad"><span class="cat">${esc(v.studio)}</span><h3>${esc(v.game)}</h3><p>${esc(v.desc)}</p><p>${v.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</p><div class="actions"><a class="btn" href="${v.img}" target="_blank" rel="noopener">Abrir em nova aba ↗</a></div></div></article>`;
+}
+document.getElementById("conceptGrid").innerHTML=CONCEPTS.map(mediaCard).join("");
+document.getElementById("gddGrid").innerHTML=GDDS.map(mediaCard).join("");
+document.getElementById("mktGrid").innerHTML=MKT.map(mediaCard).join("");
 
 const start=location.hash.replace("#","");
 if(start&&document.getElementById(start))go(start);

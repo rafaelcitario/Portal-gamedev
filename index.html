@@ -91,6 +91,58 @@ nav button{border-radius:999px}
 nav button.active{background:var(--accent);color:#171106;border-color:var(--accent);font-weight:700}
 @media(max-width:560px){.profile{align-items:flex-start}.avatar{width:56px;height:56px;font-size:26px}}
 
+
+/* ===== Design estilo Netflix (aprovado 2026-12-19) ===== */
+:root{--bg:#141414;--card:#1f1f1f;--card2:#181818;--line:#2b2b2b;--text:#fff;--muted:#b3b3b3;--accent:#e50914;--accent2:#f5c518;--good:#46d369}
+body{background:#141414}
+header{max-width:none;padding:18px 4% 0}
+header .lead{font-size:15px}
+h1 span{color:var(--accent)}
+nav{max-width:none;padding:10px 4%;background:linear-gradient(180deg,rgba(0,0,0,.92),rgba(20,20,20,.92));border-bottom:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{background:transparent;border:0;color:#e5e5e5;white-space:nowrap;padding:8px 10px}
+nav button.active{background:transparent;color:#fff;font-weight:800;border-bottom:3px solid var(--accent);border-radius:0}
+main{max-width:none;padding:0 0 52px}
+section{padding:0 4%}
+section#inicio{padding:0}
+section#inicio>*{margin-left:4%;margin-right:4%}
+section#inicio>.herobanner,section#inicio>.rowwrap{margin-left:0;margin-right:0}
+.herobanner{position:relative;min-height:56vh;display:flex;align-items:flex-end;background-size:cover;background-position:center;margin-bottom:8px}
+.herobanner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0,rgba(0,0,0,.45) 55%,transparent),linear-gradient(0deg,#141414 2%,transparent 45%)}
+.heroinfo{position:relative;padding:90px 4% 34px;max-width:680px}
+.heroinfo .cat{color:#f5c518}
+.heroinfo h2{font-size:clamp(28px,6vw,54px);margin:6px 0;line-height:1.05;text-shadow:0 2px 12px #000}
+.heroinfo p{color:#e5e5e5;line-height:1.55;text-shadow:0 1px 6px #000}
+.playbtn{background:#fff;color:#000;border:0;border-radius:6px;padding:12px 26px;font-size:17px;font-weight:800;cursor:pointer}
+.playbtn:hover{background:rgba(255,255,255,.75)}
+.rowwrap{margin:18px 0 6px}
+.rowhead{display:flex;align-items:baseline;gap:14px;padding:0 4%}
+.rowhead h2{font-size:clamp(18px,3.4vw,24px);margin:10px 0 4px}
+.rowhead button{background:none;border:0;color:#54b9c5;cursor:pointer;font-size:14px;padding:0}
+.row{display:flex;gap:10px;overflow-x:auto;padding:14px 4% 22px;scroll-snap-type:x proximity;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.grid{display:flex;flex-wrap:wrap;gap:14px}
+.ncard{flex:0 0 248px;scroll-snap-align:start;background:#1f1f1f;border:0;border-radius:8px;overflow:hidden;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;position:relative}
+.grid .ncard{flex:1 1 248px;max-width:360px}
+@media(hover:hover){.ncard:hover{transform:scale(1.07);z-index:4;box-shadow:0 14px 34px rgba(0,0,0,.75)}}
+.ncard:active{transform:scale(1.03)}
+.ncard .thumbwrap{position:relative;aspect-ratio:16/9;background:#262626}
+.ncard .thumbwrap img{width:100%;height:100%;object-fit:cover;display:block}
+.ncard .playov{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:#fff;text-shadow:0 2px 14px #000;opacity:.92}
+.ncard .pad{padding:11px 12px 13px;gap:6px}
+.ncard .pad h3{font-size:15px}
+.ncard .pad p{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ncard.cinema{flex:1 0 100%;max-width:none;transform:none;cursor:default}
+.row .ncard.cinema{flex-basis:100%}
+.card{border-radius:8px}
+.stat{background:#1f1f1f;border-color:#2b2b2b}
+input[type=search]{background:#1f1f1f;border-color:#333}
+.chip{background:#1f1f1f}
+.chip.active{border-color:var(--accent);color:#fff;background:var(--accent)}
+.tag.leg{color:#f5c518;border-color:#f5c518}
+.expandbtn{color:#fff}
+footer{max-width:none;padding:0 4% 40px}
+@media(max-width:640px){.ncard{flex-basis:200px}.grid .ncard{flex-basis:160px}.herobanner{min-height:46vh}.heroinfo{padding-top:60px}}
 </style>
 </head>
 <body>
@@ -109,6 +161,7 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
   <button data-tab="conceitos">Conceitos</button>
   <button data-tab="gdd">GDD</button>
   <button data-tab="marketing">Marketing</button>
+  <button data-tab="otimizacao">Otimização</button>
   <button data-tab="ferramentas">Ferramentas e assets</button>
   <button data-tab="portais">Portais essenciais</button>
   <button data-tab="indies">Indies</button>
@@ -118,18 +171,12 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
 </nav>
 <main>
   <section id="inicio" class="active">
-    <div class="hero">
-      <h2 id="todayTitle">Protótipos oficiais de hoje</h2>
-      <p class="sub">Apenas protótipos oficiais de jogos famosos, divulgados pelos próprios criadores e estúdios. Sem vazamentos, sem fan-made, sem repetição. Atualizado diariamente.</p>
-      <div class="grid" id="todayGrid"></div>
-    </div>
+    <div class="herobanner" id="heroBanner"></div>
+    <div id="homeRows"></div>
     <h2>Conteúdo novo das fontes</h2>
     <p class="sub">Matérias e discussões coletadas dos portais essenciais, resumidas e comentadas em português, com link para a fonte no final de cada uma.</p>
     <div id="homeContent"></div>
     <div class="actions" style="margin:12px 0 4px"><button id="homeContentToggle" onclick="toggleHomeContent()" style="display:none"></button></div>
-    <h2>Palestras da GDC para assistir aqui</h2>
-    <p class="sub">Post-mortems de jogos famosos, incorporados. Aperte o play sem sair do portal.</p>
-    <div class="grid" id="homeGdc"></div>
     <h2>Comece por aqui</h2>
     <p class="sub">Três portas de entrada, dependendo de onde você está.</p>
     <div class="grid">
@@ -156,7 +203,7 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
   </section>
 
   <section id="tutoriais">
-    <h2>Tutoriais oficiais: Godot, Unity e Unreal</h2>
+    <h2>Tutoriais: Godot, Unity, Unreal, Blender e Aseprite</h2>
     <p class="sub">Playlists e vídeos dos canais oficiais das três engines, incorporados para assistir aqui dentro do portal. A playlist de cada canal traz todos os vídeos publicados; a curadoria diária acrescenta os tutoriais novos.</p>
     <input type="search" id="tutSearch" placeholder="Buscar tutorial por assunto: scripting, Blueprints, iluminação, 2D, 3D…">
     <div class="chips" id="tutChips"></div>
@@ -191,6 +238,11 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
     <h2>Marketing e lançamento</h2>
     <p class="sub">Wishlists, página da Steam, demo, trailer, GIFs e divulgação sem orçamento — em português ou com legendas em português.</p>
     <div class="grid" id="mktGrid"></div>
+  </section>
+  <section id="otimizacao">
+    <h2>Otimização e performance</h2>
+    <p class="sub">Como deixar seu jogo leve e rápido em qualquer engine — Godot, Unity, Unreal, Game Maker — incluindo como as grandes empresas otimizam os jogos delas.</p>
+    <div class="grid" id="otimGrid"></div>
   </section>
   <section id="ferramentas">
     <h2>Ferramentas e assets gratuitos</h2>
@@ -449,8 +501,8 @@ function badges(v){
  else if(v.legenda)b+=`<span class="tag leg">Legenda: ${esc(v.legenda)}</span>`;
  return b;
 }
-function playerHtml(v,title){
- const src=embedSrc(v);if(!src)return "";
+function playerHtml(v,title,autoplay){
+ let src=embedSrc(v);if(!src)return "";if(autoplay&&src.includes("youtube"))src+=(src.includes("?")?"&":"?")+"autoplay=1";
  const uid=v.id||v.video||v.embed;
  if(v.legendaPropria&&v.legendaPropria.length)SUBS[uid]=v.legendaPropria;
  const yt=src.includes("youtube")&&!v.list;
@@ -458,7 +510,7 @@ function playerHtml(v,title){
 }
 function toggleCinema(btn){const c=btn.closest(".card");if(!c)return;c.classList.toggle("cinema");btn.textContent=c.classList.contains("cinema")?"⛶ Reduzir":"⛶ Ampliar";if(c.classList.contains("cinema"))c.scrollIntoView({behavior:"smooth",block:"center"})}
 document.addEventListener("focusin",e=>{const c=e.target.closest&&e.target.closest(".card");if(c&&e.target.tagName==="IFRAME")c.classList.add("cinema")});
-if(matchMedia("(hover:hover)").matches){let hov=null;document.addEventListener("mouseover",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c||c.classList.contains("cinema"))return;clearTimeout(hov);hov=setTimeout(()=>{if(c.matches(":hover"))c.classList.add("cinema")},700)});}
+
 function cueText(uid,t){const cues=SUBS[uid];if(!cues)return "";for(const c of cues){if(t>=c[0]&&t<c[1])return c[2]}return ""}
 function initYtPlayers(){
  if(!window.YT||!YT.Player)return;
@@ -473,13 +525,62 @@ function initYtPlayers(){
 window.onYouTubeIframeAPIReady=initYtPlayers;
 (function(){const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t);
  setInterval(()=>{initYtPlayers();for(const uid in ytPlayers){const pl=ytPlayers[uid];if(!pl.getCurrentTime||!SUBS[uid])continue;let t=0;try{t=pl.getCurrentTime()}catch(e){continue}const el=document.querySelector(`[data-sub="${CSS.escape(uid)}"]`);if(el){const txt=cueText(uid,t);el.innerHTML=txt?`<span>${esc(txt)}</span>`:""}}},250);})();
-function card(v){const f=favs.includes(v.id),s=seen.includes(v.id);return `<article class="card"><div class="posthead"><div class="miniav">${esc((v.studio||"G")[0])}</div><div><b>${esc(v.studio)}</b><span>curadoria oficial · Portal Gamedev</span></div></div>${playerHtml(v)}<div class="pad"><h3>${esc(v.game)}</h3><p>${esc(v.desc)}</p><div>${badges(v)}<span class="tag">${esc(v.studio)}</span>${(v.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><div class="actions"><button class="${f?"on":""}" onclick="toggle('favs','${v.id}')">${f?"★ Favorito":"☆ Favoritar"}</button><button class="${s?"on":""}" onclick="toggle('seen','${v.id}')">${s?"✓ Assistido":"Marcar assistido"}</button></div></div></article>`}
+const VIDEO_INDEX={};
+function thumbUrl(v){const id=v.id||v.video;return id?`https://i.ytimg.com/vi/${id}/hqdefault.jpg`:""}
+function ncard(v){
+ const uid=v.id||v.video||v.embed||v.game;VIDEO_INDEX[uid]=v;
+ const f=favs.includes(v.id),sd=seen.includes(v.id);
+ const th=thumbUrl(v);
+ const tags=Array.isArray(v.tags)?v.tags:String(v.tags||"").split(" ").filter(Boolean);
+ return `<article class="card ncard" data-uid="${esc(uid)}" onclick="openVideo(this)">
+  <div class="thumbwrap">${th?`<img src="${th}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="playov">▶</div></div>
+  <div class="pad"><span class="cat">${esc(v.studio||"")}</span><h3>${esc(v.game||v.title||"")}</h3><p>${esc(v.desc||"")}</p>
+  <div>${badges(v)}${tags.slice(0,4).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+  ${v.id?`<div class="actions"><button class="${f?"on":""}" onclick="event.stopPropagation();toggle('favs','${v.id}')">${f?"★ Favorito":"☆ Favoritar"}</button><button class="${sd?"on":""}" onclick="event.stopPropagation();toggle('seen','${v.id}')">${sd?"✓ Assistido":"Marcar assistido"}</button></div>`:""}
+  </div></article>`;
+}
+function card(v){return ncard(v)}
+function openVideo(el){
+ if(el.querySelector("iframe"))return;
+ const v=VIDEO_INDEX[el.dataset.uid];if(!v)return;
+ const tw=el.querySelector(".thumbwrap");if(!tw)return;
+ tw.outerHTML=playerHtml(v,v.game||v.title,true);
+ el.classList.add("cinema");initYtPlayers();
+ setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),60);
+}
+function tutAsVideo(t){return {...t,game:t.title,studio:(t.engine||"")+(t.kind?" · "+t.kind:""),tags:String(t.tags||"").split(" ").filter(Boolean)}}
+let OTIM=[];
+function rowHtml(title,tab,items){
+ if(!items||!items.length)return "";
+ return `<div class="rowwrap"><div class="rowhead"><h2>${esc(title)}</h2><button onclick="go('${tab}')">Ver tudo ›</button></div><div class="row">${items.map(ncard).join("")}</div></div>`;
+}
+function renderHome(){
+ const hero=VIDEOS[0]||GDC[0];
+ const hb=document.getElementById("heroBanner");
+ if(hero&&hb){
+  VIDEO_INDEX[hero.id||hero.embed]=hero;
+  hb.style.backgroundImage=`url(https://i.ytimg.com/vi/${hero.id}/maxresdefault.jpg)`;
+  hb.innerHTML=`<div class="heroinfo"><span class="cat">Em destaque · ${esc(hero.studio||"")}</span><h2>${esc(hero.game||"")}</h2><p>${esc(hero.desc||"")}</p><p>${badges(hero)}</p><button class="playbtn" onclick="playHero()">▶ Assistir</button></div>`;
+ }
+ document.getElementById("homeRows").innerHTML=
+  rowHtml("Protótipos oficiais de jogos famosos","prototipos",VIDEOS)+
+  rowHtml("Palestras da GDC","gdc",GDC)+
+  rowHtml("Tutoriais","tutoriais",TUTS.map(tutAsVideo))+
+  rowHtml("Marketing e lançamento","marketing",MKT)+
+  rowHtml("Otimização e performance","otimizacao",OTIM)+
+  rowHtml("Conceitos e concept art","conceitos",CONCEPTS.filter(v=>v.id||v.embed))+
+  rowHtml("GDD — Game Design Document","gdd",GDDS.filter(v=>v.id||v.embed));
+}
+function playHero(){
+ const hero=VIDEOS[0]||GDC[0];if(!hero)return;
+ go(VIDEOS[0]?"prototipos":"gdc");
+ setTimeout(()=>{const el=document.querySelector(`.ncard[data-uid="${CSS.escape(hero.id)}"]`);if(el)openVideo(el)},80);
+}
 function latestDate(){return VIDEOS.reduce((a,v)=>v.date>a?v.date:a,"")}
 function renderVideos(q=""){
   const d=latestDate();
   const today=VIDEOS.filter(v=>v.date===d);
-  document.getElementById("todayTitle").textContent="Protótipos oficiais — "+d.split("-").reverse().join("/");
-  document.getElementById("todayGrid").innerHTML=today.map(card).join("");
+  renderHome();
   let list=VIDEOS.filter(v=>(v.game+v.studio+v.desc+v.tags.join(" ")).toLowerCase().includes(q.toLowerCase()));
   if(onlyFavs)list=list.filter(v=>favs.includes(v.id));
   document.getElementById("libGrid").innerHTML=list.length?list.map(card).join(""):"<p class='sub'>Nenhum vídeo encontrado.</p>";
@@ -532,14 +633,14 @@ function renderFeed(){
 renderPortals();
 let tutFilter="Todas",tutSubject="Todos assuntos",tutQuery="";
 function renderTuts(){
- const engines=["Todas","Godot","Unity","Unreal"];
+ const engines=["Todas","Godot","Unity","Unreal","Blender","Aseprite"];
  document.getElementById("tutChips").innerHTML=engines.map(e=>`<button class="chip ${tutFilter===e?"active":""}" onclick="setTut('${e}')">${e}</button>`).join("");
- const subjects=["Todos assuntos","Iniciante","Programação","2D","3D","Blueprints","Iluminação"];
- const subjMap={"Iniciante":"iniciante começo introdução","Programação":"programação scripting código C#","2D":"2D","3D":"3D","Blueprints":"Blueprints","Iluminação":"iluminação"};
+ const subjects=["Todos assuntos","Iniciante","Programação","2D","Pixel art","3D","Modelagem 3D","Blueprints","Iluminação","Shaders","Texturas e materiais"];
+ const subjMap={"Iniciante":"iniciante","Programação":"programação","2D":"2D","Pixel art":"pixel","3D":"3D","Modelagem 3D":"modelagem","Blueprints":"Blueprints","Iluminação":"iluminação","Shaders":"shader","Texturas e materiais":"materiais"};
  document.getElementById("tutSubjectChips").innerHTML=subjects.map(e=>`<button class="chip ${tutSubject===e?"active":""}" onclick="setTutSubject('${e}')">${e}</button>`).join("");
  const q=tutQuery.toLowerCase();
  const list=TUTS.filter(t=>(tutFilter==="Todas"||t.engine===tutFilter)&&(tutSubject==="Todos assuntos"||(t.tags||"").toLowerCase().includes(subjMap[tutSubject].split(" ")[0].toLowerCase()))&&(!q||(t.title+" "+t.desc+" "+(t.tags||"")+" "+t.engine).toLowerCase().includes(q)));
- document.getElementById("tutGrid").innerHTML=list.length?list.map(t=>{return `<article class="card">${playerHtml(t,t.title)}<div class="body"><span class="cat">${esc(t.engine)} · ${esc(t.kind)}</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p><p>${badges(t)}${(t.tags||"").split(" ").filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</p></div></article>`}).join(""):"<p class='sub'>Nenhum tutorial encontrado para essa busca.</p>";
+ document.getElementById("tutGrid").innerHTML=list.length?list.map(t=>ncard(tutAsVideo(t))).join(""):"<p class='sub'>Nenhum tutorial encontrado para essa busca.</p>";
 }
 function setTut(e){tutFilter=e;renderTuts()}
 function setTutSubject(e){tutSubject=e;renderTuts()}
@@ -565,7 +666,6 @@ function renderHomeContent(){
  if(btn){btn.style.display=HUB.length>6?"":"none";btn.textContent=homeContentExpanded?"Mostrar menos":`Ver todos os conteúdos (${HUB.length})`;}
 }
 function toggleHomeContent(){homeContentExpanded=!homeContentExpanded;renderHomeContent();}
-document.getElementById("homeGdc").innerHTML=GDC.slice(0,3).map(card).join("");
 renderHomeContent();
 
 
@@ -598,6 +698,7 @@ function mediaCard(v){
 document.getElementById("conceptGrid").innerHTML=CONCEPTS.map(mediaCard).join("");
 document.getElementById("gddGrid").innerHTML=GDDS.map(mediaCard).join("");
 document.getElementById("mktGrid").innerHTML=MKT.map(mediaCard).join("");
+renderHome();
 
 
 let CONTACTS=[
@@ -665,8 +766,8 @@ function renderAll(){
  document.getElementById("areas").innerHTML=AREAS.map(([t,d])=>`<article class="card"><div class="pad"><span class="cat">Área</span><h3>${t}</h3><p>${d}</p></div></article>`).join("");
  document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="check(${i},this.checked)"><span>${c}</span></label>`).join("");
  document.getElementById("opps").innerHTML=OPPS.map(o=>`<article class="card"><div class="pad"><span class="cat">${esc(o.cat)}</span><h3>${esc(o.name)}</h3><p>${esc(o.desc)}</p><div class="actions"><a class="btn" href="${o.url}" target="_blank" rel="noopener">Abrir ↗</a></div></div></article>`).join("");
- document.getElementById("homeGdc").innerHTML=GDC.slice(0,3).map(card).join("");
- renderHomeContent();
+  renderHomeContent();
+ document.getElementById("otimGrid").innerHTML=OTIM.map(mediaCard).join("");
  document.getElementById("conceptGrid").innerHTML=CONCEPTS.map(mediaCard).join("");
  document.getElementById("gddGrid").innerHTML=GDDS.map(mediaCard).join("");
  document.getElementById("mktGrid").innerHTML=MKT.map(mediaCard).join("");
@@ -688,6 +789,7 @@ function applyPortalData(d){
  if(Array.isArray(d.concepts)&&d.concepts.length)CONCEPTS=d.concepts;
  if(Array.isArray(d.gdds)&&d.gdds.length)GDDS=d.gdds;
  if(Array.isArray(d.mkt)&&d.mkt.length)MKT=d.mkt;
+ if(Array.isArray(d.otimizacao))OTIM=d.otimizacao;
  if(Array.isArray(d.contacts)&&d.contacts.length)CONTACTS=d.contacts;
  return true;
 }

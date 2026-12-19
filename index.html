@@ -549,7 +549,7 @@ function openVideo(el){
  setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),60);
 }
 function tutAsVideo(t){return {...t,game:t.title,studio:(t.engine||"")+(t.kind?" · "+t.kind:""),tags:String(t.tags||"").split(" ").filter(Boolean)}}
-let OTIM=[];
+let OTIM=[];let CONCEPTS=[],GDDS=[],MKT=[];
 function rowHtml(title,tab,items){
  if(!items||!items.length)return "";
  return `<div class="rowwrap"><div class="rowhead"><h2>${esc(title)}</h2><button onclick="go('${tab}')">Ver tudo ›</button></div><div class="row">${items.map(ncard).join("")}</div></div>`;
@@ -670,21 +670,21 @@ renderHomeContent();
 
 
 
-let CONCEPTS=[
+CONCEPTS=[
  {"img": "https://www.clipstudio.net/pt/conceptart/art-style/", "game": "Estilos e inspirações para concept art", "studio": "Clip Studio Paint · em português", "desc": "Concept realista x estilizado e tipos de trabalho para personagens, ambientes, props, veículos e mechas — para decidir a direção visual antes dos assets finais.", "tags": ["concept art", "direção visual", "PT"]},
  {"img": "https://www.clipstudio.net/pt/conceptart/beginners-guide/", "game": "Guia básico de concept art", "studio": "Clip Studio Paint · em português", "desc": "O que é concept art (ambiente, personagem, figurino) e como ela vira base para modelos 3D, animação e cenários.", "tags": ["concept art", "pré-produção", "PT"]},
  {id:"J7vmC7NJ724",game:"Concept de cenário e props com 3 valores",studio:"Xia Taptara · legendas em português no player",desc:"Pintar ambientes e props legíveis com luz, meio-tom e sombra, do concept 2D ao kit modular 3D para Unity e Unreal.",tags:["concept art","cenário","legendado PT"]},
  {img:"https://tips.clip-studio.com/pt-br/articles/1647",game:"Renderização rápida para concept art",studio:"Dado Almeida · Clip Studio TIPS em português",desc:"Processo brasileiro de pintura digital para concept de personagem: volumes, cor e materiais em lotes, pronto para produção.",tags:["concept art","personagem","PT-BR"]},
  {img:"https://cursogame.dev/blog/concept-art-de-cenario",game:"Concept de cenário para jogo 2D",studio:"CursoGame.Dev · em português",desc:"Thumbnails em cinza, pintura-chave, paleta do bioma e faixa jogável marcada antes de produzir qualquer tile.",tags:["concept art","2D","PT-BR"]}
 ];
-let GDDS=[
+GDDS=[
  {"img": "https://unity.com/pt/blog/one-page-game-design-document", "game": "GDD de uma página: planeje seu primeiro jogo", "studio": "Unity (oficial) · em português", "desc": "Guia oficial da Unity com método MoSCoW para separar essencial de cortável, modelo preenchível e exemplo completo.", "tags": ["GDD", "one-page", "PT"]},
  {"img": "https://ai-game.dev/pt-br/blog/game-design-document-template", "game": "Modelo de GDD gratuito em 12 seções", "studio": "ai-game.dev · em português", "desc": "Template seção por seção: visão geral, core loop, mecânicas, controles, progressão e economia, com regras de escrita precisas.", "tags": ["GDD", "template", "PT-BR"]},
  {id:"nWP2mT73IMg",game:"Você já faz GDD e nem sabe",studio:"NoneClass · em português",desc:"GDD não é documento chato: é o que organiza ideias, segura o escopo e responde as perguntas certas do seu jogo.",tags:["GDD","PT-BR","iniciante"]},
  {id:"M-ZwTCNcoLI",game:"GDD de uma página na prática",studio:"Danilo Filitto · em português",desc:"Brainstorming e One-Page GDD dentro de um projeto real na Unity, do conceito ao polimento.",tags:["GDD","one-page","PT-BR"]},
  {id:"G_tkJSjbiPw",game:"Do GDD ao protótipo jogável",studio:"Solo Game Dev · em português",desc:"Entrevista para fechar o GDD, direção de arte e planta de level design antes de abrir a engine.",tags:["GDD","protótipo","PT-BR"]}
 ];
-let MKT=[
+MKT=[
  {"img": "https://gameassets.cloud/blog/como-divulgar-seu-jogo-indie-na-steam-e-gerar-vendas", "game": "Divulgar seu jogo indie na Steam e gerar vendas", "studio": "GameAssets · em português", "desc": "Otimização da página, acúmulo de wishlists, regra dos 5 segundos do trailer e arte de cápsula para transformar wishlist em venda.", "tags": ["marketing", "Steam", "PT-BR"]},
  {"img": "https://cursogame.dev/blog/marketing-jogos-indie-estrategias", "game": "Marketing indie com pouca verba", "studio": "CursoGame.Dev · em português", "desc": "Calendário em quatro fases — fundação, tração, aceleração com demo e lançamento — começando antes de o jogo ficar pronto.", "tags": ["marketing", "lançamento", "PT-BR"]},
  {id:"kpb2Ab8x7Zg",game:"Por que wishlists importam",studio:"Chris Zukowski · legendas em português no player",desc:"O especialista em marketing indie explica o que a lista de desejos da Steam realmente faz pelo lançamento.",tags:["Steam","wishlist","legendado PT"]},

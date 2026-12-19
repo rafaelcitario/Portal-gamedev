@@ -233,7 +233,7 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
   Portal Gamedev — do zero ao lançamento. Conteúdo curado diariamente: apenas protótipos oficiais de jogos famosos, sem vazamentos. Vídeos incorporados dos canais oficiais/originais no YouTube. Favoritos, assistidos e checklist ficam salvos neste navegador.
 </footer>
 <script>
-const VIDEOS=[
+let VIDEOS=[
  {"id": "gDZBRhjy_ME", "game": "Resident Evil 0 — protótipo de Nintendo 64", "studio": "Capcom (canal oficial de Resident Evil)", "date": "2026-12-19", "desc": "A Capcom compara as mesmas cenas no protótipo cancelado de N64, no GameCube e no remaster. Lição: ao trocar de plataforma, preservar conceito e cenas-chave mantém a identidade. Sem legenda PT verificada.", "tags": ["Capcom", "Resident Evil", "N64", "sem legenda PT verificada"]},
  {"id": "i9yAufVw3EA", "game": "Sonic Frontiers — protótipo inicial (TGS)", "studio": "SEGA / Sonic Team (especial da Tokyo Game Show)", "date": "2026-12-19", "desc": "Ilha mais vazia e Titãs com um terço do tamanho final; Iizuka mandou triplicar a escala. Protótipo por volta de 53:44. Lição: escala é design e precisa ser testada em jogo. Programa japonês, sem legenda PT verificada.", "tags": ["SEGA", "Sonic", "TGS", "sem legenda PT verificada"]},
  {"id": "1I7mqglIYLM", "game": "Overwatch — protótipos e a origem em Titan", "studio": "Blizzard (painel da BlizzCon 2017)", "date": "2026-12-19", "desc": "Primeiros testes jogáveis de 2013–2014 reaproveitando o MMO cancelado Titan. Lição: projeto cancelado pode virar matéria-prima com protótipo rápido e escopo menor. Sem legenda PT verificada.", "tags": ["Blizzard", "Overwatch", "BlizzCon", "sem legenda PT verificada"]},
@@ -244,7 +244,7 @@ const VIDEOS=[
  {id:"0IJMXW0_dcU",game:"Splatoon — protótipo tofu",studio:"Nintendo",date:"2026-12-19",desc:"Cubos de tofu preto e branco atirando tinta: a origem de Splatoon, divulgada pela Nintendo na GDC. Upload é recorte da apresentação oficial.",tags:["Nintendo","Splatoon","GDC"]},
  {id:"-eq8NwuYBO8",game:"God of War (2018)",studio:"Santa Monica Studio",date:"2026-12-19",desc:"Protótipo de 2015 apresentado à Sony para aprovar o projeto, já com Atreus e o machado Leviathan.",tags:["PlayStation","God of War","pitch"]}
 ];
-const GDC=[
+let GDC=[
  {"id": "d9OP7vnhbMM", "game": "2002 GDC Choice Awards", "studio": "GDC · publicado em 14/12/2026", "desc": "Cerimônia histórica de 2002 republicada no canal oficial da GDC (prêmios da indústria e IGF). Sem legenda PT verificada.", "tags": ["GDC", "história", "prêmios"]},
  {"id": "NREc7dNlUs0", "game": "Game Preservation: How Today's Choices Become Tomorrow's History", "studio": "GDC · publicado em 14/12/2026", "desc": "Painel sobre preservação de jogos e como as escolhas de hoje viram a história de amanhã. Sem legenda PT verificada.", "tags": ["GDC", "preservação", "história"]},
  {id:"21xmWatmL_k",game:"Oregon Trail — Classic Game Postmortem",studio:"GDC 2017 · Don Rawitsch",desc:"O co-criador conta como um jogo de mainframe feito por professores virou fenômeno educacional por mais de 20 anos.",tags:["clássico","simulação","post-mortem"]},
@@ -280,7 +280,7 @@ const GDC=[
  {id:"0IUaGQhlPwo",game:"Darkest Dungeon — post-mortem de design",studio:"GDC 2016 · Tyler Sigman (Red Hook)",desc:"O que deu certo e o que deu errado no design do RPG gótico de estresse psicológico.",tags:["design","indie","post-mortem"]}
 
 ];
-const TRAIL=[
+let TRAIL=[
  ["1. Fundamentos de game design","Loop central, objetivo, regras, feedback e dificuldade. Estude protótipos famosos e anote: qual é a diversão em 10 segundos?"],
  ["2. Prototipagem rápida","Um protótipo jogável por semana, feio de propósito. Se não for divertido com quadrados, não será com arte bonita."],
  ["3. Engine e programação","Escolha uma engine e termine projetos pequenos nela. Começar em 2D/mobile reduz o escopo e acelera o aprendizado."],
@@ -292,7 +292,7 @@ const TRAIL=[
  ["9. Página e comunidade","Página na itch.io/Steam cedo, GIFs do gameplay, devlogs e lista de interessados."],
  ["10. Lançamento e pós-lançamento","Build testada, preço, data, divulgação, correções rápidas e aprendizado para o próximo jogo."]
 ];
-const AREAS=[
+let AREAS=[
  ["Game design","Loops, mecânicas, sistemas, level design, narrativa, balanceamento e UX de jogos."],
  ["Programação","Lógica, engines, gameplay, IA, física, multiplayer, otimização e ferramentas."],
  ["Arte 2D e pixel art","Desenho, sprites, animação 2D, concept art e interface."],
@@ -302,7 +302,7 @@ const AREAS=[
  ["Negócios e lançamento","Steam, itch.io, mobile, consoles, preço, marketing e métricas."],
  ["Carreira","Portfólio, vagas, freelas, entrevistas e formação."]
 ];
-const GUIDES=[
+let GUIDES=[
  {cat:"Game design",title:"O teste dos 10 segundos: seu jogo é divertido sem arte?",body:"<p>Antes de desenhar qualquer coisa, monte a mecânica central com quadrados e cores. Se um estranho não entender o objetivo e não sentir vontade de repetir a ação em 10 segundos, o problema é design, não arte.</p><ul><li>Defina o verbo principal: pular, atirar, coletar, fugir, construir.</li><li>Dê feedback imediato: som, movimento, número, tremida de tela.</li><li>Mostre progresso visível a cada poucos segundos.</li></ul><p>É exatamente assim que nasceram os protótipos da nossa biblioteca: tofu atirando tinta virou Splatoon.</p>"},
  {cat:"Prototipagem",title:"Um protótipo por semana: o treino que mais acelera um dev solo",body:"<p>Escolha uma mecânica, construa a menor versão jogável em poucos dias e mostre para alguém. Anote o que funcionou e descarte sem dó.</p><ul><li>Escopo de uma tela ou uma fase curta.</li><li>Arte provisória assumida, sem vergonha.</li><li>Uma pergunta por protótipo: isto é divertido? isto é legível? isto vicia?</li></ul>"},
  {cat:"Programação",title:"Godot, Unity ou Unreal: como escolher sem travar",body:"<p>Para começar solo e 2D/mobile, o Godot é leve, gratuito e direto. Unity tem o maior ecossistema de tutoriais e vagas. Unreal brilha em 3D de alto padrão visual, mas pesa mais no escopo.</p><p>A regra prática: escolha uma, termine três jogos pequenos nela e só então reavalie. Trocar de engine toda semana é a forma mais comum de nunca lançar.</p>"},
@@ -320,7 +320,7 @@ const GUIDES=[
  {cat:"Produção",title:"Early access sem queimar o jogo",body:"<p>Lançar cedo pode financiar e melhorar o jogo, mas a primeira impressão fica. Entre com o núcleo divertido pronto e um plano claro de atualizações.</p><ul><li>Comunique o que falta e o que nunca virá.</li><li>Atualize em ritmo que você aguenta manter.</li><li>Ouça a comunidade sem entregar o volante a ela.</li></ul>"}
 
 ];
-const TOOLS=[
+let TOOLS=[
  {"cat": "Arte 3D", "name": "Blockbench", "desc": "Editor 3D low-poly gratuito e open source, com pintura pixel art e animação; roda no desktop e no navegador.", "url": "https://blockbench.net/"},
  {"cat": "Level design", "name": "Tiled", "desc": "Editor gratuito e open source de mapas 2D em tiles, com camadas de objetos; exporta para Godot, Unity e outras engines.", "url": "https://www.mapeditor.org/"},
  {"cat": "Assets", "name": "Poly Haven", "desc": "HDRIs, texturas PBR e modelos 3D gratuitos, todos CC0. Confira a licença oficial.", "url": "https://polyhaven.com/license"},
@@ -344,7 +344,7 @@ const TOOLS=[
  {cat:"Publicação",name:"Steamworks",desc:"Documentação oficial para publicar e gerenciar seu jogo na Steam.",url:"https://partner.steamgames.com/"}
 
 ];
-const OPPS=[
+let OPPS=[
  {"cat": "Game jams", "name": "GIGAJAM #4 — Especial de Fim de Ano", "desc": "Jam remota de 20/12/2026 às 20h a 10/01/2027 às 23h59 (Brasília), solo ou até 6 pessoas, entrega pelo itch.io. Prêmios de US$ 100/50/25.", "url": "https://itch.io/jam/gigajam4"},
  {"cat": "Festival", "name": "gamescom latam BIG Festival 2027 — inscrição de jogos", "desc": "Inscrição gratuita até 15/01/2027 às 23h59 (Brasília). Jogo jogável, mesmo alpha/beta/Early Access, ou lançado a partir de 22/04/2025.", "url": "https://latam.gamescom.global/pt/big-festival/"},
  {"cat": "Prêmio", "name": "4º Prêmio Brasil Tá Pra Game (EmbraturLAB + ABRAGAMES)", "desc": "R$ 190 mil no total para jogos com referências brasileiras. Só CNPJ ativo (MEI não pode) e jogo completo comercializado há 3+ meses. Confira o prazo no regulamento oficial — divulgações divergem.", "url": "https://www.gov.br/cultura/pt-br/assuntos/noticias/abertas-as-inscricoes-para-4o-premio-brasil-ta-pra-game"},
@@ -356,7 +356,7 @@ const OPPS=[
  {cat:"Publicação",name:"Steam Direct",desc:"O caminho oficial para colocar seu jogo na Steam e começar a lista de desejos.",url:"https://partner.steamgames.com/steamdirect"}
 
 ];
-const TUTS=[
+let TUTS=[
  {"engine": "Unity", "kind": "Vídeo oficial · 18/12/2026", "video": "T_KgWNxSGFo", "tags": "iniciante mobile monetização primeiro jogo", "title": "Make your first mobile game (with monetization)", "desc": "Canal oficial da Unity: primeiro jogo mobile com monetização. Sem legenda PT verificada."},
  {"engine": "Unity", "kind": "Vídeo oficial · 17/12/2026", "video": "2TwOTSJ2CYs", "tags": "3D novidades Unity 6.7 LTS", "title": "Exploring Unity 6.7", "desc": "Canal oficial da Unity explorando a versão 6.7. Sem legenda PT verificada."},
  {"engine": "Unity", "kind": "Vídeo oficial · 14/12/2026", "video": "y-0yIZkCa4g", "tags": "2D 3D personagens URP", "title": "Bring 3D characters into 2D Games — Bunny Blitz", "desc": "Tutorial oficial da Unity: personagens 3D em jogo 2D com troca de personagem. Sem legenda PT verificada."},
@@ -369,7 +369,7 @@ const TUTS=[
  {engine:"Unreal",kind:"Playlist · todos os vídeos",list:"UUBobmJyzsJ6Ll7UbfhI4iwQ",tags:"Blueprints iluminação materiais cinemáticas 3D",title:"Unreal Engine — canal oficial completo",desc:"Todos os vídeos do canal oficial da Unreal: tutoriais, Blueprints, iluminação, materiais, cinemáticas e novidades de cada versão."},
  {engine:"Unreal",kind:"Vídeo · começo",video:"pwwuUOHGHqE",tags:"iniciante introdução começo 3D",title:"Introducing Unreal Engine",desc:"Vídeo oficial de introdução da Epic: o que a engine faz e por onde começar, antes de mergulhar nos tutoriais."}
 ];
-const HUB=[
+let HUB=[
  {"date": "2026-12-19", "src": "Game Developer", "cat": "Negócios / lançamento", "title": "Estúdio de Rob Pardo anuncia fechamento 11 dias depois do lançamento", "url": "https://www.gamedeveloper.com/pc/blizzard-vet-rob-pardo-s-studio-announces-shutdown-eleven-days-after-game-launch", "body": "<p>A Bonfire Studios, de Rob Pardo (ex-Blizzard), anunciou o fechamento do estúdio e de Arkheron, PvP em equipes em desenvolvimento desde 2018 e lançado em 27 de novembro de 2026 em Acesso Antecipado. Segundo o comunicado, o financiamento foi esticado ao máximo, o lançamento saiu antes do ponto desejado e com pouca visibilidade; em onze dias, a receita não sustentava a empresa, mesmo com avaliações “Muito Positivas” na Steam. Haverá reembolsos, atualização final e desligamento dos servidores até 31 de dezembro de 2026.</p><p>A frase mais direta do comunicado: a equipe era melhor fazendo jogos do que comercializando-os.</p><p><strong>Lição para dev solo:</strong> qualidade e boas avaliações não substituem descoberta. Valide público e construa visibilidade durante o desenvolvimento; escopo menor e marketing contínuo são tão decisivos quanto o jogo.</p>"},
  {"date": "2026-12-19", "src": "80 Level", "cat": "Engines / ferramentas", "title": "Unreal Engine 5.9: automação, agentes de IA, build para navegador e nova licença", "url": "https://80.lv/articles/unreal-engine-5-9-is-here-with-ai-tools-browser-builds-new-license", "body": "<p>A Epic lançou a UE 5.9, última grande versão antes da UE6 (que removerá Blueprints e o Gameplay Framework, segundo a matéria). O foco é automação: Python expandido, agentes de IA via Unreal Assistant/MCP que observam a viewport, testam gameplay e constroem níveis, e o Unreal Canvas gerando imagens, malhas e vídeos dentro do editor.</p><p>Há ainda Gaussian Splats experimentais, build para navegador, melhorias de Nanite e nova licença que permite distribuir o código-fonte e eleva o limite de receita sem licenças por assento para US$ 10 milhões.</p><p><strong>Lição para dev solo:</strong> o ganho imediato é automatizar tarefas repetitivas. E acompanhe o roteiro da sua engine: migração futura é custo de produção.</p>"},
  {"date": "2026-12-19", "src": "80 Level", "cat": "Game design / direção visual", "title": "Criadores de Venba mostram troca de perspectiva em Veera", "url": "https://80.lv/articles/venba-developer-shows-perspective-switching-mechanic-in-its-new-game-veera", "body": "<p>A Visai Games (Venba) detalhou Veera, aventura de ação desenhada à mão e “quase 2D”: ao trocar de personagem, a perspectiva muda e revela outra leitura do mesmo lugar. Três crianças matam Deus sem querer, assumem o papel e respondem às orações da aldeia na antiga era Tamil Sangam.</p><p>Cada personagem tem ponto de vista e habilidades próprias; trocar entre eles expõe pontos fracos escondidos no ambiente e nas situações.</p><p><strong>Lição para dev solo:</strong> reutilizar o mesmo cenário com leituras diferentes gera profundidade sem dobrar o conteúdo. Mecânica forte nasce de narrativa + câmera + personagem.</p>"},
@@ -386,7 +386,7 @@ const HUB=[
  {date:"2026-12-19",src:"GamesIndustry.biz",cat:"Indústria",title:"GameMaker anuncia demissões e novo modelo de negócio",url:"https://www.gamesindustry.biz/",body:"<p>A GameMaker, engine muito usada por indies 2D, anunciou cortes de equipe e reestruturação do modelo de negócio em busca de sustentabilidade, sem divulgar o número de afetados.</p><p>Quem usa GameMaker deve acompanhar os termos novos e garantir exportação e backup do projeto. Dependência de engine é risco real de produção.</p><p><strong>Lição:</strong> engine é dependência de negócio. Antes de apostar anos num projeto, saiba o custo, a saúde da empresa por trás da ferramenta e qual é seu plano B de exportação.</p>"},
  {date:"2026-12-19",src:"Game Maker's Toolkit",cat:"Game design",title:"Meu jogo foi clonado com IA: e agora?",url:"https://gamemakerstoolkit.com/",body:"<p>Mark Brown conta que dois devs recriaram o núcleo do seu jogo de palavras Word Play com ajuda de IA em dias, contra os sete meses que ele levou, e discute o que isso significa para quem faz jogo indie hoje.</p><p>A discussão vale para qualquer gênero: clone copia mecânica, não copia comunidade, atualizações, marca nem a relação com os jogadores.</p><p><strong>Lição:</strong> mecânica sozinha não protege ninguém. O que defende seu jogo é marca, comunidade, acabamento, conteúdo e velocidade de atualização.</p>"}
 ];
-const PORTALS=[
+let PORTALS=[
  {cat:"Todos",name:"Game Developer",desc:"A antiga Gamasutra: notícias da indústria, blogs de devs e o maior arquivo de post-mortems de jogos famosos.",url:"https://www.gamedeveloper.com/"},
  {cat:"Todos",name:"GDC Vault",desc:"Arquivo oficial das palestras da Game Developers Conference, com muito conteúdo gratuito.",url:"https://www.gdcvault.com/"},
  {cat:"Todos",name:"GamesIndustry.biz",desc:"O portal de negócios da indústria: mercado, empresas, empregos e tendências.",url:"https://www.gamesindustry.biz/"},
@@ -411,7 +411,7 @@ const PORTALS=[
  {cat:"Brasil",name:"Fábrica de Jogos",desc:"Tutoriais e conteúdo em português para projetar games divertidos.",url:"https://www.fabricadejogos.net/"},
  {cat:"Brasil",name:"Gamedev Brasil",desc:"Comunidade brasileira para networking e acompanhar jogos feitos no país.",url:"https://www.gamedev.com.br/"}
 ];
-const CHECKS=["Protótipo divertido validado com playtest","Escopo fechado e lista de cortes feita","Página do jogo criada (itch.io e/ou Steam)","Trailer/GIFs de gameplay prontos","Build testada em máquina limpa","Preço e data definidos","Press kit simples pronto","Plano de divulgação da semana de lançamento","Backup do projeto e da build final"];
+let CHECKS=["Protótipo divertido validado com playtest","Escopo fechado e lista de cortes feita","Página do jogo criada (itch.io e/ou Steam)","Trailer/GIFs de gameplay prontos","Build testada em máquina limpa","Preço e data definidos","Press kit simples pronto","Plano de divulgação da semana de lançamento","Backup do projeto e da build final"];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 let favs=store.get("favs",[]),seen=store.get("seen",[]),done=store.get("done",[]),onlyFavs=false,toolCat="Todas";
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
@@ -491,7 +491,7 @@ renderTuts();
 
 function openReader(html){document.getElementById("readerBody").innerHTML=html;document.getElementById("reader").classList.add("open")}
 function closeReader(){document.getElementById("reader").classList.remove("open")}
-const STUDY={
+let STUDY={
  "Todos":"<p>Use como leitura de fundo da indústria: post-mortems e notícias mostram como jogos reais nascem, falham e vendem.</p><ul><li>Leia 1 post-mortem por semana e anote 3 decisões do time.</li><li>Compare com o seu projeto: o que você faria igual?</li><li>Guarde referências de escopo, prazo e corte.</li></ul>",
  "Gamedevs":"<p>É onde o jogo sai da cabeça e vira produto: publicar, testar, receber feedback e construir público.</p><ul><li>Publique cedo, mesmo pequeno.</li><li>Devlog curto toda semana vale mais que silêncio perfeito.</li><li>Feedback de estranhos &gt; opinião de amigos.</li></ul>",
  "Artistas":"<p>Referência visual e crítica: o olho treina vendo trabalho profissional e o processo por trás dele.</p><ul><li>Salve 5 referências por estudo, não 500.</li><li>Copie para aprender, depois mude uma variável.</li><li>Mostre processo, não só resultado.</li></ul>",
@@ -504,21 +504,21 @@ document.getElementById("homeContent").innerHTML=HUB.slice(0,6).map(h=>`<article
 
 
 
-const CONCEPTS=[
+let CONCEPTS=[
  {"img": "https://www.clipstudio.net/pt/conceptart/art-style/", "game": "Estilos e inspirações para concept art", "studio": "Clip Studio Paint · em português", "desc": "Concept realista x estilizado e tipos de trabalho para personagens, ambientes, props, veículos e mechas — para decidir a direção visual antes dos assets finais.", "tags": ["concept art", "direção visual", "PT"]},
  {"img": "https://www.clipstudio.net/pt/conceptart/beginners-guide/", "game": "Guia básico de concept art", "studio": "Clip Studio Paint · em português", "desc": "O que é concept art (ambiente, personagem, figurino) e como ela vira base para modelos 3D, animação e cenários.", "tags": ["concept art", "pré-produção", "PT"]},
  {id:"J7vmC7NJ724",game:"Concept de cenário e props com 3 valores",studio:"Xia Taptara · legendas em português no player",desc:"Pintar ambientes e props legíveis com luz, meio-tom e sombra, do concept 2D ao kit modular 3D para Unity e Unreal.",tags:["concept art","cenário","legendado PT"]},
  {img:"https://tips.clip-studio.com/pt-br/articles/1647",game:"Renderização rápida para concept art",studio:"Dado Almeida · Clip Studio TIPS em português",desc:"Processo brasileiro de pintura digital para concept de personagem: volumes, cor e materiais em lotes, pronto para produção.",tags:["concept art","personagem","PT-BR"]},
  {img:"https://cursogame.dev/blog/concept-art-de-cenario",game:"Concept de cenário para jogo 2D",studio:"CursoGame.Dev · em português",desc:"Thumbnails em cinza, pintura-chave, paleta do bioma e faixa jogável marcada antes de produzir qualquer tile.",tags:["concept art","2D","PT-BR"]}
 ];
-const GDDS=[
+let GDDS=[
  {"img": "https://unity.com/pt/blog/one-page-game-design-document", "game": "GDD de uma página: planeje seu primeiro jogo", "studio": "Unity (oficial) · em português", "desc": "Guia oficial da Unity com método MoSCoW para separar essencial de cortável, modelo preenchível e exemplo completo.", "tags": ["GDD", "one-page", "PT"]},
  {"img": "https://ai-game.dev/pt-br/blog/game-design-document-template", "game": "Modelo de GDD gratuito em 12 seções", "studio": "ai-game.dev · em português", "desc": "Template seção por seção: visão geral, core loop, mecânicas, controles, progressão e economia, com regras de escrita precisas.", "tags": ["GDD", "template", "PT-BR"]},
  {id:"nWP2mT73IMg",game:"Você já faz GDD e nem sabe",studio:"NoneClass · em português",desc:"GDD não é documento chato: é o que organiza ideias, segura o escopo e responde as perguntas certas do seu jogo.",tags:["GDD","PT-BR","iniciante"]},
  {id:"M-ZwTCNcoLI",game:"GDD de uma página na prática",studio:"Danilo Filitto · em português",desc:"Brainstorming e One-Page GDD dentro de um projeto real na Unity, do conceito ao polimento.",tags:["GDD","one-page","PT-BR"]},
  {id:"G_tkJSjbiPw",game:"Do GDD ao protótipo jogável",studio:"Solo Game Dev · em português",desc:"Entrevista para fechar o GDD, direção de arte e planta de level design antes de abrir a engine.",tags:["GDD","protótipo","PT-BR"]}
 ];
-const MKT=[
+let MKT=[
  {"img": "https://gameassets.cloud/blog/como-divulgar-seu-jogo-indie-na-steam-e-gerar-vendas", "game": "Divulgar seu jogo indie na Steam e gerar vendas", "studio": "GameAssets · em português", "desc": "Otimização da página, acúmulo de wishlists, regra dos 5 segundos do trailer e arte de cápsula para transformar wishlist em venda.", "tags": ["marketing", "Steam", "PT-BR"]},
  {"img": "https://cursogame.dev/blog/marketing-jogos-indie-estrategias", "game": "Marketing indie com pouca verba", "studio": "CursoGame.Dev · em português", "desc": "Calendário em quatro fases — fundação, tração, aceleração com demo e lançamento — começando antes de o jogo ficar pronto.", "tags": ["marketing", "lançamento", "PT-BR"]},
  {id:"kpb2Ab8x7Zg",game:"Por que wishlists importam",studio:"Chris Zukowski · legendas em português no player",desc:"O especialista em marketing indie explica o que a lista de desejos da Steam realmente faz pelo lançamento.",tags:["Steam","wishlist","legendado PT"]},
@@ -534,7 +534,7 @@ document.getElementById("gddGrid").innerHTML=GDDS.map(mediaCard).join("");
 document.getElementById("mktGrid").innerHTML=MKT.map(mediaCard).join("");
 
 
-const CONTACTS=[
+let CONTACTS=[
  {"cat": "Publishers internacionais", "name": "Akupara Games", "where": "EUA", "desc": "Publisher indie full-service (desenvolvimento, marketing, porting, distribuição). Pede pitch deck, build jogável e vídeo de gameplay.", "contact": "team@akuparagames.com / formulário oficial", "url": "https://www.akuparagames.com/pitch-a-game/"},
  {"cat": "Publishers internacionais", "name": "DreadXP", "where": "EUA", "desc": "Publica só jogos de horror. Exige build jogável, pitch deck e/ou GDD, cronograma, orçamento e trailer. Sem IA generativa, nem em placeholders.", "contact": "Página oficial de pitch", "url": "https://dreadxp.com/how-to-pitch-dreadxp/"},
  {"cat": "Publishers internacionais", "name": "Whitethorn Games", "where": "EUA", "desc": "Jogos relaxantes e acessíveis (Botany Manor, APICO). Aceita pitch em qualquer estágio; prioriza demo, vídeo, orçamento e cronograma.", "contact": "hello@whitethorngames.com", "url": "https://whitethorngames.com/publishing"},
@@ -580,6 +580,52 @@ renderContacts();
 
 const start=location.hash.replace("#","");
 if(start&&document.getElementById(start))go(start);
+
+// Conteúdo via API (Cloudflare Worker). Preencha PORTAL_API_URL após o deploy.
+// Se a API falhar ou estiver vazia, valem os dados embutidos acima (fallback).
+const PORTAL_API_URL="https://portal-gamedev-api.portal-gamedev.workers.dev";
+function renderAll(){
+ renderVideos(document.getElementById("search").value);
+ renderGdc(document.getElementById("gdcSearch").value);
+ renderTools();renderPortals();renderTuts();renderContacts();
+ document.getElementById("trail").innerHTML=TRAIL.map(([t,d])=>`<div class="step"><h3>${t}</h3><p>${d}</p></div>`).join("");
+ document.getElementById("areas").innerHTML=AREAS.map(([t,d])=>`<article class="card"><div class="pad"><span class="cat">Área</span><h3>${t}</h3><p>${d}</p></div></article>`).join("");
+ document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="check(${i},this.checked)"><span>${c}</span></label>`).join("");
+ document.getElementById("opps").innerHTML=OPPS.map(o=>`<article class="card"><div class="pad"><span class="cat">${esc(o.cat)}</span><h3>${esc(o.name)}</h3><p>${esc(o.desc)}</p><div class="actions"><a class="btn" href="${o.url}" target="_blank" rel="noopener">Abrir ↗</a></div></div></article>`).join("");
+ document.getElementById("homeGdc").innerHTML=GDC.slice(0,3).map(card).join("");
+ document.getElementById("homeContent").innerHTML=HUB.slice(0,6).map(h=>`<article class="hubitem"><span class="cat">${esc(h.cat)} · ${esc(h.src)}</span><h3>${esc(h.title)}</h3>${h.body}<p class="src">Fonte: ${esc(h.src)} · coletado em ${h.date.split("-").reverse().join("/")}</p>${h.url?`<p><a href="${h.url}" target="_blank" rel="noopener">Ler a publicação original na fonte ↗</a></p>`:""}</article>`).join("");
+ document.getElementById("conceptGrid").innerHTML=CONCEPTS.map(mediaCard).join("");
+ document.getElementById("gddGrid").innerHTML=GDDS.map(mediaCard).join("");
+ document.getElementById("mktGrid").innerHTML=MKT.map(mediaCard).join("");
+}
+async function loadPortalData(){
+ if(!PORTAL_API_URL)return;
+ try{
+  const r=await fetch(PORTAL_API_URL+"/dados",{headers:{"Accept":"application/json"}});
+  if(!r.ok)return;
+  const payload=await r.json();
+  const d=payload&&payload.data;
+  if(!d||typeof d!=="object")return;
+  if(Array.isArray(d.videos)&&d.videos.length)VIDEOS=d.videos;
+  if(Array.isArray(d.gdc)&&d.gdc.length)GDC=d.gdc;
+  if(Array.isArray(d.trail)&&d.trail.length)TRAIL=d.trail;
+  if(Array.isArray(d.areas)&&d.areas.length)AREAS=d.areas;
+  if(Array.isArray(d.guides)&&d.guides.length)GUIDES=d.guides;
+  if(Array.isArray(d.tools)&&d.tools.length)TOOLS=d.tools;
+  if(Array.isArray(d.opps)&&d.opps.length)OPPS=d.opps;
+  if(Array.isArray(d.tuts)&&d.tuts.length)TUTS=d.tuts;
+  if(Array.isArray(d.hub)&&d.hub.length)HUB=d.hub;
+  if(Array.isArray(d.portals)&&d.portals.length)PORTALS=d.portals;
+  if(Array.isArray(d.checks)&&d.checks.length)CHECKS=d.checks;
+  if(d.study&&typeof d.study==="object")STUDY=d.study;
+  if(Array.isArray(d.concepts)&&d.concepts.length)CONCEPTS=d.concepts;
+  if(Array.isArray(d.gdds)&&d.gdds.length)GDDS=d.gdds;
+  if(Array.isArray(d.mkt)&&d.mkt.length)MKT=d.mkt;
+  if(Array.isArray(d.contacts)&&d.contacts.length)CONTACTS=d.contacts;
+  renderAll();
+ }catch(e){/* fallback: dados embutidos */}
+}
+loadPortalData();
 </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var t=null;try{t=localStorage.getItem("portal-tema")}catch(e){}if(t!=="claro"&&t!=="escuro")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.theme=t;window.toggleTheme=function(){var n=document.documentElement.dataset.theme==="claro"?"escuro":"claro";document.documentElement.dataset.theme=n;try{localStorage.setItem("portal-tema",n)}catch(e){}var b=document.getElementById("themeBtn");if(b)b.textContent=n==="claro"?"☾ Escuro":"☀ Claro"}})();</script>
+<script>(function(){var t=null;try{t=localStorage.getItem("portal-tema")}catch(e){}if(t!=="claro"&&t!=="escuro")t="claro";document.documentElement.dataset.theme=t;window.toggleTheme=function(){var n=document.documentElement.dataset.theme==="claro"?"escuro":"claro";document.documentElement.dataset.theme=n;try{localStorage.setItem("portal-tema",n)}catch(e){}var b=document.getElementById("themeBtn");if(b)b.textContent=n==="claro"?"☾ Escuro":"☀ Claro"}})();</script>
 <title>Portal Gamedev — aprenda a fazer jogos, do zero ao lançamento</title>
 <meta name="description" content="Portal brasileiro de gamedev e game design: protótipos oficiais de jogos famosos, trilhas de aprendizado em todas as áreas, guias práticos, ferramentas e assets gratuitos, vitrine indie e oportunidades.">
 <link rel="canonical" href="https://rafaelcitario.github.io/Portal-gamedev/">
@@ -12,7 +12,7 @@
 <meta property="og:description" content="Protótipos oficiais de jogos famosos, trilhas em todas as áreas de gamedev, guias, ferramentas gratuitas e vitrine indie.">
 <meta property="og:url" content="https://rafaelcitario.github.io/Portal-gamedev/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e0f13'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23ffb020' font-family='sans-serif' font-weight='bold'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231450b4'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3EG%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Portal Gamedev","url":"https://rafaelcitario.github.io/Portal-gamedev/","inLanguage":"pt-BR","description":"Portal brasileiro de gamedev e game design, do zero ao lançamento."}</script>
 <style>
 :root{--bg:#0e0f13;--card:#171922;--card2:#10121a;--line:#262a38;--text:#f2f3f7;--muted:#a7adbd;--accent:#ffb020;--accent2:#4cc9f0;--good:#3ddc97}
@@ -323,6 +323,92 @@ html[data-theme="claro"] .chip.active{color:#fff}
 html[data-theme="claro"] .miniav{color:#fff}
 .themebtn{background:var(--navbg)}
 ::selection{background:var(--accent);color:#10233f}
+
+/* ===== Design ORIGINAL + blueprint branco/azul minimalista (2026-12-19) =====
+   Volta ao layout original (cabeçalho, abas em pílulas, grades de cards com
+   player incorporado), sem hero/fileiras de streaming. Só branco e azul. */
+:root{--bg:#ffffff;--card:#ffffff;--card2:#eef4fd;--line:#c9dcf5;--text:#0d2a52;--muted:#47617f;--accent:#1450b4;--accent2:#2f7fe0;--good:#1450b4;--navbg:rgba(255,255,255,.96);--bodytext:#24405f;--grid:rgba(20,80,180,.055);--grid2:rgba(20,80,180,.09)}
+html[data-theme="claro"]{--bg:#ffffff;--card:#ffffff;--card2:#eef4fd;--line:#c9dcf5;--text:#0d2a52;--muted:#47617f;--accent:#1450b4;--accent2:#2f7fe0;--good:#1450b4;--navbg:rgba(255,255,255,.96);--bodytext:#24405f;--grid:rgba(20,80,180,.055);--grid2:rgba(20,80,180,.09)}
+html[data-theme="escuro"]{--bg:#0b2e63;--card:#103a7a;--card2:#0d3268;--line:rgba(170,205,255,.32);--text:#ffffff;--muted:#c3d9f7;--accent:#9fd0ff;--accent2:#cfe7ff;--good:#9fd0ff;--navbg:rgba(9,38,84,.96);--bodytext:#e3eefc;--grid:rgba(255,255,255,.06);--grid2:rgba(255,255,255,.10)}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:140px 140px,140px 140px,28px 28px,28px 28px;color:var(--text)}
+::selection{background:#1450b4;color:#fff}
+a{color:var(--accent)}
+header{max-width:1120px;margin:auto;padding:34px 18px 8px;position:relative}
+.kicker{color:var(--accent);font-size:12px;letter-spacing:.12em;margin:0 0 8px;padding-right:118px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.02;color:var(--text)}
+h1 span{color:var(--accent)}
+header .lead{color:var(--muted);font-size:17px;line-height:1.6;max-width:760px;margin:12px 0 0;display:block;-webkit-line-clamp:none;overflow:visible}
+.themebtn{top:30px;right:18px;background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 4px;max-width:none}
+@media(min-width:760px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1020px){.stats{grid-template-columns:repeat(6,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--accent);font-size:18px;display:block;margin:0}
+nav{max-width:1120px;margin:auto;padding:14px 18px;gap:8px;flex-wrap:wrap;overflow:visible;background:var(--navbg);border-bottom:1px solid var(--line);box-shadow:none}
+nav button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;white-space:nowrap}
+nav button:hover{color:var(--accent);border-color:var(--accent)}
+nav button.active{background:#1450b4;color:#fff;border-color:#1450b4;font-weight:700;border-radius:999px}
+main{max-width:1120px;margin:auto;padding:14px 18px 52px}
+section{padding:0;scroll-margin-top:64px}
+section#inicio{padding:0}
+section#inicio>*{margin-left:0;margin-right:0}
+h2{font-size:clamp(22px,4vw,32px);margin:18px 0 6px;color:var(--text)}
+.sub{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 18px;max-width:760px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:10px 0 20px}
+.hero h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:stretch}
+@media(max-width:640px){.grid{grid-template-columns:1fr}header{padding-top:26px}.themebtn{top:22px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:none}
+.posthead{display:flex;gap:10px;align-items:center;padding:12px 15px 0}
+.miniav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#1450b4;color:#fff;flex:0 0 auto}
+html[data-theme="escuro"] .miniav{background:#fff;color:#0b2e63}
+.posthead b{display:block;font-size:14px;color:var(--text)}
+.posthead span{color:var(--muted);font-size:12px}
+.player{aspect-ratio:16/9;background:#06204a;position:relative}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.card.cinema{grid-column:1/-1}
+.card.cinema .player{max-height:78vh}
+.playerbar{display:flex;justify-content:flex-end;padding:6px 8px;background:var(--card)}
+.expandbtn{background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.pad{padding:15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pad h3{margin:0;font-size:17px;line-height:1.3;color:var(--text)}
+.pad p{color:var(--muted);font-size:14px;line-height:1.55;margin:0}
+.cat{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:3px 8px;margin:0;line-height:1.5}
+.tag.leg{color:var(--accent);border-color:var(--accent);font-weight:700}
+.tag.dub{background:#1450b4;color:#fff;border-color:#1450b4;font-weight:700}
+.actions{display:flex;gap:8px;margin-top:auto}
+.actions button,.btn{flex:1;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer;font-size:14px;text-align:center;text-decoration:none;white-space:normal}
+.actions button:hover,.btn:hover{border-color:var(--accent);color:var(--accent)}
+.actions button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.btn.primary{background:#1450b4;color:#fff;border-color:#1450b4;font-weight:700}
+.btn.primary:hover{color:#fff}
+input[type=search]{width:100%;height:auto;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;margin:8px 0 14px}
+input[type=search]:focus{outline:none;border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.chip{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;font-size:14px}
+.chip:hover{color:var(--accent);border-color:var(--accent)}
+.chip.active{background:#1450b4;border-color:#1450b4;color:#fff;font-weight:700}
+#homeContent{display:grid;gap:16px;max-width:860px}
+.hubitem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.hubitem h3{font-size:20px;line-height:1.3;margin:8px 0 12px;color:var(--text)}
+.hubitem p{color:var(--bodytext);font-size:15px;line-height:1.68;margin:0 0 12px}
+.hubitem .src{color:var(--muted);font-size:12.5px}
+#homeContentToggle{max-width:860px;padding:13px;font-size:14.5px;font-weight:600}
+.step,details.guide{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px;max-width:860px}
+.step h3{margin:0 0 6px;color:var(--text)}
+.step p,details.guide p,details.guide li{color:var(--bodytext);line-height:1.6;font-size:15px}
+details.guide summary{cursor:pointer;font-weight:700;color:var(--text)}
+details.guide summary span{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px}
+label.check{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin:0 0 9px;cursor:pointer;line-height:1.45;max-width:860px;color:var(--text)}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:22px;color:var(--muted);line-height:1.6;max-width:860px;background:var(--card)}
+.reader{background:rgba(6,32,74,.72)}
+.readerbox{background:var(--card);border:1px solid var(--line);color:var(--text)}
+.readerbox p{color:var(--bodytext)}
+.readerbox .close{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+footer{max-width:1120px;margin:auto;padding:18px 18px 40px;color:var(--muted);border-top:1px solid var(--line);font-size:13px;line-height:1.7}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -353,12 +439,18 @@ html[data-theme="claro"] .miniav{color:#fff}
 </nav>
 <main>
   <section id="inicio" class="active">
-    <div class="herobanner" id="heroBanner"></div>
-    <div id="homeRows"></div>
+    <div class="hero">
+      <h2 id="todayTitle">Protótipos oficiais de hoje</h2>
+      <p class="sub">Apenas protótipos oficiais de jogos famosos, divulgados pelos próprios criadores e estúdios. Sem vazamentos, sem fan-made, sem repetição. Atualizado diariamente.</p>
+      <div class="grid" id="todayGrid"></div>
+    </div>
     <h2>Conteúdo novo das fontes</h2>
     <p class="sub">Matérias e discussões coletadas dos portais essenciais, resumidas e comentadas em português, com link para a fonte no final de cada uma.</p>
     <div id="homeContent"></div>
     <div class="actions" style="margin:12px 0 4px"><button id="homeContentToggle" onclick="toggleHomeContent()" style="display:none"></button></div>
+    <h2>Palestras da GDC em destaque</h2>
+    <p class="sub">Post-mortems de jogos famosos, incorporados. Aperte o play sem sair do portal.</p>
+    <div class="grid" id="homeGdc"></div>
     <h2>Comece por aqui</h2>
     <p class="sub">Três portas de entrada, dependendo de onde você está.</p>
     <div class="grid">
@@ -709,19 +801,11 @@ window.onYouTubeIframeAPIReady=initYtPlayers;
  setInterval(()=>{initYtPlayers();for(const uid in ytPlayers){const pl=ytPlayers[uid];if(!pl.getCurrentTime||!SUBS[uid])continue;let t=0;try{t=pl.getCurrentTime()}catch(e){continue}const el=document.querySelector(`[data-sub="${CSS.escape(uid)}"]`);if(el){const txt=cueText(uid,t);el.innerHTML=txt?`<span>${esc(txt)}</span>`:""}}},250);})();
 const VIDEO_INDEX={};
 function thumbUrl(v){const id=v.id||v.video;return id?`https://i.ytimg.com/vi/${id}/mqdefault.jpg`:""}
-function ncard(v){
- const uid=v.id||v.video||v.embed||v.game;VIDEO_INDEX[uid]=v;
+function card(v){
  const f=favs.includes(v.id),sd=seen.includes(v.id);
- const th=thumbUrl(v);
  const tags=Array.isArray(v.tags)?v.tags:String(v.tags||"").split(" ").filter(Boolean);
- return `<article class="card ncard" data-uid="${esc(uid)}" onclick="openVideo(this)">
-  <div class="thumbwrap">${th?`<img src="${th}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="playov">▶</div></div>
-  <div class="pad"><span class="cat">${esc(v.studio||"")}</span><h3>${esc(v.game||v.title||"")}</h3><p>${esc(v.desc||"")}</p>
-  <div class="tagrow">${badges(v)}${tags.slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-  ${v.id?`<div class="actions"><button class="${f?"on":""}" onclick="event.stopPropagation();toggle('favs','${v.id}')">${f?"★ Favorito":"☆ Favoritar"}</button><button class="${sd?"on":""}" onclick="event.stopPropagation();toggle('seen','${v.id}')">${sd?"✓ Assistido":"Assistido"}</button></div>`:""}
-  </div></article>`;
+ return `<article class="card"><div class="posthead"><div class="miniav">${esc((v.studio||"G")[0])}</div><div><b>${esc(v.studio||"")}</b><span>curadoria oficial · Portal Gamedev</span></div></div>${playerHtml(v,v.game||v.title)}<div class="pad"><h3>${esc(v.game||v.title||"")}</h3><p>${esc(v.desc||"")}</p><div class="tagrow">${badges(v)}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>${v.id?`<div class="actions"><button class="${f?"on":""}" onclick="toggle('favs','${v.id}')">${f?"★ Favorito":"☆ Favoritar"}</button><button class="${sd?"on":""}" onclick="toggle('seen','${v.id}')">${sd?"✓ Assistido":"Marcar assistido"}</button></div>`:""}</div></article>`;
 }
-function card(v){return ncard(v)}
 function openVideo(el){
  if(el.querySelector("iframe"))return;
  const v=VIDEO_INDEX[el.dataset.uid];if(!v)return;
@@ -732,31 +816,15 @@ function openVideo(el){
 }
 function tutAsVideo(t){return {...t,game:t.title,studio:(t.engine||"")+(t.kind?" · "+t.kind:""),tags:String(t.tags||"").split(" ").filter(Boolean)}}
 let OTIM=[];let CONCEPTS=[],GDDS=[],MKT=[];
-function rowHtml(title,tab,items){
- if(!items||!items.length)return "";
- return `<div class="rowwrap"><div class="rowhead"><h2>${esc(title)}</h2><button onclick="go('${tab}')">Ver tudo ›</button></div><div class="row">${items.map(ncard).join("")}</div></div>`;
-}
 function renderHome(){
- const hero=VIDEOS[0]||GDC[0];
- const hb=document.getElementById("heroBanner");
- if(hero&&hb){
-  VIDEO_INDEX[hero.id||hero.embed]=hero;
-  hb.style.backgroundImage=`url(https://i.ytimg.com/vi/${hero.id}/maxresdefault.jpg)`;
-  hb.innerHTML=`<div class="heroinfo"><span class="cat">Em destaque · ${esc(hero.studio||"")}</span><h2>${esc(hero.game||"")}</h2><p>${esc(hero.desc||"")}</p><p>${badges(hero)}</p><button class="playbtn" onclick="playHero()">▶ Assistir</button></div>`;
- }
- document.getElementById("homeRows").innerHTML=
-  rowHtml("Protótipos oficiais de jogos famosos","prototipos",VIDEOS)+
-  rowHtml("Palestras da GDC","gdc",GDC)+
-  rowHtml("Tutoriais","tutoriais",TUTS.map(tutAsVideo))+
-  rowHtml("Marketing e lançamento","marketing",MKT.filter(v=>v.id||v.embed))+
-  rowHtml("Otimização e performance","otimizacao",OTIM)+
-  rowHtml("Conceitos e concept art","conceitos",CONCEPTS.filter(v=>v.id||v.embed))+
-  rowHtml("GDD — Game Design Document","gdd",GDDS.filter(v=>v.id||v.embed));
-}
-function playHero(){
- const hero=VIDEOS[0]||GDC[0];if(!hero)return;
- go(VIDEOS[0]?"prototipos":"gdc");
- setTimeout(()=>{const el=document.querySelector(`.ncard[data-uid="${CSS.escape(hero.id)}"]`);if(el)openVideo(el)},80);
+ const d=latestDate();
+ const today=VIDEOS.filter(v=>v.date===d);
+ const tt=document.getElementById("todayTitle");
+ if(tt&&d)tt.textContent="Protótipos oficiais — "+d.split("-").reverse().join("/");
+ const tg=document.getElementById("todayGrid");
+ if(tg)tg.innerHTML=(today.length?today:VIDEOS.slice(0,6)).map(card).join("");
+ const hg=document.getElementById("homeGdc");
+ if(hg)hg.innerHTML=GDC.slice(0,3).map(card).join("");
 }
 function latestDate(){return VIDEOS.reduce((a,v)=>v.date>a?v.date:a,"")}
 function renderVideos(q=""){
@@ -822,7 +890,7 @@ function renderTuts(){
  document.getElementById("tutSubjectChips").innerHTML=subjects.map(e=>`<button class="chip ${tutSubject===e?"active":""}" onclick="setTutSubject('${e}')">${e}</button>`).join("");
  const q=tutQuery.toLowerCase();
  const list=TUTS.filter(t=>(tutFilter==="Todas"||t.engine===tutFilter)&&(tutSubject==="Todos assuntos"||(t.tags||"").toLowerCase().includes(subjMap[tutSubject].split(" ")[0].toLowerCase()))&&(!q||(t.title+" "+t.desc+" "+(t.tags||"")+" "+t.engine).toLowerCase().includes(q)));
- document.getElementById("tutGrid").innerHTML=list.length?list.map(t=>ncard(tutAsVideo(t))).join(""):"<p class='sub'>Nenhum tutorial encontrado para essa busca.</p>";
+ document.getElementById("tutGrid").innerHTML=list.length?list.map(t=>card(tutAsVideo(t))).join(""):"<p class='sub'>Nenhum tutorial encontrado para essa busca.</p>";
 }
 function setTut(e){tutFilter=e;renderTuts()}
 function setTutSubject(e){tutSubject=e;renderTuts()}

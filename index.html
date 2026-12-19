@@ -395,7 +395,7 @@ function renderTools(){
   const cats=["Todas",...new Set(TOOLS.map(t=>t.cat))];
   document.getElementById("toolChips").innerHTML=cats.map(c=>`<button class="chip ${c===toolCat?"active":""}" onclick="setToolCat('${c}')">${c}</button>`).join("");
   const list=TOOLS.filter(t=>toolCat==="Todas"||t.cat===toolCat);
-  document.getElementById("tools").innerHTML=list.map(t=>`<article class="card"><div class="pad"><span class="cat">${esc(t.cat)}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><div class="actions"><button onclick="go('hub')">Ver no hub</button></div></div></article>`).join("");
+  document.getElementById("tools").innerHTML=list.map(t=>`<article class="card"><div class="pad"><span class="cat">${esc(t.cat)}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><div class="actions"><a class="btn" href="${t.url}" target="_blank" rel="noopener">Abrir a ferramenta ↗</a></div></div></article>`).join("");
 }
 function setToolCat(c){toolCat=c;renderTools()}
 function go(tab){
@@ -414,7 +414,7 @@ document.getElementById("areas").innerHTML=AREAS.map(([t,d])=>`<article class="c
 document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="check(${i},this.checked)"><span>${c}</span></label>`).join("");
 function check(i,on){done=on?[...new Set([...done,i])]:done.filter(x=>x!==i);store.set("done",done)}
 document.getElementById("homeGuides").innerHTML=GUIDES.slice(0,3).map(guideHtml).join("");
-document.getElementById("opps").innerHTML=OPPS.map(o=>`<article class="card"><div class="pad"><span class="cat">${esc(o.cat)}</span><h3>${esc(o.name)}</h3><p>${esc(o.desc)}</p><div class="actions"><button onclick="go('hub')">Ver no hub</button></div></div></article>`).join("");
+document.getElementById("opps").innerHTML=OPPS.map(o=>`<article class="card"><div class="pad"><span class="cat">${esc(o.cat)}</span><h3>${esc(o.name)}</h3><p>${esc(o.desc)}</p><div class="actions"><a class="btn" href="${o.url}" target="_blank" rel="noopener">Abrir ↗</a></div></div></article>`).join("");
 renderVideos();renderGdc();renderGuides();renderTools();
 let portalCat="Todas",likes=store.get("likes",[]);
 function renderPortals(){

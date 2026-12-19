@@ -116,6 +116,7 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
     <h2>Conteúdo novo das fontes</h2>
     <p class="sub">Matérias e discussões coletadas dos portais essenciais, resumidas e comentadas em português, com link para a fonte no final de cada uma.</p>
     <div id="homeContent"></div>
+    <div class="actions" style="margin:12px 0 4px"><button id="homeContentToggle" onclick="toggleHomeContent()" style="display:none"></button></div>
     <h2>Palestras da GDC para assistir aqui</h2>
     <p class="sub">Post-mortems de jogos famosos, incorporados. Aperte o play sem sair do portal.</p>
     <div class="grid" id="homeGdc"></div>
@@ -499,8 +500,16 @@ let STUDY={
  "Brasil":"<p>A cena brasileira: estúdios, editais, eventos e jogos feitos aqui, para você não desenvolver isolado.</p><ul><li>Conheça 3 estúdios brasileiros do seu gênero.</li><li>Fique de olho em editais e eventos nacionais.</li><li>Comunidade local é o primeiro público.</li></ul>"};
 function readPortal(i){const x=PORTALS[i];openReader(`<span class="cat">${esc(x.cat)} · leitura dentro do portal</span><h2>${esc(x.name)}</h2><p><strong>${esc(x.desc)}</strong></p>${STUDY[x.cat]||STUDY["Todos"]}<p>Resumo curado pelo Portal Gamedev para você estudar sem sair daqui. A curadoria diária traz o conteúdo novo para dentro do portal.</p>`)}
 function readItem(kind,i){const x=kind==="tool"?TOOLS[i]:OPPS[i];openReader(`<span class="cat">${esc(x.cat)}</span><h2>${esc(x.name)}</h2><p><strong>${esc(x.desc)}</strong></p><p>Como usar no seu projeto:</p><ul><li>Comece pelo menor uso possível: um protótipo, um teste, uma página.</li><li>Confira licença e condições antes de uso comercial.</li><li>Anote o que funcionou no seu devlog.</li></ul><p>Conteúdo resumido aqui dentro para você decidir sem sair do portal.</p>`)}
+let homeContentExpanded=false;
+function renderHomeContent(){
+ const items=homeContentExpanded?HUB:HUB.slice(0,6);
+ document.getElementById("homeContent").innerHTML=items.map(h=>`<article class="hubitem"><span class="cat">${esc(h.cat)} · ${esc(h.src)}</span><h3>${esc(h.title)}</h3>${h.body}<p class="src">Fonte: ${esc(h.src)} · coletado em ${h.date.split("-").reverse().join("/")}</p>${h.url?`<p><a href="${h.url}" target="_blank" rel="noopener">Ler a publicação original na fonte ↗</a></p>`:""}</article>`).join("");
+ const btn=document.getElementById("homeContentToggle");
+ if(btn){btn.style.display=HUB.length>6?"":"none";btn.textContent=homeContentExpanded?"Mostrar menos":`Ver todos os conteúdos (${HUB.length})`;}
+}
+function toggleHomeContent(){homeContentExpanded=!homeContentExpanded;renderHomeContent();}
 document.getElementById("homeGdc").innerHTML=GDC.slice(0,3).map(card).join("");
-document.getElementById("homeContent").innerHTML=HUB.slice(0,6).map(h=>`<article class="hubitem"><span class="cat">${esc(h.cat)} · ${esc(h.src)}</span><h3>${esc(h.title)}</h3>${h.body}<p class="src">Fonte: ${esc(h.src)} · coletado em ${h.date.split("-").reverse().join("/")}</p>${h.url?`<p><a href="${h.url}" target="_blank" rel="noopener">Ler a publicação original na fonte ↗</a></p>`:""}</article>`).join("");
+renderHomeContent();
 
 
 
@@ -593,7 +602,7 @@ function renderAll(){
  document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="check(${i},this.checked)"><span>${c}</span></label>`).join("");
  document.getElementById("opps").innerHTML=OPPS.map(o=>`<article class="card"><div class="pad"><span class="cat">${esc(o.cat)}</span><h3>${esc(o.name)}</h3><p>${esc(o.desc)}</p><div class="actions"><a class="btn" href="${o.url}" target="_blank" rel="noopener">Abrir ↗</a></div></div></article>`).join("");
  document.getElementById("homeGdc").innerHTML=GDC.slice(0,3).map(card).join("");
- document.getElementById("homeContent").innerHTML=HUB.slice(0,6).map(h=>`<article class="hubitem"><span class="cat">${esc(h.cat)} · ${esc(h.src)}</span><h3>${esc(h.title)}</h3>${h.body}<p class="src">Fonte: ${esc(h.src)} · coletado em ${h.date.split("-").reverse().join("/")}</p>${h.url?`<p><a href="${h.url}" target="_blank" rel="noopener">Ler a publicação original na fonte ↗</a></p>`:""}</article>`).join("");
+ renderHomeContent();
  document.getElementById("conceptGrid").innerHTML=CONCEPTS.map(mediaCard).join("");
  document.getElementById("gddGrid").innerHTML=GDDS.map(mediaCard).join("");
  document.getElementById("mktGrid").innerHTML=MKT.map(mediaCard).join("");
@@ -601,7 +610,7 @@ function renderAll(){
 async function loadPortalData(){
  if(!PORTAL_API_URL)return;
  try{
-  const r=await fetch(PORTAL_API_URL+"/dados",{headers:{"Accept":"application/json"}});
+  const r=await fetch(PORTAL_API_URL+"/dados",{cache:"no-store",headers:{"Accept":"application/json"}});
   if(!r.ok)return;
   const payload=await r.json();
   const d=payload&&payload.data;

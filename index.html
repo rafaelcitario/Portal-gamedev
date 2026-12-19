@@ -590,9 +590,16 @@ renderContacts();
 const start=location.hash.replace("#","");
 if(start&&document.getElementById(start))go(start);
 
-// Conteúdo via API (Cloudflare Worker). Preencha PORTAL_API_URL após o deploy.
-// Se a API falhar ou estiver vazia, valem os dados embutidos acima (fallback).
+// Conteúdo via API (Cloudflare Worker, gratuito).
+// Ao abrir: mostra o cache local (ou o embutido) na hora e verifica a API
+// imediatamente. A verificação leve (GET /versao) roda a cada 1 segundo
+// nos primeiros 5 minutos com a aba visível; depois espaça para 30s para
+// proteger a cota gratuita, voltando a 1s ao voltar à aba ou ao detectar
+// novidade. Os dados completos (GET /dados) só são baixados quando a
+// versão da API difere da exibida; iguais, o cache fica como está.
 const PORTAL_API_URL="https://portal-gamedev-api.portal-gamedev.workers.dev";
+const PORTAL_CACHE_KEY="portal-gamedev-dados-v1";
+let portalUpdatedAt=null;
 function renderAll(){
  renderVideos(document.getElementById("search").value);
  renderGdc(document.getElementById("gdcSearch").value);
@@ -607,35 +614,68 @@ function renderAll(){
  document.getElementById("gddGrid").innerHTML=GDDS.map(mediaCard).join("");
  document.getElementById("mktGrid").innerHTML=MKT.map(mediaCard).join("");
 }
-async function loadPortalData(){
- if(!PORTAL_API_URL)return;
- try{
-  const r=await fetch(PORTAL_API_URL+"/dados",{cache:"no-store",headers:{"Accept":"application/json"}});
-  if(!r.ok)return;
-  const payload=await r.json();
-  const d=payload&&payload.data;
-  if(!d||typeof d!=="object")return;
-  if(Array.isArray(d.videos)&&d.videos.length)VIDEOS=d.videos;
-  if(Array.isArray(d.gdc)&&d.gdc.length)GDC=d.gdc;
-  if(Array.isArray(d.trail)&&d.trail.length)TRAIL=d.trail;
-  if(Array.isArray(d.areas)&&d.areas.length)AREAS=d.areas;
-  if(Array.isArray(d.guides)&&d.guides.length)GUIDES=d.guides;
-  if(Array.isArray(d.tools)&&d.tools.length)TOOLS=d.tools;
-  if(Array.isArray(d.opps)&&d.opps.length)OPPS=d.opps;
-  if(Array.isArray(d.tuts)&&d.tuts.length)TUTS=d.tuts;
-  if(Array.isArray(d.hub)&&d.hub.length)HUB=d.hub;
-  if(Array.isArray(d.portals)&&d.portals.length)PORTALS=d.portals;
-  if(Array.isArray(d.checks)&&d.checks.length)CHECKS=d.checks;
-  if(d.study&&typeof d.study==="object")STUDY=d.study;
-  if(Array.isArray(d.concepts)&&d.concepts.length)CONCEPTS=d.concepts;
-  if(Array.isArray(d.gdds)&&d.gdds.length)GDDS=d.gdds;
-  if(Array.isArray(d.mkt)&&d.mkt.length)MKT=d.mkt;
-  if(Array.isArray(d.contacts)&&d.contacts.length)CONTACTS=d.contacts;
-  renderAll();
- }catch(e){/* fallback: dados embutidos */}
+function applyPortalData(d){
+ if(!d||typeof d!=="object")return false;
+ if(Array.isArray(d.videos)&&d.videos.length)VIDEOS=d.videos;
+ if(Array.isArray(d.gdc)&&d.gdc.length)GDC=d.gdc;
+ if(Array.isArray(d.trail)&&d.trail.length)TRAIL=d.trail;
+ if(Array.isArray(d.areas)&&d.areas.length)AREAS=d.areas;
+ if(Array.isArray(d.guides)&&d.guides.length)GUIDES=d.guides;
+ if(Array.isArray(d.tools)&&d.tools.length)TOOLS=d.tools;
+ if(Array.isArray(d.opps)&&d.opps.length)OPPS=d.opps;
+ if(Array.isArray(d.tuts)&&d.tuts.length)TUTS=d.tuts;
+ if(Array.isArray(d.hub)&&d.hub.length)HUB=d.hub;
+ if(Array.isArray(d.portals)&&d.portals.length)PORTALS=d.portals;
+ if(Array.isArray(d.checks)&&d.checks.length)CHECKS=d.checks;
+ if(d.study&&typeof d.study==="object")STUDY=d.study;
+ if(Array.isArray(d.concepts)&&d.concepts.length)CONCEPTS=d.concepts;
+ if(Array.isArray(d.gdds)&&d.gdds.length)GDDS=d.gdds;
+ if(Array.isArray(d.mkt)&&d.mkt.length)MKT=d.mkt;
+ if(Array.isArray(d.contacts)&&d.contacts.length)CONTACTS=d.contacts;
+ return true;
 }
-loadPortalData();
-setInterval(loadPortalData,600000);
+// Cache local imediato: se existir, já é o conteúdo da API da última visita.
+try{
+ const cached=JSON.parse(localStorage.getItem(PORTAL_CACHE_KEY)||"null");
+ if(cached&&cached.updatedAt&&applyPortalData(cached.data)){
+  portalUpdatedAt=cached.updatedAt;
+  renderAll();
+ }
+}catch(e){/* sem cache: vale o conteúdo embutido */}
+let portalChecking=false;
+let portalFastUntil=Date.now()+5*60*1000;
+async function checkPortalVersion(){
+ if(portalChecking||document.hidden)return;
+ portalChecking=true;
+ try{
+  const r=await fetch(PORTAL_API_URL+"/versao",{cache:"no-store",headers:{"Accept":"application/json"}});
+  if(r.ok){
+   const v=await r.json();
+   if(v&&v.updatedAt&&v.updatedAt!==portalUpdatedAt){
+    const rd=await fetch(PORTAL_API_URL+"/dados",{cache:"no-store",headers:{"Accept":"application/json"}});
+    if(rd.ok){
+     const payload=await rd.json();
+     if(payload&&applyPortalData(payload.data)){
+      portalUpdatedAt=payload.updatedAt||v.updatedAt;
+      try{localStorage.setItem(PORTAL_CACHE_KEY,JSON.stringify({updatedAt:portalUpdatedAt,data:payload.data}));}catch(e){}
+      renderAll();
+      portalFastUntil=Date.now()+5*60*1000;
+     }
+    }
+   }
+  }
+ }catch(e){/* rede falhou: mantém cache/fallback */}
+ portalChecking=false;
+}
+function portalTick(){
+ if(!document.hidden)checkPortalVersion();
+ setTimeout(portalTick,Date.now()<portalFastUntil?1000:30000);
+}
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden){portalFastUntil=Date.now()+5*60*1000;checkPortalVersion();}
+});
+checkPortalVersion();
+setTimeout(portalTick,1000);
 </script>
 </body>
 </html>

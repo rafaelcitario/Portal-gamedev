@@ -80,24 +80,46 @@ header{padding-top:26px}
 nav button{border-radius:999px}
 nav button.active{background:var(--accent);color:#171106;border-color:var(--accent);font-weight:700}
 @media(max-width:560px){.profile{align-items:flex-start}.avatar{width:56px;height:56px;font-size:26px}}
+
+/* v4 doodle geocities */
+:root{--bg:#fff7e0;--card:#fffdf4;--card2:#fff1c9;--line:#141414;--text:#141414;--muted:#3d3a33;--accent:#ffcf00;--accent2:#0057ff;--good:#00a651}
+body{background:#fff7e0;background-image:radial-gradient(#14141422 1.2px,transparent 1.3px);background-size:22px 22px;font-family:"Comic Sans MS","Chalkboard SE",system-ui,sans-serif;color:var(--text)}
+header{padding:22px 18px 4px}
+.kicker{color:#d40000}
+h1{font-size:clamp(38px,8vw,68px);letter-spacing:-1px;text-shadow:4px 4px 0 var(--accent)}
+h1 span{color:#0057ff;text-shadow:4px 4px 0 #ffb3d9}
+.lead{color:var(--muted);font-weight:600}
+.stat,.card,.step,details.guide,.empty,label.check{background:var(--card);border:3px solid var(--line);border-radius:6px;box-shadow:6px 6px 0 #141414}
+.card:nth-child(odd){transform:rotate(-.4deg)}.card:nth-child(even){transform:rotate(.4deg)}
+.card:hover{transform:rotate(0) translate(-2px,-2px);box-shadow:9px 9px 0 #141414}
+nav{background:#ffcf00;border-top:3px solid var(--line);border-bottom:3px solid var(--line);padding:10px 18px}
+nav button,.chip{background:#fffdf4;color:#141414;border:3px solid var(--line);border-radius:4px;font-weight:700;box-shadow:3px 3px 0 #141414}
+nav button.active,.chip.active{background:#0057ff;color:#fff;border-color:var(--line)}
+.hero{background:#dff3ff;border:3px dashed var(--line);border-radius:8px;box-shadow:8px 8px 0 #141414;padding:18px}
+h2{text-decoration:underline wavy #ff5c8a 3px;text-underline-offset:6px}
+.tag{color:#141414;border:2px solid var(--line);background:#ffe9f3;border-radius:4px;font-weight:700}
+.cat{color:#d40000}
+.actions button,.btn{background:#ffcf00;color:#141414;border:3px solid var(--line);border-radius:4px;font-weight:800;box-shadow:3px 3px 0 #141414}
+.actions button.on{background:#00a651;color:#fff}
+.btn.primary{background:#ff5c8a;color:#141414}
+input[type=search]{background:#fff;border:3px solid var(--line);border-radius:4px;color:#141414;box-shadow:4px 4px 0 #141414}
+.posthead{padding:10px 12px 0}.miniav{background:#ffcf00;border:3px solid var(--line);color:#141414;border-radius:50%}
+.marquee{background:#141414;color:#ffcf00;font-weight:800;padding:7px 12px;overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--line)}
+.reader{position:fixed;inset:0;background:rgba(20,20,20,.65);display:none;z-index:50;padding:18px}
+.reader.open{display:grid;place-items:center}
+.readerbox{background:#fffdf4;border:4px solid #141414;box-shadow:10px 10px 0 #141414;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:24px;border-radius:8px}
+.readerbox h2{margin-top:0}.readerbox p,.readerbox li{line-height:1.7;color:#2b2925}
+.readerbox .close{float:right;background:#ff5c8a;border:3px solid #141414;font-weight:900;padding:6px 12px;cursor:pointer;box-shadow:3px 3px 0 #141414}
+footer{color:var(--muted);border-top:3px dashed var(--line)}
+a{color:#0057ff;font-weight:700}
 </style>
 </head>
 <body>
+<div class="marquee">★ BEM-VINDO AO PORTAL GAMEDEV ★ CONTEÚDO NOVO TODO DIA ÀS 11H ★ PROTÓTIPOS OFICIAIS ★ GDC ★ GUIAS ★ SEM SAIR DAQUI ★</div>
 <header>
-  <div class="profile"><div class="avatar">G</div><div>
-  <p class="kicker">Portal brasileiro de gamedev · comunidade em formação</p>
+  <p class="kicker">✎ Portal brasileiro de gamedev — desde 2026, feito à mão</p>
   <h1>Portal <span>Gamedev</span></h1>
   <p class="lead">Aprenda a fazer jogos, estude como os grandes jogos nasceram e lance o seu. Protótipos oficiais de jogos famosos todos os dias, trilhas em todas as áreas, guias práticos, ferramentas gratuitas e vitrine indie — do zero ao lançamento.</p>
-  </div></div>
-  <div class="stories">
-    <button class="story" onclick="go('prototipos')"><i>🎮</i>Protótipos</button>
-    <button class="story" onclick="go('gdc')"><i>🎤</i>GDC</button>
-    <button class="story" onclick="go('aprender')"><i>🧭</i>Trilha</button>
-    <button class="story" onclick="go('guias')"><i>📚</i>Guias</button>
-    <button class="story" onclick="go('portais')"><i>🌐</i>Portais</button>
-    <button class="story" onclick="go('indies')"><i>🚀</i>Indies</button>
-    <button class="story" onclick="go('oportunidades')"><i>🏆</i>Jams</button>
-  </div>
   <div class="stats" id="stats"></div>
 </header>
 <nav id="nav">
@@ -114,14 +136,14 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
 </nav>
 <main>
   <section id="inicio" class="active">
-    <h2>Feed de hoje</h2>
-    <p class="sub">O que entrou no portal: protótipo, palestra, guia e portal para acompanhar. Curta e salve para montar sua trilha.</p>
-    <div class="feed" id="feed"></div>
     <div class="hero">
       <h2 id="todayTitle">Protótipos oficiais de hoje</h2>
       <p class="sub">Apenas protótipos oficiais de jogos famosos, divulgados pelos próprios criadores e estúdios. Sem vazamentos, sem fan-made, sem repetição. Atualizado diariamente.</p>
       <div class="grid" id="todayGrid"></div>
     </div>
+    <h2>★ Palestras da GDC para assistir aqui</h2>
+    <p class="sub">Post-mortems de jogos famosos, incorporados. Aperte o play sem sair do portal.</p>
+    <div class="grid" id="homeGdc"></div>
     <h2>Comece por aqui</h2>
     <p class="sub">Três portas de entrada, dependendo de onde você está.</p>
     <div class="grid">
@@ -205,6 +227,7 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
     <div class="step"><h3>Participe</h3><p>Sugira pautas, protótipos oficiais, ferramentas e jogos indie pela página do projeto no GitHub.</p><p style="margin-top:10px"><a class="btn" style="display:inline-block;padding:10px 18px" href="https://github.com/rafaelcitario/Portal-gamedev/issues/new" target="_blank" rel="noopener">Enviar sugestão</a></p></div>
   </section>
 </main>
+<div class="reader" id="reader" onclick="if(event.target===this)closeReader()"><div class="readerbox"><button class="close" onclick="closeReader()">X fechar</button><div id="readerBody"></div></div></div>
 <footer>
   Portal Gamedev — do zero ao lançamento. Conteúdo curado diariamente: apenas protótipos oficiais de jogos famosos, sem vazamentos. Vídeos incorporados dos canais oficiais/originais no YouTube. Favoritos, assistidos e checklist ficam salvos neste navegador.
 </footer>
@@ -360,7 +383,7 @@ function renderTools(){
   const cats=["Todas",...new Set(TOOLS.map(t=>t.cat))];
   document.getElementById("toolChips").innerHTML=cats.map(c=>`<button class="chip ${c===toolCat?"active":""}" onclick="setToolCat('${c}')">${c}</button>`).join("");
   const list=TOOLS.filter(t=>toolCat==="Todas"||t.cat===toolCat);
-  document.getElementById("tools").innerHTML=list.map(t=>`<article class="card"><div class="pad"><span class="cat">${esc(t.cat)}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><div class="actions"><a class="btn" href="${t.url}" target="_blank" rel="noopener">Site oficial</a></div></div></article>`).join("");
+  document.getElementById("tools").innerHTML=list.map(t=>`<article class="card"><div class="pad"><span class="cat">${esc(t.cat)}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><div class="actions"><button onclick="readItem(\'tool\',${TOOLS.indexOf(t)})">Ver aqui dentro ✎</button></div></div></article>`).join("");
 }
 function setToolCat(c){toolCat=c;renderTools()}
 function go(tab){
@@ -379,17 +402,17 @@ document.getElementById("areas").innerHTML=AREAS.map(([t,d])=>`<article class="c
 document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="check(${i},this.checked)"><span>${c}</span></label>`).join("");
 function check(i,on){done=on?[...new Set([...done,i])]:done.filter(x=>x!==i);store.set("done",done)}
 document.getElementById("homeGuides").innerHTML=GUIDES.slice(0,3).map(guideHtml).join("");
-document.getElementById("opps").innerHTML=OPPS.map(o=>`<article class="card"><div class="pad"><span class="cat">${esc(o.cat)}</span><h3>${esc(o.name)}</h3><p>${esc(o.desc)}</p><div class="actions"><a class="btn" href="${o.url}" target="_blank" rel="noopener">Abrir</a></div></div></article>`).join("");
+document.getElementById("opps").innerHTML=OPPS.map(o=>`<article class="card"><div class="pad"><span class="cat">${esc(o.cat)}</span><h3>${esc(o.name)}</h3><p>${esc(o.desc)}</p><div class="actions"><button onclick="readItem(\'opp\',${OPPS.indexOf(o)})">Ver aqui dentro ✎</button></div></div></article>`).join("");
 renderVideos();renderGdc();renderGuides();renderTools();
 let portalCat="Todas",likes=store.get("likes",[]);
 function renderPortals(){
   const cats=["Todas",...new Set(PORTALS.map(x=>x.cat))];
   document.getElementById("portalChips").innerHTML=cats.map(c=>`<button class="chip ${c===portalCat?"active":""}" onclick="setPortalCat('${c}')">${c}</button>`).join("");
   const list=PORTALS.filter(x=>portalCat==="Todas"||x.cat===portalCat);
-  document.getElementById("portals").innerHTML=list.map(x=>`<article class="card"><div class="posthead"><div class="miniav">${esc(x.name[0])}</div><div><b>${esc(x.name)}</b><span>${esc(x.cat)}</span></div></div><div class="pad"><p>${esc(x.desc)}</p><div class="actions"><a class="btn" href="${x.url}" target="_blank" rel="noopener">Acompanhar</a></div></div></article>`).join("");
+  document.getElementById("portals").innerHTML=list.map(x=>`<article class="card"><div class="posthead"><div class="miniav">${esc(x.name[0])}</div><div><b>${esc(x.name)}</b><span>${esc(x.cat)}</span></div></div><div class="pad"><p>${esc(x.desc)}</p><div class="actions"><button onclick="readPortal(${PORTALS.indexOf(x)})">Ler aqui dentro ✎</button></div></div></article>`).join("");
 }
 function setPortalCat(c){portalCat=c;renderPortals()}
-function like(id){likes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];store.set("likes",likes);renderFeed()}
+function like(id){likes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];store.set("likes",likes)}
 function post(id,who,kind,title,text,tab){const on=likes.includes(id);return `<article class="post"><div class="posthead" style="padding:0"><div class="miniav">${esc(who[0])}</div><div><b>${esc(who)}</b><span>${esc(kind)}</span></div></div><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="reactions"><button class="${on?"on":""}" onclick="like('${id}')">${on?"♥ Curtido":"♡ Curtir"}</button><button onclick="go('${tab}')">Abrir</button><button onclick="go('indies')">Mostrar meu jogo</button></div></article>`}
 function renderFeed(){
   const v=VIDEOS[0],g=GDC[0],guide=GUIDES[GUIDES.length-1],portal=PORTALS[0];
@@ -399,7 +422,19 @@ function renderFeed(){
     post("feed-guide","Portal Gamedev","guia novo · "+guide.cat,guide.title,"Guia prático novo na biblioteca, para ler em poucos minutos e aplicar no seu projeto.","guias")+
     post("feed-portal",portal.name,"portal essencial",portal.name,portal.desc,"portais");
 }
-renderPortals();renderFeed();
+renderPortals();
+function openReader(html){document.getElementById("readerBody").innerHTML=html;document.getElementById("reader").classList.add("open")}
+function closeReader(){document.getElementById("reader").classList.remove("open")}
+const STUDY={
+ "Todos":"<p>Use como leitura de fundo da indústria: post-mortems e notícias mostram como jogos reais nascem, falham e vendem.</p><ul><li>Leia 1 post-mortem por semana e anote 3 decisões do time.</li><li>Compare com o seu projeto: o que você faria igual?</li><li>Guarde referências de escopo, prazo e corte.</li></ul>",
+ "Gamedevs":"<p>É onde o jogo sai da cabeça e vira produto: publicar, testar, receber feedback e construir público.</p><ul><li>Publique cedo, mesmo pequeno.</li><li>Devlog curto toda semana vale mais que silêncio perfeito.</li><li>Feedback de estranhos &gt; opinião de amigos.</li></ul>",
+ "Artistas":"<p>Referência visual e crítica: o olho treina vendo trabalho profissional e o processo por trás dele.</p><ul><li>Salve 5 referências por estudo, não 500.</li><li>Copie para aprender, depois mude uma variável.</li><li>Mostre processo, não só resultado.</li></ul>",
+ "Game designers":"<p>Teoria aplicada: por que um jogo funciona, onde ele quebra e como consertar.</p><ul><li>Assista/leia com um jogo seu em mente.</li><li>Anote a regra, não só o exemplo.</li><li>Teste a ideia num protótipo de uma tela.</li></ul>",
+ "Brasil":"<p>A cena brasileira: estúdios, editais, eventos e jogos feitos aqui, para você não desenvolver isolado.</p><ul><li>Conheça 3 estúdios brasileiros do seu gênero.</li><li>Fique de olho em editais e eventos nacionais.</li><li>Comunidade local é o primeiro público.</li></ul>"};
+function readPortal(i){const x=PORTALS[i];openReader(`<span class="cat">${esc(x.cat)} · leitura dentro do portal</span><h2>${esc(x.name)}</h2><p><strong>${esc(x.desc)}</strong></p>${STUDY[x.cat]||STUDY["Todos"]}<p>Resumo curado pelo Portal Gamedev para você estudar sem sair daqui. A curadoria diária traz o conteúdo novo para dentro do portal.</p>`)}
+function readItem(kind,i){const x=kind==="tool"?TOOLS[i]:OPPS[i];openReader(`<span class="cat">${esc(x.cat)}</span><h2>${esc(x.name)}</h2><p><strong>${esc(x.desc)}</strong></p><p>Como usar no seu projeto:</p><ul><li>Comece pelo menor uso possível: um protótipo, um teste, uma página.</li><li>Confira licença e condições antes de uso comercial.</li><li>Anote o que funcionou no seu devlog.</li></ul><p>Conteúdo resumido aqui dentro para você decidir sem sair do portal.</p>`)}
+document.getElementById("homeGdc").innerHTML=GDC.slice(0,3).map(card).join("");
+
 
 const start=location.hash.replace("#","");
 if(start&&document.getElementById(start))go(start);

@@ -736,7 +736,7 @@ function renderHome(){
   rowHtml("Protótipos oficiais de jogos famosos","prototipos",VIDEOS)+
   rowHtml("Palestras da GDC","gdc",GDC)+
   rowHtml("Tutoriais","tutoriais",TUTS.map(tutAsVideo))+
-  rowHtml("Marketing e lançamento","marketing",MKT)+
+  rowHtml("Marketing e lançamento","marketing",MKT.filter(v=>v.id||v.embed))+
   rowHtml("Otimização e performance","otimizacao",OTIM)+
   rowHtml("Conceitos e concept art","conceitos",CONCEPTS.filter(v=>v.id||v.embed))+
   rowHtml("GDD — Game Design Document","gdd",GDDS.filter(v=>v.id||v.embed));

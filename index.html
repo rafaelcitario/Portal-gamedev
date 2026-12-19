@@ -6,6 +6,7 @@
 <script>(function(){var t=null;try{t=localStorage.getItem("portal-tema")}catch(e){}if(t!=="claro"&&t!=="escuro")t="claro";document.documentElement.dataset.theme=t;window.toggleTheme=function(){var n=document.documentElement.dataset.theme==="claro"?"escuro":"claro";document.documentElement.dataset.theme=n;try{localStorage.setItem("portal-tema",n)}catch(e){}var b=document.getElementById("themeBtn");if(b)b.textContent=n==="claro"?"☾ Escuro":"☀ Claro"}})();</script>
 <title>Portal Gamedev — aprenda a fazer jogos, do zero ao lançamento</title>
 <meta name="description" content="Portal brasileiro de gamedev e game design: protótipos oficiais de jogos famosos, trilhas de aprendizado em todas as áreas, guias práticos, ferramentas e assets gratuitos, vitrine indie e oportunidades.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://rafaelcitario.github.io/Portal-gamedev/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Portal Gamedev — do zero ao lançamento">
@@ -549,17 +550,145 @@ footer .footlinks button:hover{background:rgba(255,255,255,.24)}
 footer .sign{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#bcd6fb}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media(max-width:600px){.pad{padding:18px}.hubitem{padding:20px}.stepcard{padding:20px}main{padding:14px 10px 26px}.panel,main>section:not(#inicio){border-radius:20px;padding:18px 16px}.brand b{font-size:19px}.topbar{padding:9px 14px 6px}nav#nav{padding:2px 14px 9px}section{scroll-margin-top:112px}}
+
+/* ===== Correção fiel ao Lovable (2026-12-19): blueprint protagonista,
+   hero/títulos sobre o azul, branco só nos cards ===== */
+:root{--blue:#1450c8;--blue2:#0f3fa3;--royal:#1553c4;--navy:#0d2a52;--ink:#17365e;--mut:#54687f;--line2:#d7e6fa;--soft:#f4f8ff;--mono:"IBM Plex Mono",ui-monospace,monospace}
+body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background-color:var(--royal);
+ background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+ background-size:140px 140px,140px 140px,28px 28px,28px 28px;color:#fff}
+button,input{font-family:inherit}
+/* Header branco de ponta a ponta */
+header.sitehead{background:#fff;box-shadow:0 4px 20px rgba(6,32,74,.16);padding:0;max-width:none;margin:0}
+.topbar{max-width:none;margin:0;padding:14px 18px 12px;gap:14px}
+.logomark{width:52px;height:52px;border-radius:14px;background:var(--blue)}
+.brand b{font-size:24px;font-weight:800;color:var(--blue)}
+.brand small{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.22em;color:var(--mut);margin-top:3px}
+.topactions{gap:22px}
+.acervo{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.acervo i{width:8px;height:8px;border-radius:50%;background:var(--blue);display:block}
+.searchbtn{width:auto;height:52px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;color:var(--blue);font-size:16px;font-weight:600;padding:0 20px;display:flex;align-items:center;gap:10px}
+.searchbtn svg{flex:0 0 auto}
+nav#nav{max-width:none;margin:0;padding:10px 18px;border-top:1px solid #e3edfb;gap:6px;background:#fff}
+nav#nav button{font-size:16.5px;font-weight:600;color:var(--blue);padding:10px 16px;border-radius:12px}
+nav#nav button:hover{background:var(--soft)}
+nav#nav button.active{background:var(--blue);color:#fff;font-weight:700;border-radius:12px}
+.searchpanel{max-width:none;padding:0 18px 14px}
+.searchresults{left:18px;right:18px}
+@media(min-width:1024px){.topbar{padding:18px 40px 14px}nav#nav{padding:12px 40px;gap:4px}nav#nav button{font-size:15.5px;padding:10px 13px}.searchpanel{padding:0 40px 14px}.searchresults{left:40px;right:40px}}
+@media(max-width:760px){.brand small,.acervo,.searchbtn .slabel{display:none}.searchbtn{width:52px;padding:0;justify-content:center}.brand b{font-size:23px}}
+/* Layout sobre o blueprint */
+main{max-width:1320px;margin:auto;padding:0 18px 20px}
+@media(min-width:1024px){main{padding:0 40px 30px}}
+section{scroll-margin-top:150px}
+.panel,main>section:not(#inicio){background:transparent;border-radius:0;padding:0;box-shadow:none;margin:0}
+.homesec{padding:46px 0 6px;scroll-margin-top:148px}
+@media(max-width:700px){.sechead{flex-direction:column;align-items:flex-start;gap:16px}}
+main>section:not(#inicio){padding:46px 0 30px}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.72);margin:0 0 14px}
+.sechead{margin-bottom:24px}
+.sechead h2,main>section>h2{font-size:clamp(32px,4.4vw,42px);line-height:1.12;letter-spacing:-.02em;color:#fff;font-weight:800;margin:0 0 12px}
+.sechead p,.sub{color:#d7e5fb;font-size:16px;line-height:1.55;margin:0 0 20px;max-width:760px}
+.sechead p{margin-bottom:0}
+.vertudo{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:11px 20px;font-weight:700;font-size:14.5px}
+.vertudo:hover{background:rgba(255,255,255,.14);border-color:#fff}
+/* Hero direto no azul */
+.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center;padding:64px 0 44px;background:transparent;border:0;border-radius:0;box-shadow:none;margin:0;min-width:0}
+.hero>*{min-width:0}
+.hero .pill{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:10px 18px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0 0 30px}
+.hero .pill i{width:8px;height:8px;border-radius:50%;background:#fff;display:block}
+.hero h1{font-size:clamp(44px,5.4vw,68px);line-height:1.04;letter-spacing:-.025em;color:#fff;font-weight:800;margin:0 0 24px}
+.hero h1 span{color:#fff}
+.hero .lead{color:#d7e5fb;font-size:18px;line-height:1.55;margin:0 0 34px;max-width:560px}
+.ctas{gap:14px;margin-bottom:30px}
+.cta{border-radius:14px;padding:17px 26px;font-size:17px;font-weight:700;display:inline-flex;align-items:center;gap:11px}
+.cta.primary{background:#fff;color:var(--blue);border:1.5px solid #fff;box-shadow:0 10px 26px rgba(6,32,74,.28)}
+.cta.primary:hover{background:#eef4fd}
+.cta.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.cta.ghost:hover{background:rgba(255,255,255,.12)}
+.guarantees{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#bcd2f5;line-height:1.9;margin:0}
+.featuredlabel{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#d7e5fb;margin:0 0 14px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:36px;padding:42px 0 10px}.hero h1{font-size:44px}.hero .lead{font-size:17.5px}.ctas{flex-direction:column;align-items:flex-start}.cta{padding:16px 24px}}
+/* Estatísticas: bloco branco único dividido */
+.statsblock{padding:34px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 38px rgba(6,32,74,.22);margin:0}
+.stat{background:#fff;border:0;border-radius:0;padding:22px;font-size:14.5px;color:var(--mut);box-shadow:inset -1px -1px 0 #e3edfb}
+.stat b{font-family:var(--mono);font-size:32px;font-weight:700;color:var(--blue);letter-spacing:-.02em;margin-bottom:4px}
+@media(min-width:900px){.stats{grid-template-columns:repeat(3,1fr)}}
+/* Cards brancos, miniatura colada nas bordas */
+.grid{gap:22px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:0;border-radius:20px;overflow:hidden;box-shadow:0 14px 38px rgba(6,32,74,.22)}
+.thumbwrap{background:linear-gradient(135deg,#102a7a,#1d3fae)}
+.playov{width:64px;height:64px;font-size:22px;color:var(--blue);box-shadow:0 10px 26px rgba(6,32,74,.35)}
+.assistir{left:14px;bottom:14px;background:var(--blue);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;padding:8px 14px;border-radius:999px}
+.dur{position:absolute;right:14px;bottom:16px;color:#fff;font-family:var(--mono);font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.pad{padding:22px;gap:12px}
+.ccrow{display:flex;flex-wrap:wrap;gap:8px}
+.ccbadge{display:inline-flex;align-items:center;gap:8px;background:#e3edfd;color:var(--blue);font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:7px 13px}
+.ccbadge.dub{background:var(--blue);color:#fff}
+.pad h3{font-size:20px;line-height:1.3;color:var(--navy);font-weight:800}
+.pad p{color:var(--mut);font-size:15.5px;line-height:1.55}
+.tag{background:#fff;color:#47617f;border:1.5px solid #c9d9f2;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:500}
+.tag.leg,.tag.dub{background:#fff;color:#47617f;border:1.5px solid #c9d9f2;font-weight:500}
+.sourcerow{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-top:1px solid #dbe7fa;padding-top:16px;margin-top:2px}
+.sourcerow .srcname{color:#47617f;font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sourcerow a{flex:0 0 auto;color:var(--blue);font-weight:700;font-size:14.5px;text-decoration:none}
+.sourcerow a:hover{text-decoration:underline}
+.actions{gap:12px;padding-top:4px}
+.actions button,.btn{height:50px;display:flex;align-items:center;justify-content:center;gap:9px;background:#fbfdff;color:var(--blue);border:1.5px solid #c9d9f2;border-radius:13px;padding:0 10px;font-size:15px;font-weight:600}
+.actions button:hover,.btn:hover{border-color:var(--blue)}
+.actions button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cat{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--blue)}
+.playerbar{background:#eef4fd;border-bottom:1px solid var(--line2);padding:8px 12px}
+.expandbtn{background:#fff;color:var(--blue);border:1.5px solid #c9d9f2;border-radius:999px;padding:7px 15px;font-weight:700}
+/* Hub, passos, formulários sobre o azul */
+.hubitem{background:#fff;border:0;border-radius:20px;padding:26px;box-shadow:0 14px 38px rgba(6,32,74,.22)}
+.hubitem h3{color:var(--navy);font-size:20px}
+.hubitem p{color:var(--ink);font-size:15px}
+.hubitem .src{color:var(--mut)}
+#homeContentToggle{background:#fff;color:var(--blue);border:0;border-radius:14px}
+.steps{gap:18px}
+.stepcard{background:#fff;border:0;border-radius:20px;padding:26px;box-shadow:0 14px 38px rgba(6,32,74,.22)}
+.stepcard .num{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--blue)}
+.stepcard h3{color:var(--navy);font-size:18px}
+.stepcard p{color:var(--mut);font-size:14.5px}
+.step,details.guide,label.check,.empty{background:#fff;border:0;border-radius:20px;padding:24px 26px;box-shadow:0 14px 38px rgba(6,32,74,.22);color:var(--ink)}
+.step h3,details.guide summary{color:var(--navy)}
+.step p,details.guide p,details.guide li{color:var(--ink)}
+details.guide summary span{font-family:var(--mono);letter-spacing:.14em;color:var(--blue)}
+.empty a{color:var(--blue)}
+input[type=search]{height:54px;border-radius:14px;border:0;background:#fff;color:var(--navy);font-size:16px;padding:0 18px;box-shadow:0 10px 28px rgba(6,32,74,.20)}
+.chip{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 17px;font-size:14px;font-weight:600}
+.chip:hover{border-color:#fff;color:#fff}
+.chip.active{background:#fff;border-color:#fff;color:var(--blue);font-weight:800}
+.posthead{padding:20px 22px 0}
+.posthead b{color:var(--navy)}
+.posthead span{color:var(--mut)}
+.miniav{background:var(--blue);color:#fff}
+.readerbox{background:#fff;border-radius:20px;color:var(--ink)}
+.readerbox h2{color:var(--navy)}
+.readerbox p{color:var(--ink)}
+.readerbox .close{background:var(--soft);color:var(--blue);border:1.5px solid var(--line2)}
+footer{max-width:1320px;margin:auto;padding:30px 18px 48px;color:#d7e5fb;border-top:1px solid rgba(255,255,255,.28);font-size:14px}
+@media(min-width:1024px){footer{padding:30px 40px 48px}}
+footer .footlinks button{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:9px 17px;font-weight:600}
+footer .footlinks button:hover{background:rgba(255,255,255,.14)}
+footer .sign{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#bcd2f5}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:600px){.pad{padding:20px}.hubitem,.stepcard,.step,details.guide{padding:22px}main{padding:0 16px 16px}.homesec{padding:40px 0 4px}section{scroll-margin-top:146px}}
 </style>
 </head>
 <body>
 <header class="sitehead">
   <div class="topbar">
     <button class="brand" onclick="go('inicio')" aria-label="Portal Gamedev — início">
-      <span class="logomark"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M18 3h3a2 2 0 0 1 2 2v3M23 18v3a2 2 0 0 1-2 2h-3M8 23H5a2 2 0 0 1-2-2v-3"/><path d="M10.5 9.5v7l6-3.5z" fill="#fff" stroke="none"/></svg></span>
-      <span><b>Portal Gamedev</b><small>Vídeos · Curadoria brasileira</small></span>
+      <span class="logomark"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V6a2 2 0 0 1 2-2h5M21 4h5a2 2 0 0 1 2 2v5M28 21v1M11 28H6a2 2 0 0 1-2-2v-5"/><path d="M19 18l9 4.5-4.2 1.2L22 28z" fill="#fff" stroke="none"/></svg></span>
+      <span><b>Portal Gamedev</b><small>Desenhe. Prototipe. Jogue.</small></span>
     </button>
     <div class="topactions">
-      <button class="searchbtn" onclick="toggleSearch()" aria-label="Buscar no portal">⌕</button>
+      <span class="acervo"><i></i>Acervo aberto</span><button class="searchbtn" onclick="toggleSearch()" aria-label="Buscar no portal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span class="slabel">Buscar vídeo</span></button>
     </div>
   </div>
   <div class="searchpanel" id="searchPanel">
@@ -570,14 +699,14 @@ footer .sign{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transfor
 </header>
 <main>
   <section id="inicio" class="active">
-    <div class="panel hero">
+    <div class="hero">
       <div>
-        <p class="eyebrow">Curadoria brasileira de gamedev</p>
-        <h1>Grandes jogos começam com <span>boas perguntas.</span></h1>
-        <p class="lead">Assista aqui dentro: protótipos oficiais de jogos famosos, palestras da GDC, tutoriais oficiais e marketing indie — curadoria diária em português, do zero ao lançamento do seu jogo.</p>
+        <p class="pill"><i></i>Curadoria brasileira de gamedev</p>
+        <h1>Grandes jogos começam com boas perguntas.</h1>
+        <p class="lead">Assista a protótipos oficiais, palestras da GDC e tutoriais sem sair do portal. Uma biblioteca em vídeo para estudar o processo por trás dos jogos.</p>
         <div class="ctas">
-          <button class="cta primary" onclick="openFeatured()">▶ Assistir destaque</button>
-          <button class="cta ghost" onclick="go('prototipos')">Explorar acervo</button>
+          <button class="cta primary" onclick="openFeatured()"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Assistir destaque</button>
+          <button class="cta ghost" onclick="document.getElementById('arquivo01').scrollIntoView({behavior:'smooth'})">Explorar acervo <span aria-hidden="true">↓</span></button>
         </div>
         <p class="guarantees">Players incorporados · Fontes creditadas · Acesso gratuito</p>
       </div>
@@ -586,38 +715,37 @@ footer .sign{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transfor
         <div id="featuredCard"></div>
       </div>
     </div>
-    <div class="panel">
-      <div class="stats" id="stats"></div>
-    </div>
-    <div class="panel">
-      <div class="sechead"><div><p class="eyebrow">Protótipos oficiais</p><h2>Protótipos de jogos que você conhece</h2><p>Só material oficial dos criadores e estúdios, sem vazamentos e sem repetição. Curadoria nova todos os dias às 11h.</p></div><button class="vertudo" onclick="go('prototipos')">Ver todos</button></div>
+    <div class="statsblock"><div class="stats" id="stats"></div></div>
+    <div class="homesec" id="arquivo01">
+      <div class="sechead"><div><p class="eyebrow">Arquivo 01 · Processo de criação</p><h2>Protótipos de jogos que você conhece</h2><p>Só material oficial dos criadores e estúdios, sem vazamentos e sem repetição. Curadoria nova todos os dias às 11h.</p></div><button class="vertudo" onclick="go('prototipos')">Ver todos</button></div>
       <div class="grid" id="todayGrid"></div>
     </div>
-    <div class="panel">
-      <div class="sechead"><div><p class="eyebrow">Atualizado diariamente</p><h2>Novo no acervo</h2><p>Tutoriais, otimização e marketing que entraram na curadoria mais recente.</p></div><button class="vertudo" onclick="go('tutoriais')">Ver tutoriais</button></div>
+    <div class="homesec">
+      <div class="sechead"><div><p class="eyebrow">Arquivo 02 · Curadoria diária</p><h2>Novo no acervo</h2><p>Tutoriais, otimização e marketing que entraram na curadoria mais recente.</p></div><button class="vertudo" onclick="go('tutoriais')">Ver tutoriais</button></div>
       <div class="grid" id="newGrid"></div>
     </div>
-    <div class="panel">
-      <div class="sechead"><div><p class="eyebrow">Game Developers Conference</p><h2>Palestras da GDC em destaque</h2><p>Post-mortems de jogos famosos, incorporados para assistir sem sair do portal.</p></div><button class="vertudo" onclick="go('gdc')">Ver todas</button></div>
+    <div class="homesec">
+      <div class="sechead"><div><p class="eyebrow">Arquivo 03 · Game Developers Conference</p><h2>Palestras da GDC em destaque</h2><p>Post-mortems de jogos famosos, incorporados para assistir sem sair do portal.</p></div><button class="vertudo" onclick="go('gdc')">Ver todas</button></div>
       <div class="grid" id="homeGdc"></div>
     </div>
-    <div class="panel">
-      <div class="sechead"><div><p class="eyebrow">Portais essenciais</p><h2>Conteúdo novo das fontes</h2><p>Matérias coletadas dos portais essenciais, resumidas e comentadas em português, com link para a fonte no final de cada uma.</p></div></div>
+    <div class="homesec">
+      <div class="sechead"><div><p class="eyebrow">Arquivo 04 · Portais essenciais</p><h2>Conteúdo novo das fontes</h2><p>Matérias coletadas dos portais essenciais, resumidas e comentadas em português, com link para a fonte no final de cada uma.</p></div></div>
       <div id="homeContent"></div>
       <div class="actions" style="margin:14px 0 0"><button id="homeContentToggle" onclick="toggleHomeContent()" style="display:none"></button></div>
     </div>
-    <div class="panel">
-      <div class="sechead"><div><p class="eyebrow">Trilha do zero ao lançamento</p><h2>Comece por aqui</h2><p>Três passos para sair do zero e lançar seu primeiro jogo.</p></div></div>
+    <div class="homesec">
+      <div class="sechead"><div><p class="eyebrow">Arquivo 05 · Trilha do zero ao lançamento</p><h2>Comece por aqui</h2><p>Três passos para sair do zero e lançar seu primeiro jogo.</p></div></div>
       <div class="steps">
         <button class="stepcard" onclick="go('aprender')"><span class="num">01</span><h3>Aprenda o caminho</h3><p>Trilha completa e mapa das áreas: design, engine, arte, áudio e produção solo, na ordem certa.</p><span class="arrow">Ver a trilha →</span></button>
         <button class="stepcard" onclick="go('tutoriais')"><span class="num">02</span><h3>Pratique com tutoriais oficiais</h3><p>Godot, Unity, Unreal, Blender e Aseprite, com busca por assunto e filtros por engine.</p><span class="arrow">Abrir tutoriais →</span></button>
         <button class="stepcard" onclick="go('ferramentas')"><span class="num">03</span><h3>Produza e lance</h3><p>Ferramentas e assets gratuitos, marketing indie e contatos de publishers para o lançamento.</p><span class="arrow">Ver ferramentas →</span></button>
       </div>
-      <button class="cta primary" style="width:100%" onclick="go('aprender')">Iniciar minha trilha</button>
+      <button class="cta primary" style="width:100%;justify-content:center" onclick="go('aprender')">Iniciar minha trilha</button>
     </div>
   </section>
 
   <section id="prototipos">
+    <p class="eyebrow">Arquivo · Processo de criação</p>
     <h2>Biblioteca de protótipos oficiais</h2>
     <p class="sub">Somente jogos famosos e somente material oficial: desenvolvedor, publisher, criador original ou apresentação oficial verificável. Quando o upload é recorte de apresentação oficial, isso é avisado no card.</p>
     <input type="search" id="search" placeholder="Buscar por jogo, estúdio ou tema…">
@@ -626,6 +754,7 @@ footer .sign{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transfor
   </section>
 
   <section id="gdc">
+    <p class="eyebrow">Arquivo · Game Developers Conference</p>
     <h2>Palestras da GDC</h2>
     <p class="sub">Post-mortems e bastidores de jogos famosos, direto do canal oficial da Game Developers Conference, incorporados para assistir aqui. Em inglês, como foram apresentados.</p>
     <input type="search" id="gdcSearch" placeholder="Buscar palestra, jogo ou tema…">
@@ -633,6 +762,7 @@ footer .sign{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transfor
   </section>
 
   <section id="tutoriais">
+    <p class="eyebrow">Arquivo · Tutoriais oficiais</p>
     <h2>Tutoriais: Godot, Unity, Unreal, Blender e Aseprite</h2>
     <p class="sub">Playlists e vídeos dos canais oficiais das três engines, incorporados para assistir aqui dentro do portal. A playlist de cada canal traz todos os vídeos publicados; a curadoria diária acrescenta os tutoriais novos.</p>
     <input type="search" id="tutSearch" placeholder="Buscar tutorial por assunto: scripting, Blueprints, iluminação, 2D, 3D…">
@@ -642,6 +772,7 @@ footer .sign{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transfor
   </section>
 
   <section id="aprender">
+    <p class="eyebrow">Arquivo · Trilha de estudo</p>
     <h2>Aprender: todas as áreas</h2>
     <p class="sub">A trilha completa para desenvolvedor solo, e o mapa de cada área para você se aprofundar na ordem que fizer sentido para o seu jogo.</p>
     <div id="trail"></div>
@@ -655,26 +786,31 @@ footer .sign{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transfor
 
 
   <section id="conceitos">
+    <p class="eyebrow">Arquivo · Direção visual</p>
     <h2>Conceitos e concept art</h2>
     <p class="sub">Concept art, direção visual e pré-produção em imagem, GIF e vídeo — em português, dublados ou com legendas em português (ative as legendas no player quando indicado).</p>
     <div class="grid" id="conceptGrid"></div>
   </section>
   <section id="gdd">
+    <p class="eyebrow">Arquivo · Documentação</p>
     <h2>GDD — Game Design Document</h2>
     <p class="sub">Como documentar seu jogo sem travar a produção: GDD de uma página, documento vivo e exemplos reais, em português ou legendado.</p>
     <div class="grid" id="gddGrid"></div>
   </section>
   <section id="marketing">
+    <p class="eyebrow">Arquivo · Divulgação indie</p>
     <h2>Marketing e lançamento</h2>
     <p class="sub">Wishlists, página da Steam, demo, trailer, GIFs e divulgação sem orçamento — em português ou com legendas em português.</p>
     <div class="grid" id="mktGrid"></div>
   </section>
   <section id="otimizacao">
+    <p class="eyebrow">Arquivo · Performance</p>
     <h2>Otimização e performance</h2>
     <p class="sub">Como deixar seu jogo leve e rápido em qualquer engine — Godot, Unity, Unreal, Game Maker — incluindo como as grandes empresas otimizam os jogos delas.</p>
     <div class="grid" id="otimGrid"></div>
   </section>
   <section id="ferramentas">
+    <p class="eyebrow">Arquivo · Produção</p>
     <h2>Ferramentas e assets gratuitos</h2>
     <p class="sub">Catálogo inicial só com opções gratuitas ou com plano gratuito real, sempre no site oficial. Confira a licença de cada asset antes de usar comercialmente.</p>
     <div class="chips" id="toolChips"></div>
@@ -682,6 +818,7 @@ footer .sign{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transfor
   </section>
 
   <section id="portais">
+    <p class="eyebrow">Arquivo · Fontes</p>
     <h2>Portais essenciais para acompanhar</h2>
     <p class="sub">Onde artistas, gamedevs e game designers estudam, mostram trabalho e ficam por dentro da indústria. Curadoria por área, com o porquê de cada um.</p>
     <div class="chips" id="portalChips"></div>
@@ -689,6 +826,7 @@ footer .sign{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transfor
   </section>
 
   <section id="indies">
+    <p class="eyebrow">Arquivo · Comunidade</p>
     <h2>Vitrine indie</h2>
     <p class="sub">Espaço para jogos independentes, com destaque para projetos brasileiros. A vitrine começa curada e, com a comunidade, abre para envios.</p>
     <div class="empty">
@@ -699,6 +837,7 @@ footer .sign{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transfor
   </section>
 
   <section id="oportunidades">
+    <p class="eyebrow">Arquivo · Portas abertas</p>
     <h2>Oportunidades</h2>
     <p class="sub">Game jams, editais, vagas e eventos. Começamos com as portas permanentes mais úteis; a lista curada cresce com o portal.</p>
     <div class="grid" id="opps"></div>
@@ -706,6 +845,7 @@ footer .sign{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transfor
 
 
   <section id="contatos">
+    <p class="eyebrow">Arquivo · Rede profissional</p>
     <h2>Contatos: desenvolvedores, artistas e publishers</h2>
     <p class="sub">Contatos profissionais públicos, coletados de páginas oficiais, catálogos de associações e páginas de pitch: publishers brasileiras e estrangeiras, estúdios e equipes brasileiras, artistas e áudio. Só contato comercial divulgado publicamente — nada de e-mail ou telefone pessoal. Antes de enviar pitch, leia o que cada publisher pede: quase todas querem build jogável, trailer/GIF e pitch curto.</p>
     <input type="search" id="contactSearch" placeholder="Buscar por nome, país, gênero ou tipo…">
@@ -713,6 +853,7 @@ footer .sign{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transfor
     <div class="grid" id="contactGrid"></div>
   </section>
   <section id="sobre">
+    <p class="eyebrow">Arquivo · O portal</p>
     <h2>Sobre o Portal Gamedev</h2>
     <p class="sub">Um portal brasileiro, gratuito e independente, feito para quem quer aprender a fazer jogos, estudar os bastidores dos grandes jogos e lançar os próprios projetos.</p>
     <div class="step"><h3>Como o conteúdo é escolhido</h3><p>Curadoria com critério: fonte verificável, crédito visível e nada de vazamento ou rumor tratado como fato. Nos protótipos, só jogos famosos e só material oficial dos criadores, estúdios ou apresentações oficiais.</p></div>
@@ -933,11 +1074,12 @@ function embedSrc(v){
  const cc=(v.legendaPropria&&v.legendaPropria.length)?0:1;
  return `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&cc_load_policy=${cc}&hl=pt-BR&rel=0`;
 }
+const CCICON='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M6 10h5M13 10h5M6 14h8"/></svg>';
 function badges(v){
  let b="";
- if(v.dublagemAutomatica)b+=`<span class="tag dub">Dublagem automática PT</span>`;
- if(v.legendaPropria&&v.legendaPropria.length)b+=`<span class="tag leg">Legenda própria PT-BR</span>`;
- else if(v.legenda)b+=`<span class="tag leg">Legenda ${esc(String(v.legenda).replace(" (traduzível no player)"," traduzível"))}</span>`;
+ if(v.dublagemAutomatica)b+=`<span class="ccbadge dub">${CCICON}Dublagem automática PT</span>`;
+ if(v.legendaPropria&&v.legendaPropria.length)b+=`<span class="ccbadge">${CCICON}CC · PT-BR</span>`;
+ else if(v.legenda){const l=String(v.legenda).trim();const code=/^(EN|PT|ES|JA|JP|KO|DE|FR|IT)\b/i.test(l)?l.slice(0,2).toUpperCase():l.replace(" (traduzível no player)","");b+=`<span class="ccbadge">${CCICON}CC · ${esc(code)}</span>`;}
  return b;
 }
 function playerHtml(v,title,autoplay){
@@ -970,10 +1112,11 @@ function card(v){
  const uid=v.id||v.video||v.embed||"";
  if(uid)VIDEO_INDEX[uid]=v;
  const f=favs.includes(v.id),sd=seen.includes(v.id);
- const tags=(Array.isArray(v.tags)?v.tags:String(v.tags||"").split(" ").filter(Boolean)).slice(0,2);
+ const tags=(Array.isArray(v.tags)?v.tags:String(v.tags||"").split(" ").filter(Boolean)).slice(0,3);
  const th=thumbUrl(v);
  const dur=v.duracao||v.duration||"";
- return `<article class="card" data-uid="${esc(uid)}"><div class="thumbwrap" onclick="openVideo(this.parentElement)" role="button" aria-label="Assistir: ${esc(v.game||v.title||"")}">${th?`<img src="${th}" alt="" loading="lazy" onerror="this.remove()">`:""}<span class="playov">▶</span><span class="assistir">Assistir aqui</span>${dur?`<span class="assistir" style="left:auto;right:10px;background:rgba(6,32,74,.85)">${esc(dur)}</span>`:""}</div><div class="pad"><div class="tagrow">${badges(v)}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><h3>${esc(v.game||v.title||"")}</h3><p>${esc(v.desc||"")}</p><p class="source">Fonte: <b>${esc(v.studio||"Portal Gamedev")}</b></p>${v.id?`<div class="actions"><button data-toggle="favs:${v.id}" class="${f?"on":""}" onclick="toggle('favs','${v.id}')">${f?"★ Favorito":"☆ Favoritar"}</button><button data-toggle="seen:${v.id}" class="${sd?"on":""}" onclick="toggle('seen','${v.id}')">${sd?"✓ Assistido":"Assistido"}</button></div>`:""}</div></article>`;
+ const fonteUrl=v.id?`https://www.youtube.com/watch?v=${v.id}`:(v.img||"");
+ return `<article class="card" data-uid="${esc(uid)}"><div class="thumbwrap" onclick="openVideo(this.parentElement)" role="button" aria-label="Assistir: ${esc(v.game||v.title||"")}">${th?`<img src="${th}" alt="" loading="lazy" onerror="this.remove()">`:""}<span class="playov">▶</span><span class="assistir">Assistir aqui</span>${dur?`<span class="dur"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>${esc(dur)}</span>`:""}</div><div class="pad">${badges(v)?`<div class="ccrow">${badges(v)}</div>`:""}<h3>${esc(v.game||v.title||"")}</h3><p>${esc(v.desc||"")}</p>${tags.length?`<div class="tagrow">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}<div class="sourcerow"><span class="srcname">${esc(v.studio||"Portal Gamedev")}</span>${fonteUrl?`<a href="${fonteUrl}" target="_blank" rel="noopener">Fonte ↗</a>`:""}</div>${v.id?`<div class="actions"><button data-toggle="favs:${v.id}" class="${f?"on":""}" onclick="toggle('favs','${v.id}')">${f?"♥ Favorito":"♡ Favoritar"}</button><button data-toggle="seen:${v.id}" class="${sd?"on":""}" onclick="toggle('seen','${v.id}')">✓ Assistido</button></div>`:""}</div></article>`;
 }
 function openVideo(el){
  if(el.querySelector("iframe"))return;
@@ -1035,11 +1178,11 @@ function renderVideos(q=""){
   let list=VIDEOS.filter(v=>(v.game+v.studio+v.desc+v.tags.join(" ")).toLowerCase().includes(q.toLowerCase()));
   if(onlyFavs)list=list.filter(v=>favs.includes(v.id));
   document.getElementById("libGrid").innerHTML=list.length?list.map(card).join(""):"<p class='sub'>Nenhum vídeo encontrado.</p>";
-  document.getElementById("favFilter").innerHTML=`<button class="chip ${onlyFavs?"":"active"}" onclick="setFavs(false)">Todos (${VIDEOS.length})</button><button class="chip ${onlyFavs?"active":""}" onclick="setFavs(true)">★ Favoritos (${favs.length})</button>`;
+  document.getElementById("favFilter").innerHTML=`<button class="chip ${onlyFavs?"":"active"}" onclick="setFavs(false)">Todos (${VIDEOS.length})</button><button class="chip ${onlyFavs?"active":""}" onclick="setFavs(true)">♥ Favoritos (${favs.length})</button>`;
   renderStats();
 }
 function setFavs(v){onlyFavs=v;renderVideos(document.getElementById("search").value)}
-function toggle(k,id){let a=store.get(k,[]);a=a.includes(id)?a.filter(x=>x!==id):[...a,id];store.set(k,a);favs=store.get("favs",[]);seen=store.get("seen",[]);const on=a.includes(id);document.querySelectorAll(`[data-toggle="${k}:${id}"]`).forEach(b=>{b.classList.toggle("on",on);b.textContent=k==="favs"?(on?"★ Favorito":"☆ Favoritar"):(on?"✓ Assistido":"Assistido")});const ff=document.getElementById("favFilter");if(ff)ff.innerHTML=`<button class="chip ${onlyFavs?"":"active"}" onclick="setFavs(false)">Todos (${VIDEOS.length})</button><button class="chip ${onlyFavs?"active":""}" onclick="setFavs(true)">★ Favoritos (${favs.length})</button>`;if(onlyFavs)renderVideos(document.getElementById("search").value)}
+function toggle(k,id){let a=store.get(k,[]);a=a.includes(id)?a.filter(x=>x!==id):[...a,id];store.set(k,a);favs=store.get("favs",[]);seen=store.get("seen",[]);const on=a.includes(id);document.querySelectorAll(`[data-toggle="${k}:${id}"]`).forEach(b=>{b.classList.toggle("on",on);b.textContent=k==="favs"?(on?"♥ Favorito":"♡ Favoritar"):"✓ Assistido"});const ff=document.getElementById("favFilter");if(ff)ff.innerHTML=`<button class="chip ${onlyFavs?"":"active"}" onclick="setFavs(false)">Todos (${VIDEOS.length})</button><button class="chip ${onlyFavs?"active":""}" onclick="setFavs(true)">★ Favoritos (${favs.length})</button>`;if(onlyFavs)renderVideos(document.getElementById("search").value)}
 function guideHtml(g){return `<details class="guide"><summary><span>${esc(g.cat)}</span>${esc(g.title)}</summary>${g.body}</details>`}
 function renderTools(){
  const cats=["Todas",...new Set(TOOLS.map(t=>t.cat))];
@@ -1211,6 +1354,7 @@ const PORTAL_API_URL="https://portal-gamedev-api.portal-gamedev.workers.dev";
 const PORTAL_CACHE_KEY="portal-gamedev-dados-v1";
 let portalUpdatedAt=null;
 function renderAll(){
+ renderHome();
  renderVideos(document.getElementById("search").value);
  renderGdc(document.getElementById("gdcSearch").value);
  renderTools();renderPortals();renderTuts();renderContacts();

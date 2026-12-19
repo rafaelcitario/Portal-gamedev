@@ -69,6 +69,7 @@ footer{color:var(--muted);font-size:13px;max-width:1120px;margin:auto;padding:0 
 <nav id="nav">
   <button data-tab="inicio" class="active">Início</button>
   <button data-tab="prototipos">Protótipos</button>
+  <button data-tab="gdc">GDC</button>
   <button data-tab="aprender">Aprender</button>
   <button data-tab="guias">Guias</button>
   <button data-tab="ferramentas">Ferramentas e assets</button>
@@ -100,6 +101,13 @@ footer{color:var(--muted);font-size:13px;max-width:1120px;margin:auto;padding:0 
     <input type="search" id="search" placeholder="Buscar por jogo, estúdio ou tema…">
     <div class="chips" id="favFilter"></div>
     <div class="grid" id="libGrid"></div>
+  </section>
+
+  <section id="gdc">
+    <h2>Palestras da GDC</h2>
+    <p class="sub">Post-mortems e bastidores de jogos famosos, direto do canal oficial da Game Developers Conference, incorporados para assistir aqui. Em inglês, como foram apresentados.</p>
+    <input type="search" id="gdcSearch" placeholder="Buscar palestra, jogo ou tema…">
+    <div class="grid" id="gdcGrid"></div>
   </section>
 
   <section id="aprender">
@@ -162,6 +170,16 @@ const VIDEOS=[
  {id:"QyMsF31NdNc",game:"Zelda: Breath of the Wild",studio:"Nintendo",date:"2026-12-19",desc:"Protótipo 2D estilo NES usado para testar as mecânicas, na palestra oficial da GDC 2017.",tags:["Nintendo","Zelda","GDC"]},
  {id:"0IJMXW0_dcU",game:"Splatoon — protótipo tofu",studio:"Nintendo",date:"2026-12-19",desc:"Cubos de tofu preto e branco atirando tinta: a origem de Splatoon, divulgada pela Nintendo na GDC. Upload é recorte da apresentação oficial.",tags:["Nintendo","Splatoon","GDC"]},
  {id:"-eq8NwuYBO8",game:"God of War (2018)",studio:"Santa Monica Studio",date:"2026-12-19",desc:"Protótipo de 2015 apresentado à Sony para aprovar o projeto, já com Atreus e o machado Leviathan.",tags:["PlayStation","God of War","pitch"]}
+];
+const GDC=[
+ {id:"VscdPA6sUkc",game:"Diablo — Classic Game Postmortem",studio:"GDC 2016 · David Brevik",desc:"Como Diablo saiu de um jogo de turno com claymation para o clássico que definiu o gênero action RPG.",tags:["Blizzard","RPG","post-mortem"]},
+ {id:"AJ-auWfJTts",game:"Sid Meier's Civilization — Classic Game Postmortem",studio:"GDC 2017 · Sid Meier e Bruce Shelley",desc:"Os criadores contam como design de tabuleiro e simulação se juntaram na maior franquia de estratégia do mundo.",tags:["estratégia","design","post-mortem"]},
+ {id:"rhM8NAMW_VQ",game:"Ms. Pac-Man — Classic Game Postmortem",studio:"GDC 2016 · Steve Golson",desc:"O processo técnico que levou a Midway a criar um dos arcades de maior sucesso da história.",tags:["arcade","história","post-mortem"]},
+ {id:"tffX3VljTtI",game:"Deus Ex — Classic Game Postmortem",studio:"GDC 2017 · Warren Spector",desc:"Warren Spector revisita o desenvolvimento do immersive sim de 2000 e suas lições de lançamento.",tags:["immersive sim","design","post-mortem"]},
+ {id:"c2lgEyNaop4",game:"Alone in the Dark — Classic Game Postmortem",studio:"GDC 2012 · Frédérick Raynal",desc:"Como nasceu o jogo seminal de terror que ajudou a criar um gênero inteiro.",tags:["terror","história","post-mortem"]},
+ {id:"VIaK6y5kdro",game:"Populous — Classic Game Postmortem",studio:"GDC 2011 · Peter Molyneux",desc:"Peter Molyneux conta como Populous nasceu, do emprego vendendo feijão enlatado ao god game.",tags:["god game","design","post-mortem"]},
+ {id:"c2YRVWZupwo",game:"Portal — integrando narrativa ao design",studio:"GDC 2008 · Kim Swift e Erik Wolpaw (Valve)",desc:"O post-mortem de Portal: como narrativa e mecânica viraram uma coisa só.",tags:["Valve","narrativa","puzzle"]},
+ {id:"E2MIpi8pIvY",game:"Os primeiros dias da id Software",studio:"GDC Europe 2016 · John Romero",desc:"John Romero sobre os princípios de programação que deram origem a Doom e Quake.",tags:["id Software","Doom","programação"]}
 ];
 const TRAIL=[
  ["1. Fundamentos de game design","Loop central, objetivo, regras, feedback e dificuldade. Estude protótipos famosos e anote: qual é a diversão em 10 segundos?"],
@@ -231,7 +249,7 @@ function renderVideos(q=""){
   if(onlyFavs)list=list.filter(v=>favs.includes(v.id));
   document.getElementById("libGrid").innerHTML=list.length?list.map(card).join(""):"<p class='sub'>Nenhum vídeo encontrado.</p>";
   document.getElementById("favFilter").innerHTML=`<button class="chip ${onlyFavs?"":"active"}" onclick="setFavs(false)">Todos (${VIDEOS.length})</button><button class="chip ${onlyFavs?"active":""}" onclick="setFavs(true)">★ Favoritos (${favs.length})</button>`;
-  document.getElementById("stats").innerHTML=`<div class="stat"><b>${VIDEOS.length}</b>protótipos oficiais</div><div class="stat"><b>${GUIDES.length}</b>guias práticos</div><div class="stat"><b>${TOOLS.length}</b>ferramentas e assets</div><div class="stat"><b>Diário</b>atualização às 11h</div>`;
+  document.getElementById("stats").innerHTML=`<div class="stat"><b>${VIDEOS.length}</b>protótipos oficiais</div><div class="stat"><b>${GDC.length}</b>palestras da GDC</div><div class="stat"><b>${GUIDES.length}</b>guias práticos</div><div class="stat"><b>${TOOLS.length}</b>ferramentas e assets</div><div class="stat"><b>Diário</b>atualização às 11h</div>`;
 }
 function setFavs(v){onlyFavs=v;renderVideos(document.getElementById("search").value)}
 function toggle(k,id){let a=store.get(k,[]);a=a.includes(id)?a.filter(x=>x!==id):[...a,id];store.set(k,a);favs=store.get("favs",[]);seen=store.get("seen",[]);renderVideos(document.getElementById("search").value)}
@@ -252,6 +270,8 @@ function go(tab){
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 document.getElementById("search").addEventListener("input",e=>renderVideos(e.target.value));
+function renderGdc(q=""){const list=GDC.filter(v=>(v.game+v.studio+v.desc+v.tags.join(" ")).toLowerCase().includes(q.toLowerCase()));document.getElementById("gdcGrid").innerHTML=list.length?list.map(card).join(""):"<p class='sub'>Nenhuma palestra encontrada.</p>"}
+document.getElementById("gdcSearch").addEventListener("input",e=>renderGdc(e.target.value));
 document.getElementById("guideSearch").addEventListener("input",e=>renderGuides(e.target.value));
 document.getElementById("trail").innerHTML=TRAIL.map(([t,d])=>`<div class="step"><h3>${t}</h3><p>${d}</p></div>`).join("");
 document.getElementById("areas").innerHTML=AREAS.map(([t,d])=>`<article class="card"><div class="pad"><span class="cat">Área</span><h3>${t}</h3><p>${d}</p></div></article>`).join("");
@@ -259,7 +279,7 @@ document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>`<label class="
 function check(i,on){done=on?[...new Set([...done,i])]:done.filter(x=>x!==i);store.set("done",done)}
 document.getElementById("homeGuides").innerHTML=GUIDES.slice(0,3).map(guideHtml).join("");
 document.getElementById("opps").innerHTML=OPPS.map(o=>`<article class="card"><div class="pad"><span class="cat">${esc(o.cat)}</span><h3>${esc(o.name)}</h3><p>${esc(o.desc)}</p><div class="actions"><a class="btn" href="${o.url}" target="_blank" rel="noopener">Abrir</a></div></div></article>`).join("");
-renderVideos();renderGuides();renderTools();
+renderVideos();renderGdc();renderGuides();renderTools();
 const start=location.hash.replace("#","");
 if(start&&document.getElementById(start))go(start);
 </script>

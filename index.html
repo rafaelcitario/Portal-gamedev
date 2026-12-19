@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Gamedev — do zero ao lançamento</title>
+<meta name="description" content="Protótipos oficiais de jogos famosos, trilha de game design e desenvolvimento, e checklist de lançamento.">
+<style>
+:root{--bg:#0e0f13;--card:#171922;--line:#262a38;--text:#f2f3f7;--muted:#a7adbd;--accent:#ffb020;--accent2:#4cc9f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text)}
+header{padding:28px 18px 10px;max-width:1080px;margin:auto}
+h1{margin:0;font-size:clamp(26px,5vw,42px);line-height:1.05}h1 span{color:var(--accent)}
+.lead{color:var(--muted);max-width:720px;line-height:1.55}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;max-width:1080px;margin:auto;position:sticky;top:0;background:rgba(14,15,19,.94);z-index:5}
+nav button,.chip{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;font-size:14px}
+nav button.active{border-color:var(--accent);color:var(--accent)}
+main{max-width:1080px;margin:auto;padding:8px 18px 48px}
+section{display:none}section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.player{aspect-ratio:16/9;background:#000}.player iframe{width:100%;height:100%;border:0}
+.pad{padding:14px}.pad h3{margin:0 0 6px;font-size:17px}.pad p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 10px}
+.tag{display:inline-block;font-size:12px;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:3px 8px;margin:0 4px 8px 0}
+.actions{display:flex;gap:8px}.actions button{flex:1;background:#10121a;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer}
+.actions button.on{border-color:var(--accent);color:var(--accent)}
+input[type=search]{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;margin:8px 0 16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+.step h3{margin:0 0 6px}.step p{color:var(--muted);line-height:1.55;margin:0}
+label.check{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin:0 0 9px;cursor:pointer;line-height:1.45}
+label.check input{margin-top:3px;transform:scale(1.25)}
+footer{color:var(--muted);font-size:13px;max-width:1080px;margin:auto;padding:0 18px 36px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <h1>Portal <span>Gamedev</span></h1>
+  <p class="lead">Do zero ao lançamento: protótipos oficiais de jogos famosos, trilha de game design e desenvolvimento para dev solo, e checklist para lançar seus jogos. Atualizado diariamente.</p>
+</header>
+<nav>
+  <button data-tab="hoje" class="active">Hoje</button>
+  <button data-tab="biblioteca">Biblioteca</button>
+  <button data-tab="trilha">Trilha</button>
+  <button data-tab="lancamento">Lançamento</button>
+</nav>
+<main>
+  <section id="hoje" class="active">
+    <h2>Protótipos oficiais — 19/12/2026</h2>
+    <div class="grid" id="todayGrid"></div>
+  </section>
+  <section id="biblioteca">
+    <h2>Biblioteca de protótipos</h2>
+    <input type="search" id="search" placeholder="Buscar por jogo, estúdio ou tema…">
+    <div class="grid" id="libGrid"></div>
+  </section>
+  <section id="trilha">
+    <h2>Trilha: do zero ao primeiro jogo lançado</h2>
+    <div id="trail"></div>
+  </section>
+  <section id="lancamento">
+    <h2>Checklist de lançamento</h2>
+    <div id="checklist"></div>
+  </section>
+</main>
+<footer>Conteúdo curado diariamente: apenas protótipos oficiais de jogos famosos, sem vazamentos. Favoritos, assistidos e checklist ficam salvos neste navegador. Vídeos incorporados dos canais oficiais/originais no YouTube.</footer>
+<script>
+const VIDEOS=[
+ {id:"azzP0X3fM30",game:"Twelve Tales: Conker 64",studio:"Rare",date:"2026-12-19",desc:"Uma hora do protótipo cancelado com comentários de Tim Stamper, cofundador da Rare.",tags:["Rare","N64","plataforma 3D"]},
+ {id:"i3IOWaVDbx0",game:"Super Smash Bros. — Dragon King",studio:"HAL / Nintendo",date:"2026-12-19",desc:"O protótipo original mostrado pelo próprio Masahiro Sakurai, antes dos personagens da Nintendo.",tags:["Nintendo","luta","protótipo"]},
+ {id:"QyMsF31NdNc",game:"Zelda: Breath of the Wild",studio:"Nintendo",date:"2026-12-19",desc:"Protótipo 2D estilo NES usado para testar as mecânicas, na palestra oficial da GDC 2017.",tags:["Nintendo","Zelda","GDC"]},
+ {id:"0IJMXW0_dcU",game:"Splatoon — protótipo tofu",studio:"Nintendo",date:"2026-12-19",desc:"Cubos de tofu preto e branco atirando tinta: a origem de Splatoon, divulgada pela Nintendo na GDC.",tags:["Nintendo","Splatoon","GDC"]},
+ {id:"-eq8NwuYBO8",game:"God of War (2018)",studio:"Santa Monica Studio",date:"2026-12-19",desc:"Protótipo de 2015 apresentado à Sony para aprovar o projeto, já com Atreus e o machado Leviathan.",tags:["PlayStation","God of War","pitch"]}
+];
+const TRAIL=[
+ ["1. Fundamentos de game design","Loop central, objetivo, regras, feedback e dificuldade. Estude protótipos famosos e anote: qual é a diversão em 10 segundos?"],
+ ["2. Prototipagem rápida","Um protótipo jogável por semana, feio de propósito. Se não for divertido com quadrados, não será com arte bonita."],
+ ["3. Engine e programação","Escolha uma engine e termine projetos pequenos nela. Começar em 2D/mobile reduz o escopo e acelera o aprendizado."],
+ ["4. Arte 2D e pixel art","Formas legíveis, silhueta, paleta limitada e animação simples antes de detalhe."],
+ ["5. Arte 3D e modelagem","Modelagem low-poly, UV, textura e iluminação — caminho para o estilo Nintendo 3D e para o terror PSX."],
+ ["6. Áudio","Efeitos que dão feedback e música que sustenta o clima, mesmo com ferramentas gratuitas."],
+ ["7. Produção solo","Escopo pequeno, lista de tarefas, cortes sem dó e um jogo terminável. Terminar vale mais que sonhar grande."],
+ ["8. Playtest","Coloque estranhos para jogar sem explicar nada. Observe onde travam e ajuste."],
+ ["9. Página e comunidade","Página na itch.io/Steam cedo, GIFs do gameplay, devlogs e lista de interessados."],
+ ["10. Lançamento e pós-lançamento","Build testada, preço, data, divulgação, correções rápidas e aprendizado para o próximo jogo."]
+];
+const CHECKS=["Protótipo divertido validado com playtest","Escopo fechado e lista de cortes feita","Página do jogo criada (itch.io e/ou Steam)","Trailer/GIFs de gameplay prontos","Build testada em máquina limpa","Preço e data definidos","Press kit simples pronto","Plano de divulgação da semana de lançamento","Backup do projeto e da build final"];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let favs=store.get("favs",[]),seen=store.get("seen",[]),done=store.get("done",[]);
+function card(v){const f=favs.includes(v.id),s=seen.includes(v.id);return `<article class="card"><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${v.game}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="pad"><h3>${v.game}</h3><p>${v.desc}</p><span class="tag">${v.studio}</span>${v.tags.map(t=>`<span class="tag">${t}</span>`).join("")}<div class="actions"><button class="${f?"on":""}" onclick="toggle('favs','${v.id}')">${f?"★ Favorito":"☆ Favoritar"}</button><button class="${s?"on":""}" onclick="toggle('seen','${v.id}')">${s?"✓ Assistido":"Marcar assistido"}</button></div></div></article>`}
+function render(q=""){const list=VIDEOS.filter(v=>(v.game+v.studio+v.desc+v.tags.join(" ")).toLowerCase().includes(q.toLowerCase()));document.getElementById("todayGrid").innerHTML=VIDEOS.slice(0,5).map(card).join("");document.getElementById("libGrid").innerHTML=list.length?list.map(card).join(""):"<p>Nenhum vídeo encontrado.</p>"}
+function toggle(k,id){let a=store.get(k,[]);a=a.includes(id)?a.filter(x=>x!==id):[...a,id];store.set(k,a);favs=store.get("favs",[]);seen=store.get("seen",[]);render(document.getElementById("search").value)}
+document.getElementById("search").addEventListener("input",e=>render(e.target.value));
+document.getElementById("trail").innerHTML=TRAIL.map(([t,d])=>`<div class="step"><h3>${t}</h3><p>${d}</p></div>`).join("");
+document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="check(${i},this.checked)"><span>${c}</span></label>`).join("");
+function check(i,on){done=on?[...new Set([...done,i])]:done.filter(x=>x!==i);store.set("done",done)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,main section").forEach(e=>e.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
+render();
+</script>
+</body>
+</html>

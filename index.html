@@ -635,6 +635,7 @@ async function loadPortalData(){
  }catch(e){/* fallback: dados embutidos */}
 }
 loadPortalData();
+setInterval(loadPortalData,600000);
 </script>
 </body>
 </html>

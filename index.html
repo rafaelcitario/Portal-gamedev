@@ -678,6 +678,16 @@ footer .footlinks button:hover{background:rgba(255,255,255,.14)}
 footer .sign{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#bcd2f5}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:600px){.pad{padding:20px}.hubitem,.stepcard,.step,details.guide{padding:22px}main{padding:0 16px 16px}.homesec{padding:40px 0 4px}section{scroll-margin-top:146px}}
+/* Ajustes 2026-12-19: categoria selecionada legível + padding dos cards +5px */
+nav#nav button{-webkit-tap-highlight-color:transparent}
+nav#nav button:hover,nav#nav button:focus-visible{background:var(--soft);color:var(--blue)}
+nav#nav button.active,nav#nav button.active:hover,nav#nav button.active:focus,nav#nav button.active:focus-visible,nav#nav button.active:active{background:var(--blue)!important;color:#fff!important;border-color:var(--blue);font-weight:700}
+nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.chip{-webkit-tap-highlight-color:transparent}
+.chip.active,.chip.active:hover,.chip.active:focus,.chip.active:focus-visible,.chip.active:active{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important;font-weight:800}
+.chip.active:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.card .pad,.pad{padding:27px}
+@media(max-width:600px){.card .pad,.pad{padding:25px}}
 </style>
 </head>
 <body>

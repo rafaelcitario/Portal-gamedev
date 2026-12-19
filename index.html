@@ -87,17 +87,15 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
 <header>
   <p class="kicker">Portal brasileiro de gamedev e game design</p>
   <h1>Portal <span>Gamedev</span></h1>
-  <p class="lead">Aprenda a fazer jogos, estude como os grandes jogos nasceram e lance o seu. Protótipos oficiais de jogos famosos todos os dias, trilhas em todas as áreas, guias práticos, ferramentas gratuitas e vitrine indie — do zero ao lançamento.</p>
+  <p class="lead">Aprenda a fazer jogos, estude como os grandes jogos nasceram e lance o seu. Protótipos oficiais de jogos famosos todos os dias, trilhas em todas as áreas, tutoriais oficiais, ferramentas gratuitas e vitrine indie — do zero ao lançamento.</p>
   <div class="stats" id="stats"></div>
 </header>
 <nav id="nav">
   <button data-tab="inicio" class="active">Início</button>
-  <button data-tab="hub">Hub</button>
   <button data-tab="prototipos">Protótipos</button>
   <button data-tab="gdc">GDC</button>
   <button data-tab="tutoriais">Tutoriais</button>
   <button data-tab="aprender">Aprender</button>
-  <button data-tab="guias">Guias</button>
   <button data-tab="ferramentas">Ferramentas e assets</button>
   <button data-tab="portais">Portais essenciais</button>
   <button data-tab="indies">Indies</button>
@@ -111,9 +109,6 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
       <p class="sub">Apenas protótipos oficiais de jogos famosos, divulgados pelos próprios criadores e estúdios. Sem vazamentos, sem fan-made, sem repetição. Atualizado diariamente.</p>
       <div class="grid" id="todayGrid"></div>
     </div>
-    <h2>Hub: conteúdo novo das fontes</h2>
-    <p class="sub">Coletado dos portais essenciais e publicado aqui dentro, em português. Sem precisar sair do portal.</p>
-    <div id="homeHub"></div>
     <h2>Palestras da GDC para assistir aqui</h2>
     <p class="sub">Post-mortems de jogos famosos, incorporados. Aperte o play sem sair do portal.</p>
     <div class="grid" id="homeGdc"></div>
@@ -124,16 +119,8 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
       <article class="card"><div class="pad"><span class="cat">Quero me inspirar</span><h3>Biblioteca de protótipos famosos</h3><p>Como Zelda, Splatoon, Smash Bros., God of War e outros nasceram feios, simples e geniais.</p><div class="actions"><button onclick="go('prototipos')">Abrir a biblioteca</button></div></div></article>
       <article class="card"><div class="pad"><span class="cat">Quero produzir</span><h3>Ferramentas e assets gratuitos</h3><p>Engines, arte 2D e 3D, áudio e assets com licença verificada para você não gastar nada para começar.</p><div class="actions"><button onclick="go('ferramentas')">Ver ferramentas</button></div></div></article>
     </div>
-    <h2>Guias em destaque</h2>
-    <div id="homeGuides"></div>
   </section>
 
-  <section id="hub">
-    <h2>Hub de conteúdo</h2>
-    <p class="sub">Conteúdo coletado dos portais essenciais (Game Developer, 80 Level, GMTK, Indústria de Jogos, How To Market A Game, GamesIndustry.biz e outros) e publicado aqui dentro, resumido e comentado em português, com a fonte creditada. Atualizado diariamente.</p>
-    <input type="search" id="hubSearch" placeholder="Buscar no hub…">
-    <div id="hubList"></div>
-  </section>
 
   <section id="prototipos">
     <h2>Biblioteca de protótipos oficiais</h2>
@@ -153,7 +140,9 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
   <section id="tutoriais">
     <h2>Tutoriais oficiais: Godot, Unity e Unreal</h2>
     <p class="sub">Playlists e vídeos dos canais oficiais das três engines, incorporados para assistir aqui dentro do portal. A playlist de cada canal traz todos os vídeos publicados; a curadoria diária acrescenta os tutoriais novos.</p>
+    <input type="search" id="tutSearch" placeholder="Buscar tutorial por assunto: scripting, Blueprints, iluminação, 2D, 3D…">
     <div class="chips" id="tutChips"></div>
+    <div class="chips" id="tutSubjectChips"></div>
     <div class="grid" id="tutGrid"></div>
   </section>
 
@@ -168,12 +157,6 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
     <div id="checklist"></div>
   </section>
 
-  <section id="guias">
-    <h2>Guias práticos</h2>
-    <p class="sub">Guias curtos e diretos, um por área. Toque para abrir.</p>
-    <input type="search" id="guideSearch" placeholder="Buscar guia…">
-    <div id="guides"></div>
-  </section>
 
   <section id="ferramentas">
     <h2>Ferramentas e assets gratuitos</h2>
@@ -321,12 +304,12 @@ const OPPS=[
 
 ];
 const TUTS=[
- {engine:"Godot",kind:"Playlist · todos os vídeos",list:"UUKIDvfZD1ZhY4_hhbotf7wA",title:"Godot Engine — canal oficial completo",desc:"Todos os vídeos do canal oficial da Godot: showcases, novidades de versão, GodotCon e tutoriais. Engine gratuita e open source para 2D, 3D e XR."},
+ {engine:"Godot",kind:"Playlist · todos os vídeos",list:"UUKIDvfZD1ZhY4_hhbotf7wA",tags:"2D 3D XR novidades versão showcase",title:"Godot Engine — canal oficial completo",desc:"Todos os vídeos do canal oficial da Godot: showcases, novidades de versão, GodotCon e tutoriais. Engine gratuita e open source para 2D, 3D e XR."},
  {engine:"Godot",kind:"Playlist · conferência",list:"PLeG_dAglpVo5oOrjQqDTMQadVDqe1Zsom",title:"GodotCon — palestras oficiais",desc:"Sessões da conferência oficial da Godot: design narrativo para dev solo, performance, arquitetura e casos reais de quem publica com a engine."},
  {engine:"Unity",kind:"Playlist · iniciante",list:"PLX2vGYjWbI0S9-X2Q021GUolTqbUBB9B",title:"Unity — Beginner Scripting",desc:"Playlist oficial de scripting para iniciantes: primeiros scripts em C#, variáveis, funções e lógica de jogo passo a passo."},
  {engine:"Unity",kind:"Playlist · intermediário",list:"PLX2vGYjWbI0S8YpPPKKvXZayCjkKj4bUP",title:"Unity — Intermediate Scripting",desc:"Playlist oficial intermediária de C# na Unity: padrões, organização de código e sistemas mais complexos."},
- {engine:"Unreal",kind:"Playlist · todos os vídeos",list:"UUBobmJyzsJ6Ll7UbfhI4iwQ",title:"Unreal Engine — canal oficial completo",desc:"Todos os vídeos do canal oficial da Unreal: tutoriais, Blueprints, iluminação, materiais, cinemáticas e novidades de cada versão."},
- {engine:"Unreal",kind:"Vídeo · começo",video:"pwwuUOHGHqE",title:"Introducing Unreal Engine",desc:"Vídeo oficial de introdução da Epic: o que a engine faz e por onde começar, antes de mergulhar nos tutoriais."}
+ {engine:"Unreal",kind:"Playlist · todos os vídeos",list:"UUBobmJyzsJ6Ll7UbfhI4iwQ",tags:"Blueprints iluminação materiais cinemáticas 3D",title:"Unreal Engine — canal oficial completo",desc:"Todos os vídeos do canal oficial da Unreal: tutoriais, Blueprints, iluminação, materiais, cinemáticas e novidades de cada versão."},
+ {engine:"Unreal",kind:"Vídeo · começo",video:"pwwuUOHGHqE",tags:"iniciante introdução começo 3D",title:"Introducing Unreal Engine",desc:"Vídeo oficial de introdução da Epic: o que a engine faz e por onde começar, antes de mergulhar nos tutoriais."}
 ];
 const HUB=[
  {date:"2026-12-19",src:"Reddit r/gamedev",cat:"Comunidade",url:"https://www.reddit.com/r/gamedev/",title:"r/gamedev: “a comunidade de devs basicamente morreu”",body:"<p>A discussão mais votada da semana no r/gamedev é um desabafo: um desenvolvedor conta que começava o dia ajudando outros devs, respondendo dúvidas e depurando código nos subreddits de engines e linguagens, mas que quase ninguém mais pergunta. Foram milhares de votos e centenas de comentários.</p><p>O debate gira em torno de IA respondendo dúvidas básicas, comunidades migrando para Discord e fóruns ficando silenciosos. Para quem está aprendendo, o risco é estudar isolado, sem feedback humano.</p><p><strong>Lição:</strong> comunidade não é luxo. Poste seu progresso, responda quem está começando e mantenha um círculo de devs para playtest e crítica honesta.</p>"},
@@ -385,17 +368,16 @@ function renderVideos(q=""){
   if(onlyFavs)list=list.filter(v=>favs.includes(v.id));
   document.getElementById("libGrid").innerHTML=list.length?list.map(card).join(""):"<p class='sub'>Nenhum vídeo encontrado.</p>";
   document.getElementById("favFilter").innerHTML=`<button class="chip ${onlyFavs?"":"active"}" onclick="setFavs(false)">Todos (${VIDEOS.length})</button><button class="chip ${onlyFavs?"active":""}" onclick="setFavs(true)">★ Favoritos (${favs.length})</button>`;
-  document.getElementById("stats").innerHTML=`<div class="stat"><b>${VIDEOS.length}</b>protótipos oficiais</div><div class="stat"><b>${GDC.length}</b>palestras da GDC</div><div class="stat"><b>${GUIDES.length}</b>guias práticos</div><div class="stat"><b>${TOOLS.length}</b>ferramentas e assets</div><div class="stat"><b>${PORTALS.length}</b>portais essenciais</div><div class="stat"><b>Diário</b>atualização às 11h</div>`;
+  document.getElementById("stats").innerHTML=`<div class="stat"><b>${VIDEOS.length}</b>protótipos oficiais</div><div class="stat"><b>${GDC.length}</b>palestras da GDC</div><div class="stat"><b>${TUTS.length}</b>tutoriais oficiais</div><div class="stat"><b>${TOOLS.length}</b>ferramentas e assets</div><div class="stat"><b>${PORTALS.length}</b>portais essenciais</div><div class="stat"><b>Diário</b>atualização às 11h</div>`;
 }
 function setFavs(v){onlyFavs=v;renderVideos(document.getElementById("search").value)}
 function toggle(k,id){let a=store.get(k,[]);a=a.includes(id)?a.filter(x=>x!==id):[...a,id];store.set(k,a);favs=store.get("favs",[]);seen=store.get("seen",[]);renderVideos(document.getElementById("search").value)}
 function guideHtml(g){return `<details class="guide"><summary><span>${esc(g.cat)}</span>${esc(g.title)}</summary>${g.body}</details>`}
-function renderGuides(q=""){const list=GUIDES.filter(g=>(g.cat+g.title).toLowerCase().includes(q.toLowerCase()));document.getElementById("guides").innerHTML=list.length?list.map(guideHtml).join(""):"<p class='sub'>Nenhum guia encontrado.</p>"}
 function renderTools(){
-  const cats=["Todas",...new Set(TOOLS.map(t=>t.cat))];
-  document.getElementById("toolChips").innerHTML=cats.map(c=>`<button class="chip ${c===toolCat?"active":""}" onclick="setToolCat('${c}')">${c}</button>`).join("");
-  const list=TOOLS.filter(t=>toolCat==="Todas"||t.cat===toolCat);
-  document.getElementById("tools").innerHTML=list.map(t=>`<article class="card"><div class="pad"><span class="cat">${esc(t.cat)}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><div class="actions"><a class="btn" href="${t.url}" target="_blank" rel="noopener">Abrir a ferramenta ↗</a></div></div></article>`).join("");
+ const cats=["Todas",...new Set(TOOLS.map(t=>t.cat))];
+ document.getElementById("toolChips").innerHTML=cats.map(c=>`<button class="chip ${c===toolCat?"active":""}" onclick="setToolCat('${c}')">${c}</button>`).join("");
+ const list=TOOLS.filter(t=>toolCat==="Todas"||t.cat===toolCat);
+ document.getElementById("tools").innerHTML=list.map(t=>`<article class="card"><div class="pad"><span class="cat">${esc(t.cat)}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><div class="actions"><a class="btn" href="${t.url}" target="_blank" rel="noopener">Abrir a ferramenta ↗</a></div></div></article>`).join("");
 }
 function setToolCat(c){toolCat=c;renderTools()}
 function go(tab){
@@ -408,43 +390,44 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.ta
 document.getElementById("search").addEventListener("input",e=>renderVideos(e.target.value));
 function renderGdc(q=""){const list=GDC.filter(v=>(v.game+v.studio+v.desc+v.tags.join(" ")).toLowerCase().includes(q.toLowerCase()));document.getElementById("gdcGrid").innerHTML=list.length?list.map(card).join(""):"<p class='sub'>Nenhuma palestra encontrada.</p>"}
 document.getElementById("gdcSearch").addEventListener("input",e=>renderGdc(e.target.value));
-document.getElementById("guideSearch").addEventListener("input",e=>renderGuides(e.target.value));
 document.getElementById("trail").innerHTML=TRAIL.map(([t,d])=>`<div class="step"><h3>${t}</h3><p>${d}</p></div>`).join("");
 document.getElementById("areas").innerHTML=AREAS.map(([t,d])=>`<article class="card"><div class="pad"><span class="cat">Área</span><h3>${t}</h3><p>${d}</p></div></article>`).join("");
 document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="check(${i},this.checked)"><span>${c}</span></label>`).join("");
 function check(i,on){done=on?[...new Set([...done,i])]:done.filter(x=>x!==i);store.set("done",done)}
-document.getElementById("homeGuides").innerHTML=GUIDES.slice(0,3).map(guideHtml).join("");
 document.getElementById("opps").innerHTML=OPPS.map(o=>`<article class="card"><div class="pad"><span class="cat">${esc(o.cat)}</span><h3>${esc(o.name)}</h3><p>${esc(o.desc)}</p><div class="actions"><a class="btn" href="${o.url}" target="_blank" rel="noopener">Abrir ↗</a></div></div></article>`).join("");
-renderVideos();renderGdc();renderGuides();renderTools();
+renderVideos();renderGdc();renderTools();
 let portalCat="Todas",likes=store.get("likes",[]);
 function renderPortals(){
   const cats=["Todas",...new Set(PORTALS.map(x=>x.cat))];
   document.getElementById("portalChips").innerHTML=cats.map(c=>`<button class="chip ${c===portalCat?"active":""}" onclick="setPortalCat('${c}')">${c}</button>`).join("");
   const list=PORTALS.filter(x=>portalCat==="Todas"||x.cat===portalCat);
-  document.getElementById("portals").innerHTML=list.map(x=>`<article class="card"><div class="posthead"><div class="miniav">${esc(x.name[0])}</div><div><b>${esc(x.name)}</b><span>${esc(x.cat)}</span></div></div><div class="pad"><p>${esc(x.desc)}</p><div class="actions"><button onclick="go('hub')">Ver conteúdo no hub</button></div></div></article>`).join("");
+  document.getElementById("portals").innerHTML=list.map(x=>`<article class="card"><div class="posthead"><div class="miniav">${esc(x.name[0])}</div><div><b>${esc(x.name)}</b><span>${esc(x.cat)}</span></div></div><div class="pad"><p>${esc(x.desc)}</p><div class="actions"><a class="btn" href="${x.url}" target="_blank" rel="noopener">Abrir o portal ↗</a></div></div></article>`).join("");
 }
 function setPortalCat(c){portalCat=c;renderPortals()}
 function like(id){likes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];store.set("likes",likes)}
 function post(id,who,kind,title,text,tab){const on=likes.includes(id);return `<article class="post"><div class="posthead" style="padding:0"><div class="miniav">${esc(who[0])}</div><div><b>${esc(who)}</b><span>${esc(kind)}</span></div></div><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="reactions"><button class="${on?"on":""}" onclick="like('${id}')">${on?"♥ Curtido":"♡ Curtir"}</button><button onclick="go('${tab}')">Abrir</button><button onclick="go('indies')">Mostrar meu jogo</button></div></article>`}
 function renderFeed(){
-  const v=VIDEOS[0],g=GDC[0],guide=GUIDES[GUIDES.length-1],portal=PORTALS[0];
+  const v=VIDEOS[0],g=GDC[0],portal=PORTALS[0];
   document.getElementById("feed").innerHTML=
     post("feed-proto",v.studio,"protótipo oficial de hoje",v.game,v.desc,"prototipos")+
     post("feed-gdc","GDC","palestra em destaque",g.game,g.desc,"gdc")+
-    post("feed-guide","Portal Gamedev","guia novo · "+guide.cat,guide.title,"Guia prático novo na biblioteca, para ler em poucos minutos e aplicar no seu projeto.","guias")+
     post("feed-portal",portal.name,"portal essencial",portal.name,portal.desc,"portais");
 }
 renderPortals();
-function hubHtml(h){return `<article class="hubitem"><span class="cat">${esc(h.cat)}</span><h3>${esc(h.title)}</h3>${h.body}<p class="src">Fonte: ${esc(h.src)} · coletado e publicado no Portal Gamedev em ${h.date.split("-").reverse().join("/")}</p>${h.url?`<p><a href="${h.url}" target="_blank" rel="noopener">Ler a publicação original na fonte ↗</a></p>`:""}</article>`}
-function renderHub(q=""){const list=HUB.filter(h=>(h.title+h.src+h.cat+h.body).toLowerCase().includes(q.toLowerCase()));document.getElementById("hubList").innerHTML=list.length?list.map(hubHtml).join(""):"<p class='sub'>Nada encontrado no hub.</p>";document.getElementById("homeHub").innerHTML=HUB.slice(0,3).map(hubHtml).join("")}
-document.getElementById("hubSearch").addEventListener("input",e=>renderHub(e.target.value));
-renderHub();
-let tutFilter="Todas";
+let tutFilter="Todas",tutSubject="Todos assuntos",tutQuery="";
 function renderTuts(){
- document.getElementById("tutChips").innerHTML=["Todas","Godot","Unity","Unreal"].map(e=>`<button class="chip ${tutFilter===e?"active":""}" onclick="tutFilter='${e}';renderTuts()">${e}</button>`).join("");
- const list=TUTS.filter(t=>tutFilter==="Todas"||t.engine===tutFilter);
- document.getElementById("tutGrid").innerHTML=list.map(t=>{const src=t.list?`https://www.youtube-nocookie.com/embed/videoseries?list=${t.list}`:`https://www.youtube-nocookie.com/embed/${t.video}`;return `<article class="card"><div class="player"><iframe src="${src}" allowfullscreen loading="lazy" title="${esc(t.title)}"></iframe></div><div class="body"><span class="cat">${esc(t.engine)} · ${esc(t.kind)}</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p></div></article>`}).join("");
+ const engines=["Todas","Godot","Unity","Unreal"];
+ document.getElementById("tutChips").innerHTML=engines.map(e=>`<button class="chip ${tutFilter===e?"active":""}" onclick="setTut('${e}')">${e}</button>`).join("");
+ const subjects=["Todos assuntos","Iniciante","Programação","2D","3D","Blueprints","Iluminação"];
+ const subjMap={"Iniciante":"iniciante começo introdução","Programação":"programação scripting código C#","2D":"2D","3D":"3D","Blueprints":"Blueprints","Iluminação":"iluminação"};
+ document.getElementById("tutSubjectChips").innerHTML=subjects.map(e=>`<button class="chip ${tutSubject===e?"active":""}" onclick="setTutSubject('${e}')">${e}</button>`).join("");
+ const q=tutQuery.toLowerCase();
+ const list=TUTS.filter(t=>(tutFilter==="Todas"||t.engine===tutFilter)&&(tutSubject==="Todos assuntos"||(t.tags||"").toLowerCase().includes(subjMap[tutSubject].split(" ")[0].toLowerCase()))&&(!q||(t.title+" "+t.desc+" "+(t.tags||"")+" "+t.engine).toLowerCase().includes(q)));
+ document.getElementById("tutGrid").innerHTML=list.length?list.map(t=>{const src=t.list?`https://www.youtube-nocookie.com/embed/videoseries?list=${t.list}`:`https://www.youtube-nocookie.com/embed/${t.video}`;return `<article class="card"><div class="player"><iframe src="${src}" allowfullscreen loading="lazy" title="${esc(t.title)}"></iframe></div><div class="body"><span class="cat">${esc(t.engine)} · ${esc(t.kind)}</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p><p>${(t.tags||"").split(" ").map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</p></div></article>`}).join(""):"<p class='sub'>Nenhum tutorial encontrado para essa busca.</p>";
 }
+function setTut(e){tutFilter=e;renderTuts()}
+function setTutSubject(e){tutSubject=e;renderTuts()}
+document.getElementById("tutSearch").addEventListener("input",e=>{tutQuery=e.target.value;renderTuts()});
 renderTuts();
 
 

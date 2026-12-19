@@ -3,71 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portal Gamedev — do zero ao lançamento</title>
-<meta name="description" content="Protótipos oficiais de jogos famosos, trilha de game design e desenvolvimento, e checklist de lançamento.">
+<title>Portal Gamedev — aprenda a fazer jogos, do zero ao lançamento</title>
+<meta name="description" content="Portal brasileiro de gamedev e game design: protótipos oficiais de jogos famosos, trilhas de aprendizado em todas as áreas, guias práticos, ferramentas e assets gratuitos, vitrine indie e oportunidades.">
+<link rel="canonical" href="https://rafaelcitario.github.io/Portal-gamedev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portal Gamedev — do zero ao lançamento">
+<meta property="og:description" content="Protótipos oficiais de jogos famosos, trilhas em todas as áreas de gamedev, guias, ferramentas gratuitas e vitrine indie.">
+<meta property="og:url" content="https://rafaelcitario.github.io/Portal-gamedev/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e0f13'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23ffb020' font-family='sans-serif' font-weight='bold'%3EG%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Portal Gamedev","url":"https://rafaelcitario.github.io/Portal-gamedev/","inLanguage":"pt-BR","description":"Portal brasileiro de gamedev e game design, do zero ao lançamento."}</script>
 <style>
-:root{--bg:#0e0f13;--card:#171922;--line:#262a38;--text:#f2f3f7;--muted:#a7adbd;--accent:#ffb020;--accent2:#4cc9f0}
+:root{--bg:#0e0f13;--card:#171922;--card2:#10121a;--line:#262a38;--text:#f2f3f7;--muted:#a7adbd;--accent:#ffb020;--accent2:#4cc9f0;--good:#3ddc97}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text)}
-header{padding:28px 18px 10px;max-width:1080px;margin:auto}
-h1{margin:0;font-size:clamp(26px,5vw,42px);line-height:1.05}h1 span{color:var(--accent)}
-.lead{color:var(--muted);max-width:720px;line-height:1.55}
-nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;max-width:1080px;margin:auto;position:sticky;top:0;background:rgba(14,15,19,.94);z-index:5}
+a{color:var(--accent2)}
+header{padding:34px 18px 8px;max-width:1120px;margin:auto}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin:0 0 8px}
+h1{margin:0;font-size:clamp(30px,6vw,52px);line-height:1.02}h1 span{color:var(--accent)}
+.lead{color:var(--muted);max-width:760px;line-height:1.6;font-size:17px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--text);font-size:18px;display:block}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px;max-width:1120px;margin:auto;position:sticky;top:0;background:rgba(14,15,19,.95);z-index:5;border-bottom:1px solid var(--line)}
 nav button,.chip{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;font-size:14px}
 nav button.active{border-color:var(--accent);color:var(--accent)}
-main{max-width:1080px;margin:auto;padding:8px 18px 48px}
+.chip.active{border-color:var(--accent2);color:var(--accent2)}
+main{max-width:1120px;margin:auto;padding:14px 18px 52px}
 section{display:none}section.active{display:block}
+h2{font-size:clamp(22px,4vw,32px);margin:18px 0 6px}
+.sub{color:var(--muted);line-height:1.6;max-width:760px;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .player{aspect-ratio:16/9;background:#000}.player iframe{width:100%;height:100%;border:0}
-.pad{padding:14px}.pad h3{margin:0 0 6px;font-size:17px}.pad p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 10px}
-.tag{display:inline-block;font-size:12px;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:3px 8px;margin:0 4px 8px 0}
-.actions{display:flex;gap:8px}.actions button{flex:1;background:#10121a;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer}
+.pad{padding:15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pad h3{margin:0;font-size:17px;line-height:1.3}
+.pad p{color:var(--muted);font-size:14px;line-height:1.55;margin:0}
+.tag{display:inline-block;font-size:12px;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:3px 8px;margin:0 4px 4px 0}
+.cat{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.actions{display:flex;gap:8px;margin-top:auto}.actions button,.btn{flex:1;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer;font-size:14px;text-align:center;text-decoration:none}
 .actions button.on{border-color:var(--accent);color:var(--accent)}
-input[type=search]{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;margin:8px 0 16px}
+.btn.primary{background:var(--accent);color:#171106;border-color:var(--accent);font-weight:700}
+input[type=search]{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;margin:8px 0 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+details.guide{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+details.guide summary{cursor:pointer;font-weight:700;font-size:16px;line-height:1.4}
+details.guide summary span{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px}
+details.guide p,details.guide li{color:var(--muted);line-height:1.6;font-size:15px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
-.step h3{margin:0 0 6px}.step p{color:var(--muted);line-height:1.55;margin:0}
+.step h3{margin:0 0 6px}.step p{color:var(--muted);line-height:1.6;margin:0}
 label.check{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin:0 0 9px;cursor:pointer;line-height:1.45}
 label.check input{margin-top:3px;transform:scale(1.25)}
-footer{color:var(--muted);font-size:13px;max-width:1080px;margin:auto;padding:0 18px 36px;line-height:1.6}
+.hero{background:linear-gradient(135deg,#1b1e2c,#12141d);border:1px solid var(--line);border-radius:20px;padding:22px;margin:10px 0 20px}
+.hero h2{margin-top:0}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:22px;color:var(--muted);line-height:1.6}
+footer{color:var(--muted);font-size:13px;max-width:1120px;margin:auto;padding:0 18px 40px;line-height:1.7;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <header>
+  <p class="kicker">Portal brasileiro de gamedev</p>
   <h1>Portal <span>Gamedev</span></h1>
-  <p class="lead">Do zero ao lançamento: protótipos oficiais de jogos famosos, trilha de game design e desenvolvimento para dev solo, e checklist para lançar seus jogos. Atualizado diariamente.</p>
+  <p class="lead">Aprenda a fazer jogos, estude como os grandes jogos nasceram e lance o seu. Protótipos oficiais de jogos famosos todos os dias, trilhas em todas as áreas, guias práticos, ferramentas gratuitas e vitrine indie — do zero ao lançamento.</p>
+  <div class="stats" id="stats"></div>
 </header>
-<nav>
-  <button data-tab="hoje" class="active">Hoje</button>
-  <button data-tab="biblioteca">Biblioteca</button>
-  <button data-tab="trilha">Trilha</button>
-  <button data-tab="lancamento">Lançamento</button>
+<nav id="nav">
+  <button data-tab="inicio" class="active">Início</button>
+  <button data-tab="prototipos">Protótipos</button>
+  <button data-tab="aprender">Aprender</button>
+  <button data-tab="guias">Guias</button>
+  <button data-tab="ferramentas">Ferramentas e assets</button>
+  <button data-tab="indies">Indies</button>
+  <button data-tab="oportunidades">Oportunidades</button>
+  <button data-tab="sobre">Sobre</button>
 </nav>
 <main>
-  <section id="hoje" class="active">
-    <h2>Protótipos oficiais — 19/12/2026</h2>
-    <div class="grid" id="todayGrid"></div>
+  <section id="inicio" class="active">
+    <div class="hero">
+      <h2 id="todayTitle">Protótipos oficiais de hoje</h2>
+      <p class="sub">Apenas protótipos oficiais de jogos famosos, divulgados pelos próprios criadores e estúdios. Sem vazamentos, sem fan-made, sem repetição. Atualizado diariamente.</p>
+      <div class="grid" id="todayGrid"></div>
+    </div>
+    <h2>Comece por aqui</h2>
+    <p class="sub">Três portas de entrada, dependendo de onde você está.</p>
+    <div class="grid">
+      <article class="card"><div class="pad"><span class="cat">Nunca fiz um jogo</span><h3>Trilha do zero ao primeiro jogo lançado</h3><p>Game design, prototipagem, engine, arte, áudio, produção solo, playtest e lançamento, na ordem certa.</p><div class="actions"><button onclick="go('aprender')">Ver a trilha</button></div></div></article>
+      <article class="card"><div class="pad"><span class="cat">Quero me inspirar</span><h3>Biblioteca de protótipos famosos</h3><p>Como Zelda, Splatoon, Smash Bros., God of War e outros nasceram feios, simples e geniais.</p><div class="actions"><button onclick="go('prototipos')">Abrir a biblioteca</button></div></div></article>
+      <article class="card"><div class="pad"><span class="cat">Quero produzir</span><h3>Ferramentas e assets gratuitos</h3><p>Engines, arte 2D e 3D, áudio e assets com licença verificada para você não gastar nada para começar.</p><div class="actions"><button onclick="go('ferramentas')">Ver ferramentas</button></div></div></article>
+    </div>
+    <h2>Guias em destaque</h2>
+    <div id="homeGuides"></div>
   </section>
-  <section id="biblioteca">
-    <h2>Biblioteca de protótipos</h2>
+
+  <section id="prototipos">
+    <h2>Biblioteca de protótipos oficiais</h2>
+    <p class="sub">Somente jogos famosos e somente material oficial: desenvolvedor, publisher, criador original ou apresentação oficial verificável. Quando o upload é recorte de apresentação oficial, isso é avisado no card.</p>
     <input type="search" id="search" placeholder="Buscar por jogo, estúdio ou tema…">
+    <div class="chips" id="favFilter"></div>
     <div class="grid" id="libGrid"></div>
   </section>
-  <section id="trilha">
-    <h2>Trilha: do zero ao primeiro jogo lançado</h2>
+
+  <section id="aprender">
+    <h2>Aprender: todas as áreas</h2>
+    <p class="sub">A trilha completa para desenvolvedor solo, e o mapa de cada área para você se aprofundar na ordem que fizer sentido para o seu jogo.</p>
     <div id="trail"></div>
-  </section>
-  <section id="lancamento">
+    <h2>Mapa das áreas</h2>
+    <div class="grid" id="areas"></div>
     <h2>Checklist de lançamento</h2>
+    <p class="sub">Salvo neste navegador. Use para cada jogo que for lançar.</p>
     <div id="checklist"></div>
   </section>
+
+  <section id="guias">
+    <h2>Guias práticos</h2>
+    <p class="sub">Guias curtos e diretos, um por área. Toque para abrir.</p>
+    <input type="search" id="guideSearch" placeholder="Buscar guia…">
+    <div id="guides"></div>
+  </section>
+
+  <section id="ferramentas">
+    <h2>Ferramentas e assets gratuitos</h2>
+    <p class="sub">Catálogo inicial só com opções gratuitas ou com plano gratuito real, sempre no site oficial. Confira a licença de cada asset antes de usar comercialmente.</p>
+    <div class="chips" id="toolChips"></div>
+    <div class="grid" id="tools"></div>
+  </section>
+
+  <section id="indies">
+    <h2>Vitrine indie</h2>
+    <p class="sub">Espaço para jogos independentes, com destaque para projetos brasileiros. A vitrine começa curada e, com a comunidade, abre para envios.</p>
+    <div class="empty">
+      <p><strong>A vitrine está abrindo.</strong> Você fez ou está fazendo um jogo? Sugira seu projeto para a primeira seleção: nome do jogo, link jogável ou página oficial, uma imagem ou GIF e duas linhas sobre o que ele é.</p>
+      <p><a class="btn primary" style="display:inline-block;padding:10px 18px" href="https://github.com/rafaelcitario/Portal-gamedev/issues/new?title=Sugest%C3%A3o%20para%20a%20vitrine%20indie" target="_blank" rel="noopener">Sugerir meu jogo</a></p>
+      <p>Regras: projeto seu ou com autorização, link oficial, sem pirataria, sem vazamento e sem conteúdo roubado.</p>
+    </div>
+  </section>
+
+  <section id="oportunidades">
+    <h2>Oportunidades</h2>
+    <p class="sub">Game jams, editais, vagas e eventos. Começamos com as portas permanentes mais úteis; a lista curada cresce com o portal.</p>
+    <div class="grid" id="opps"></div>
+  </section>
+
+  <section id="sobre">
+    <h2>Sobre o Portal Gamedev</h2>
+    <p class="sub">Um portal brasileiro, gratuito e independente, feito para quem quer aprender a fazer jogos, estudar os bastidores dos grandes jogos e lançar os próprios projetos.</p>
+    <div class="step"><h3>Como o conteúdo é escolhido</h3><p>Curadoria com critério: fonte verificável, crédito visível e nada de vazamento ou rumor tratado como fato. Nos protótipos, só jogos famosos e só material oficial dos criadores, estúdios ou apresentações oficiais.</p></div>
+    <div class="step"><h3>Regras da casa</h3><p>Respeito sempre. Proibido spam, pirataria, vazamentos, conteúdo roubado e divulgação enganosa. Vídeos são incorporados dos canais oficiais; assets só entram com licença verificada.</p></div>
+    <div class="step"><h3>Privacidade</h3><p>Hoje não há contas nem coleta de dados pessoais: favoritos, assistidos e checklist ficam salvos apenas no seu navegador. Se contas forem criadas no futuro, as regras serão publicadas antes, em linguagem clara.</p></div>
+    <div class="step"><h3>Participe</h3><p>Sugira pautas, protótipos oficiais, ferramentas e jogos indie pela página do projeto no GitHub.</p><p style="margin-top:10px"><a class="btn" style="display:inline-block;padding:10px 18px" href="https://github.com/rafaelcitario/Portal-gamedev/issues/new" target="_blank" rel="noopener">Enviar sugestão</a></p></div>
+  </section>
 </main>
-<footer>Conteúdo curado diariamente: apenas protótipos oficiais de jogos famosos, sem vazamentos. Favoritos, assistidos e checklist ficam salvos neste navegador. Vídeos incorporados dos canais oficiais/originais no YouTube.</footer>
+<footer>
+  Portal Gamedev — do zero ao lançamento. Conteúdo curado diariamente: apenas protótipos oficiais de jogos famosos, sem vazamentos. Vídeos incorporados dos canais oficiais/originais no YouTube. Favoritos, assistidos e checklist ficam salvos neste navegador.
+</footer>
 <script>
 const VIDEOS=[
  {id:"azzP0X3fM30",game:"Twelve Tales: Conker 64",studio:"Rare",date:"2026-12-19",desc:"Uma hora do protótipo cancelado com comentários de Tim Stamper, cofundador da Rare.",tags:["Rare","N64","plataforma 3D"]},
  {id:"i3IOWaVDbx0",game:"Super Smash Bros. — Dragon King",studio:"HAL / Nintendo",date:"2026-12-19",desc:"O protótipo original mostrado pelo próprio Masahiro Sakurai, antes dos personagens da Nintendo.",tags:["Nintendo","luta","protótipo"]},
  {id:"QyMsF31NdNc",game:"Zelda: Breath of the Wild",studio:"Nintendo",date:"2026-12-19",desc:"Protótipo 2D estilo NES usado para testar as mecânicas, na palestra oficial da GDC 2017.",tags:["Nintendo","Zelda","GDC"]},
- {id:"0IJMXW0_dcU",game:"Splatoon — protótipo tofu",studio:"Nintendo",date:"2026-12-19",desc:"Cubos de tofu preto e branco atirando tinta: a origem de Splatoon, divulgada pela Nintendo na GDC.",tags:["Nintendo","Splatoon","GDC"]},
+ {id:"0IJMXW0_dcU",game:"Splatoon — protótipo tofu",studio:"Nintendo",date:"2026-12-19",desc:"Cubos de tofu preto e branco atirando tinta: a origem de Splatoon, divulgada pela Nintendo na GDC. Upload é recorte da apresentação oficial.",tags:["Nintendo","Splatoon","GDC"]},
  {id:"-eq8NwuYBO8",game:"God of War (2018)",studio:"Santa Monica Studio",date:"2026-12-19",desc:"Protótipo de 2015 apresentado à Sony para aprovar o projeto, já com Atreus e o machado Leviathan.",tags:["PlayStation","God of War","pitch"]}
 ];
 const TRAIL=[
@@ -82,18 +175,93 @@ const TRAIL=[
  ["9. Página e comunidade","Página na itch.io/Steam cedo, GIFs do gameplay, devlogs e lista de interessados."],
  ["10. Lançamento e pós-lançamento","Build testada, preço, data, divulgação, correções rápidas e aprendizado para o próximo jogo."]
 ];
+const AREAS=[
+ ["Game design","Loops, mecânicas, sistemas, level design, narrativa, balanceamento e UX de jogos."],
+ ["Programação","Lógica, engines, gameplay, IA, física, multiplayer, otimização e ferramentas."],
+ ["Arte 2D e pixel art","Desenho, sprites, animação 2D, concept art e interface."],
+ ["Arte 3D","Modelagem, escultura, UV, textura, rigging, animação, iluminação, shaders e VFX."],
+ ["Áudio","Sound design, música, implementação, dublagem e localização."],
+ ["Produção","Escopo, cronograma, orçamento, financiamento, editais e publishers."],
+ ["Negócios e lançamento","Steam, itch.io, mobile, consoles, preço, marketing e métricas."],
+ ["Carreira","Portfólio, vagas, freelas, entrevistas e formação."]
+];
+const GUIDES=[
+ {cat:"Game design",title:"O teste dos 10 segundos: seu jogo é divertido sem arte?",body:"<p>Antes de desenhar qualquer coisa, monte a mecânica central com quadrados e cores. Se um estranho não entender o objetivo e não sentir vontade de repetir a ação em 10 segundos, o problema é design, não arte.</p><ul><li>Defina o verbo principal: pular, atirar, coletar, fugir, construir.</li><li>Dê feedback imediato: som, movimento, número, tremida de tela.</li><li>Mostre progresso visível a cada poucos segundos.</li></ul><p>É exatamente assim que nasceram os protótipos da nossa biblioteca: tofu atirando tinta virou Splatoon.</p>"},
+ {cat:"Prototipagem",title:"Um protótipo por semana: o treino que mais acelera um dev solo",body:"<p>Escolha uma mecânica, construa a menor versão jogável em poucos dias e mostre para alguém. Anote o que funcionou e descarte sem dó.</p><ul><li>Escopo de uma tela ou uma fase curta.</li><li>Arte provisória assumida, sem vergonha.</li><li>Uma pergunta por protótipo: isto é divertido? isto é legível? isto vicia?</li></ul>"},
+ {cat:"Programação",title:"Godot, Unity ou Unreal: como escolher sem travar",body:"<p>Para começar solo e 2D/mobile, o Godot é leve, gratuito e direto. Unity tem o maior ecossistema de tutoriais e vagas. Unreal brilha em 3D de alto padrão visual, mas pesa mais no escopo.</p><p>A regra prática: escolha uma, termine três jogos pequenos nela e só então reavalie. Trocar de engine toda semana é a forma mais comum de nunca lançar.</p>"},
+ {cat:"Arte 2D",title:"Pixel art legível: silhueta, paleta e contraste antes do detalhe",body:"<ul><li>Desenhe a silhueta em preto: se não reconhecer, simplifique.</li><li>Use paleta limitada, de 8 a 16 cores no começo.</li><li>Personagem precisa se destacar do fundo em qualquer tela.</li><li>Animação simples e bem ritmada vale mais que sprite detalhado e duro.</li></ul>"},
+ {cat:"Arte 3D",title:"Do cubo ao personagem: o caminho mínimo da modelagem 3D",body:"<p>Comece low-poly no Blender: formas básicas, proporção, UV simples, textura pintada e iluminação. Esse caminho serve tanto para o 3D colorido estilo Nintendo quanto para o terror PSX, que usa poucos polígonos e textura tremida de propósito.</p><ul><li>Modele objetos antes de personagens.</li><li>Aprenda UV cedo: é onde a maioria trava.</li><li>Exporte e teste dentro da engine a cada etapa.</li></ul>"},
+ {cat:"Áudio",title:"Som que dá feedback: metade da sensação de qualidade",body:"<p>Um pulo sem som parece fraco; com som certo, parece poderoso. Grave e edite efeitos simples, use bibliotecas com licença clara e ajuste volume por importância.</p><ul><li>Cada ação do jogador merece um som.</li><li>Música sustenta o clima, não compete com os efeitos.</li><li>Teste com fone e sem fone.</li></ul>"},
+ {cat:"Produção",title:"Escopo que cabe numa pessoa: a arte de cortar",body:"<p>Liste tudo que o jogo teria no sonho. Depois corte até sobrar o que uma pessoa termina em meses, não anos. Guarde os cortes para o próximo jogo.</p><ul><li>Um gênero, uma mecânica central, poucos sistemas.</li><li>Conteúdo reaproveitável em vez de fases únicas caras.</li><li>Data de lançamento antes de adicionar qualquer feature nova.</li></ul>"},
+ {cat:"Lançamento",title:"Steam e itch.io: página cedo, GIF sempre, lista de desejos",body:"<p>Crie a página do jogo assim que tiver imagens honestas do gameplay. Publique GIFs curtos com frequência, faça devlogs e peça lista de desejos sem vergonha: é o sinal que a loja usa para te mostrar.</p><ul><li>itch.io para testar e vender direto, sem barreira.</li><li>Steam para alcance, com página meses antes do lançamento.</li><li>Demo jogável multiplica o interesse quando o jogo é bom.</li></ul>"},
+ {cat:"Marketing",title:"Divulgação para quem odeia divulgar",body:"<p>Mostre o processo, não só o produto: protótipo feio virando jogo, erro engraçado, antes e depois. Bastidores são conteúdo e ainda constroem comunidade.</p><ul><li>Um GIF por semana já é uma presença.</li><li>Responda todo comentário no começo.</li><li>Game jams e comunidades brasileiras são o primeiro público.</li></ul>"},
+ {cat:"Carreira",title:"Portfólio que prova: jogos terminados valem mais que certificados",body:"<p>Quem contrata quer ver jogo jogável. Três jogos pequenos terminados e publicados provam mais que um projeto gigante inacabado.</p><ul><li>Link jogável no topo do portfólio.</li><li>Explique seu papel e o que aprendeu em cada projeto.</li><li>Mostre processo: protótipo, corte, playtest, ajuste.</li></ul>"}
+];
+const TOOLS=[
+ {cat:"Engines",name:"Godot",desc:"Engine gratuita e de código aberto, leve e excelente para 2D e projetos solo.",url:"https://godotengine.org/"},
+ {cat:"Engines",name:"Unity",desc:"A engine com maior ecossistema de tutoriais, assets e vagas. Plano pessoal gratuito.",url:"https://unity.com/"},
+ {cat:"Engines",name:"Unreal Engine",desc:"Referência em 3D de alto padrão visual. Gratuita para começar.",url:"https://www.unrealengine.com/"},
+ {cat:"Arte 3D",name:"Blender",desc:"Modelagem, escultura, animação e render 3D completos e gratuitos.",url:"https://www.blender.org/"},
+ {cat:"Arte 2D",name:"Krita",desc:"Pintura digital e animação 2D gratuitas, ótimas para concept e sprites.",url:"https://krita.org/"},
+ {cat:"Arte 2D",name:"Aseprite",desc:"O editor de pixel art favorito dos indies, com animação por frames.",url:"https://www.aseprite.org/"},
+ {cat:"Áudio",name:"Audacity",desc:"Gravação e edição de áudio gratuita para efeitos sonoros e voz.",url:"https://www.audacityteam.org/"},
+ {cat:"Áudio",name:"LMMS",desc:"Produção musical gratuita para compor trilhas e loops.",url:"https://lmms.io/"},
+ {cat:"Assets",name:"Kenney",desc:"Milhares de assets 2D e 3D gratuitos para protótipos e jogos completos.",url:"https://kenney.nl/assets"},
+ {cat:"Assets",name:"OpenGameArt",desc:"Biblioteca comunitária de arte, música e efeitos. Confira a licença de cada item.",url:"https://opengameart.org/"},
+ {cat:"Assets",name:"Freesound",desc:"Efeitos sonoros enviados pela comunidade. Confira a licença de cada som.",url:"https://freesound.org/"},
+ {cat:"Publicação",name:"itch.io",desc:"Publique e venda seu jogo sem barreira, participe de jams e construa público.",url:"https://itch.io/"}
+];
+const OPPS=[
+ {cat:"Game jams",name:"Jams no itch.io",desc:"Centenas de game jams abertas o ano todo, para todos os níveis. O melhor treino de terminar jogos.",url:"https://itch.io/jams"},
+ {cat:"Publicação",name:"Publique no itch.io",desc:"Página do seu jogo em minutos, venda direta e comunidade indie ativa.",url:"https://itch.io/"},
+ {cat:"Comunidade",name:"Sugira uma oportunidade",desc:"Vaga, edital, evento ou jam brasileira? Envie para entrar na lista curada do portal.",url:"https://github.com/rafaelcitario/Portal-gamedev/issues/new?title=Oportunidade%20para%20o%20portal"}
+];
 const CHECKS=["Protótipo divertido validado com playtest","Escopo fechado e lista de cortes feita","Página do jogo criada (itch.io e/ou Steam)","Trailer/GIFs de gameplay prontos","Build testada em máquina limpa","Preço e data definidos","Press kit simples pronto","Plano de divulgação da semana de lançamento","Backup do projeto e da build final"];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
-let favs=store.get("favs",[]),seen=store.get("seen",[]),done=store.get("done",[]);
-function card(v){const f=favs.includes(v.id),s=seen.includes(v.id);return `<article class="card"><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${v.game}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="pad"><h3>${v.game}</h3><p>${v.desc}</p><span class="tag">${v.studio}</span>${v.tags.map(t=>`<span class="tag">${t}</span>`).join("")}<div class="actions"><button class="${f?"on":""}" onclick="toggle('favs','${v.id}')">${f?"★ Favorito":"☆ Favoritar"}</button><button class="${s?"on":""}" onclick="toggle('seen','${v.id}')">${s?"✓ Assistido":"Marcar assistido"}</button></div></div></article>`}
-function render(q=""){const list=VIDEOS.filter(v=>(v.game+v.studio+v.desc+v.tags.join(" ")).toLowerCase().includes(q.toLowerCase()));document.getElementById("todayGrid").innerHTML=VIDEOS.slice(0,5).map(card).join("");document.getElementById("libGrid").innerHTML=list.length?list.map(card).join(""):"<p>Nenhum vídeo encontrado.</p>"}
-function toggle(k,id){let a=store.get(k,[]);a=a.includes(id)?a.filter(x=>x!==id):[...a,id];store.set(k,a);favs=store.get("favs",[]);seen=store.get("seen",[]);render(document.getElementById("search").value)}
-document.getElementById("search").addEventListener("input",e=>render(e.target.value));
+let favs=store.get("favs",[]),seen=store.get("seen",[]),done=store.get("done",[]),onlyFavs=false,toolCat="Todas";
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function card(v){const f=favs.includes(v.id),s=seen.includes(v.id);return `<article class="card"><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(v.game)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="pad"><h3>${esc(v.game)}</h3><p>${esc(v.desc)}</p><div><span class="tag">${esc(v.studio)}</span>${v.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><div class="actions"><button class="${f?"on":""}" onclick="toggle('favs','${v.id}')">${f?"★ Favorito":"☆ Favoritar"}</button><button class="${s?"on":""}" onclick="toggle('seen','${v.id}')">${s?"✓ Assistido":"Marcar assistido"}</button></div></div></article>`}
+function latestDate(){return VIDEOS.reduce((a,v)=>v.date>a?v.date:a,"")}
+function renderVideos(q=""){
+  const d=latestDate();
+  const today=VIDEOS.filter(v=>v.date===d);
+  document.getElementById("todayTitle").textContent="Protótipos oficiais — "+d.split("-").reverse().join("/");
+  document.getElementById("todayGrid").innerHTML=today.map(card).join("");
+  let list=VIDEOS.filter(v=>(v.game+v.studio+v.desc+v.tags.join(" ")).toLowerCase().includes(q.toLowerCase()));
+  if(onlyFavs)list=list.filter(v=>favs.includes(v.id));
+  document.getElementById("libGrid").innerHTML=list.length?list.map(card).join(""):"<p class='sub'>Nenhum vídeo encontrado.</p>";
+  document.getElementById("favFilter").innerHTML=`<button class="chip ${onlyFavs?"":"active"}" onclick="setFavs(false)">Todos (${VIDEOS.length})</button><button class="chip ${onlyFavs?"active":""}" onclick="setFavs(true)">★ Favoritos (${favs.length})</button>`;
+  document.getElementById("stats").innerHTML=`<div class="stat"><b>${VIDEOS.length}</b>protótipos oficiais</div><div class="stat"><b>${GUIDES.length}</b>guias práticos</div><div class="stat"><b>${TOOLS.length}</b>ferramentas e assets</div><div class="stat"><b>Diário</b>atualização às 11h</div>`;
+}
+function setFavs(v){onlyFavs=v;renderVideos(document.getElementById("search").value)}
+function toggle(k,id){let a=store.get(k,[]);a=a.includes(id)?a.filter(x=>x!==id):[...a,id];store.set(k,a);favs=store.get("favs",[]);seen=store.get("seen",[]);renderVideos(document.getElementById("search").value)}
+function guideHtml(g){return `<details class="guide"><summary><span>${esc(g.cat)}</span>${esc(g.title)}</summary>${g.body}</details>`}
+function renderGuides(q=""){const list=GUIDES.filter(g=>(g.cat+g.title).toLowerCase().includes(q.toLowerCase()));document.getElementById("guides").innerHTML=list.length?list.map(guideHtml).join(""):"<p class='sub'>Nenhum guia encontrado.</p>"}
+function renderTools(){
+  const cats=["Todas",...new Set(TOOLS.map(t=>t.cat))];
+  document.getElementById("toolChips").innerHTML=cats.map(c=>`<button class="chip ${c===toolCat?"active":""}" onclick="setToolCat('${c}')">${c}</button>`).join("");
+  const list=TOOLS.filter(t=>toolCat==="Todas"||t.cat===toolCat);
+  document.getElementById("tools").innerHTML=list.map(t=>`<article class="card"><div class="pad"><span class="cat">${esc(t.cat)}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><div class="actions"><a class="btn" href="${t.url}" target="_blank" rel="noopener">Site oficial</a></div></div></article>`).join("");
+}
+function setToolCat(c){toolCat=c;renderTools()}
+function go(tab){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===tab));
+  window.scrollTo({top:0,behavior:"smooth"});
+  history.replaceState(null,"","#"+tab);
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.getElementById("search").addEventListener("input",e=>renderVideos(e.target.value));
+document.getElementById("guideSearch").addEventListener("input",e=>renderGuides(e.target.value));
 document.getElementById("trail").innerHTML=TRAIL.map(([t,d])=>`<div class="step"><h3>${t}</h3><p>${d}</p></div>`).join("");
+document.getElementById("areas").innerHTML=AREAS.map(([t,d])=>`<article class="card"><div class="pad"><span class="cat">Área</span><h3>${t}</h3><p>${d}</p></div></article>`).join("");
 document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="check(${i},this.checked)"><span>${c}</span></label>`).join("");
 function check(i,on){done=on?[...new Set([...done,i])]:done.filter(x=>x!==i);store.set("done",done)}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,main section").forEach(e=>e.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
-render();
+document.getElementById("homeGuides").innerHTML=GUIDES.slice(0,3).map(guideHtml).join("");
+document.getElementById("opps").innerHTML=OPPS.map(o=>`<article class="card"><div class="pad"><span class="cat">${esc(o.cat)}</span><h3>${esc(o.name)}</h3><p>${esc(o.desc)}</p><div class="actions"><a class="btn" href="${o.url}" target="_blank" rel="noopener">Abrir</a></div></div></article>`).join("");
+renderVideos();renderGuides();renderTools();
+const start=location.hash.replace("#","");
+if(start&&document.getElementById(start))go(start);
 </script>
 </body>
 </html>

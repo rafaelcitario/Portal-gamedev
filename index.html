@@ -311,6 +311,18 @@ footer{color:var(--muted);border-top-color:var(--line)}
 a{color:var(--accent)}
 .sub{color:var(--muted)}
 :focus-visible{outline-color:var(--accent)}
+
+/* ===== Fundo blueprint azul (2026-12-19, ref. broadside2037.com) ===== */
+:root{--bg:#0b2e63;--card:#103a7a;--card2:#0d3268;--line:rgba(160,200,255,.28);--text:#f4f8ff;--muted:#b9cfee;--accent:#ffc53d;--accent2:#7fd4ff;--navbg:rgba(9,38,84,.94);--bodytext:#dbe8fb;--grid:rgba(255,255,255,.07);--grid2:rgba(255,255,255,.11)}
+html[data-theme="claro"]{--bg:#f4f8ff;--card:#ffffff;--card2:#eaf1fd;--line:#c9dcf5;--text:#10233f;--muted:#4c6076;--accent:#1450b4;--accent2:#96690a;--navbg:rgba(244,248,255,.94);--bodytext:#2c3e55;--grid:rgba(20,80,180,.07);--grid2:rgba(20,80,180,.11)}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:140px 140px,140px 140px,28px 28px,28px 28px}
+.chip.active{color:#10233f}
+html[data-theme="claro"] .chip.active{color:#fff}
+.btn.primary{color:#10233f}
+.miniav{color:#10233f}
+html[data-theme="claro"] .miniav{color:#fff}
+.themebtn{background:var(--navbg)}
+::selection{background:var(--accent);color:#10233f}
 </style>
 </head>
 <body>

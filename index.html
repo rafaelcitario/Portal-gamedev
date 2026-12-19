@@ -41,7 +41,8 @@ h2{font-size:clamp(22px,4vw,32px);margin:18px 0 6px}
 @media(max-width:640px){.card.cinema{grid-column:1/-1;margin:0 -6px}}
 .suboverlay{position:absolute;left:4%;right:4%;bottom:9%;text-align:center;pointer-events:none;z-index:3}
 .suboverlay span{display:inline-block;background:rgba(0,0,0,.78);color:#fff;font-size:clamp(15px,2.4vw,24px);line-height:1.35;padding:4px 12px;border-radius:8px;max-width:100%}
-.expandbtn{position:absolute;top:8px;right:8px;z-index:4;background:rgba(14,15,19,.85);color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.playerbar{display:flex;justify-content:flex-end;padding:6px 8px;background:var(--card)}
+.expandbtn{background:var(--card);color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
 .tag.dub{color:#171106;background:var(--good);border-color:var(--good);font-weight:700}
 .tag.leg{color:var(--accent);border-color:var(--accent)}
 .pad{padding:15px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -453,7 +454,7 @@ function playerHtml(v,title){
  const uid=v.id||v.video||v.embed;
  if(v.legendaPropria&&v.legendaPropria.length)SUBS[uid]=v.legendaPropria;
  const yt=src.includes("youtube")&&!v.list;
- return `<div class="player"><iframe ${yt?`class="yt" data-uid="${esc(uid)}"`:""} src="${src}" title="${esc(title||v.game||v.title||"")}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="suboverlay" data-sub="${esc(uid)}"></div><button class="expandbtn" onclick="toggleCinema(this)" title="Ampliar player">⛶ Ampliar</button></div>`;
+ return `<div class="playerbar"><button class="expandbtn" onclick="toggleCinema(this)" title="Ampliar player">⛶ Ampliar</button></div><div class="player"><iframe ${yt?`class="yt" data-uid="${esc(uid)}"`:""} src="${src}" title="${esc(title||v.game||v.title||"")}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="suboverlay" data-sub="${esc(uid)}"></div></div>`;
 }
 function toggleCinema(btn){const c=btn.closest(".card");if(!c)return;c.classList.toggle("cinema");btn.textContent=c.classList.contains("cinema")?"⛶ Reduzir":"⛶ Ampliar";if(c.classList.contains("cinema"))c.scrollIntoView({behavior:"smooth",block:"center"})}
 document.addEventListener("focusin",e=>{const c=e.target.closest&&e.target.closest(".card");if(c&&e.target.tagName==="IFRAME")c.classList.add("cinema")});

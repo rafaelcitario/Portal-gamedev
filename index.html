@@ -103,6 +103,7 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
   <button data-tab="portais">Portais essenciais</button>
   <button data-tab="indies">Indies</button>
   <button data-tab="oportunidades">Oportunidades</button>
+  <button data-tab="contatos">Contatos</button>
   <button data-tab="sobre">Sobre</button>
 </nav>
 <main>
@@ -210,6 +211,14 @@ nav button.active{background:var(--accent);color:#171106;border-color:var(--acce
     <div class="grid" id="opps"></div>
   </section>
 
+
+  <section id="contatos">
+    <h2>Contatos: desenvolvedores, artistas e publishers</h2>
+    <p class="sub">Contatos profissionais públicos, coletados de páginas oficiais, catálogos de associações e páginas de pitch: publishers brasileiras e estrangeiras, estúdios e equipes brasileiras, artistas e áudio. Só contato comercial divulgado publicamente — nada de e-mail ou telefone pessoal. Antes de enviar pitch, leia o que cada publisher pede: quase todas querem build jogável, trailer/GIF e pitch curto.</p>
+    <input type="search" id="contactSearch" placeholder="Buscar por nome, país, gênero ou tipo…">
+    <div class="chips" id="contactChips"></div>
+    <div class="grid" id="contactGrid"></div>
+  </section>
   <section id="sobre">
     <h2>Sobre o Portal Gamedev</h2>
     <p class="sub">Um portal brasileiro, gratuito e independente, feito para quem quer aprender a fazer jogos, estudar os bastidores dos grandes jogos e lançar os próprios projetos.</p>
@@ -494,6 +503,45 @@ function mediaCard(v){
 document.getElementById("conceptGrid").innerHTML=CONCEPTS.map(mediaCard).join("");
 document.getElementById("gddGrid").innerHTML=GDDS.map(mediaCard).join("");
 document.getElementById("mktGrid").innerHTML=MKT.map(mediaCard).join("");
+
+
+const CONTACTS=[
+ {cat:"Publishers brasileiras",name:"Nuntius Games",where:"Brasil",desc:"Publisher brasileira focada em levar jogos brasileiros para fora: porting para consoles, publicação, marketing/PR e QA. Aceita pitch de estúdio ou pessoa física, sem CNPJ.",contact:"pitch@nuntiusgames.com",url:"https://nuntiusgames.com/en/desenvolvedores/enviar-seu-jogo/"},
+ {cat:"Publishers brasileiras",name:"Gigantic G",where:"Brasil",desc:"Publisher brasileira de produção, marketing, comunicação, eventos e publicação. Procura jogos que façam rir, chorar ou sentir medo; aceita demo mesmo incompleta.",contact:"contato@giganticg.com",url:"https://giganticg.com"},
+ {cat:"Publishers brasileiras",name:"Alchemy Games",where:"Brasil",desc:"Publisher que porta e publica indies da Steam para Xbox, PlayStation e Switch sem custo para o dev, só revenue share nas plataformas portadas.",contact:"Catálogo Brazil Games/ABRAGAMES",url:"https://brazilgames.org/wp-content/uploads/2025/01/BrazilGames_GDC_Catalogo_26_02_25.pdf"},
+ {cat:"Publishers internacionais",name:"Raw Fury",where:"Suécia",desc:"Publisher de indies com visão autoral (Kingdom, Sable, Blue Prince). Pitch pelo formulário oficial, com build jogável e orçamento em dólares.",contact:"Formulário oficial de pitch",url:"https://rawfury.com"},
+ {cat:"Publishers internacionais",name:"Devolver Digital",where:"EUA",desc:"Publisher indie de Hotline Miami e Cult of the Lamb. Pitch pelo portal oficial quando aberto.",contact:"pitch.devolverdigital.com",url:"https://devolverdigital.com"},
+ {cat:"Publishers internacionais",name:"tinyBuild",where:"EUA",desc:"Publisher de Hello Neighbor e Potion Craft. Pitch por e-mail com GIF pequeno e trailer não listado com gancho nos primeiros 5 segundos.",contact:"pitches@tinybuild.com",url:"https://www.tinybuild.com"},
+ {cat:"Publishers internacionais",name:"Team17",where:"Reino Unido",desc:"Publisher agnóstica de gênero e plataforma (PC, consoles, VR, mobile). Pitch pela página oficial Pitch Your Game.",contact:"Formulário oficial de pitch",url:"https://www.team17.com"},
+ {cat:"Publishers internacionais",name:"Chucklefish",where:"Reino Unido",desc:"Publisher de Stardew Valley e Wargroove. Pitch pelo site oficial de submissão.",contact:"pitch.chucklefish.org",url:"https://chucklefish.org"},
+ {cat:"Publishers internacionais",name:"Fellow Traveller",where:"Austrália",desc:"Publisher de jogos narrativos (Neo Cab, Paradise Killer). Pitch conciso por e-mail com plataformas, estágio e necessidades.",contact:"E-mail na página oficial",url:"https://fellowtraveller.games"},
+ {cat:"Publishers internacionais",name:"Paradox Interactive",where:"Suécia",desc:"Publisher de estratégia e simulação profunda. Aceita jogo já feito, não só ideia, pelo e-mail de novos jogos.",contact:"newgames@paradoxinteractive.com",url:"https://www.paradoxinteractive.com/contact/pitch-your-game-to-paradox"},
+ {cat:"Publishers internacionais",name:"Finji",where:"EUA",desc:"Publisher de Tunic e Night in the Woods. Lê pitches toda semana mesmo sem estar assinando projetos novos.",contact:"pitches@finji.co",url:"https://finji.co"},
+ {cat:"Publishers internacionais",name:"Slug Disco",where:"Reino Unido",desc:"Publisher de jogos de natureza/ciência com estratégia e simulação (Empires of the Undergrowth). Pitch deck por e-mail.",contact:"publishing@slugdisco.com",url:"https://slugdisco.com/submit-your-game/"},
+ {cat:"Publishers internacionais",name:"Annapurna Interactive",where:"EUA",desc:"Publisher autoral de Outer Wilds, Stray e Cocoon. Sem página pública de pitch; contato pelo site oficial.",contact:"Site oficial",url:"https://annapurnainteractive.com"},
+ {cat:"Estúdios brasileiros",name:"Asantee Games",where:"Brasil",desc:"Estúdio brasileiro de Magic Rampage e Magic Portals, fundado em 2011 por André Santee.",contact:"contato@asanteegames.com",url:"https://www.asanteegames.com.br"},
+ {cat:"Estúdios brasileiros",name:"Behold Studios",where:"Brasil",desc:"Estúdio brasileiro de Chroma Squad e Knights of Pen and Paper. Contato pelo site oficial e catálogo Brazil Games.",contact:"Site oficial / catálogo ABRAGAMES",url:"https://brazilgames.org/wp-content/uploads/2025/01/BrazilGames_GDC_Catalogo_26_02_25.pdf"},
+ {cat:"Estúdios brasileiros",name:"Rogue Snail",where:"Brasil",desc:"Estúdio brasileiro de Relic Hunters e Hell Clock. Na delegação Brazil Games da GDC.",contact:"Catálogo Brazil Games/ABRAGAMES",url:"https://brazilgames.org/wp-content/uploads/2025/01/BrazilGames_GDC_Catalogo_26_02_25.pdf"},
+ {cat:"Estúdios brasileiros",name:"ARVORE Immersive",where:"Brasil",desc:"Estúdio brasileiro de experiências imersivas e VR (Pixel Ripped). Contato pelo site oficial.",contact:"Site oficial / catálogo ABRAGAMES",url:"https://brazilgames.org/wp-content/uploads/2025/01/BrazilGames_GDC_Catalogo_26_02_25.pdf"},
+ {cat:"Estúdios brasileiros",name:"QUByte Interactive",where:"Brasil",desc:"Estúdio e publisher brasileira de ports e relançamentos retro para consoles.",contact:"Catálogo Brazil Games/ABRAGAMES",url:"https://brazilgames.org/wp-content/uploads/2025/01/BrazilGames_GDC_Catalogo_26_02_25.pdf"},
+ {cat:"Estúdios brasileiros",name:"Kokku Games",where:"Brasil",desc:"Estúdio brasileiro de co-desenvolvimento para grandes publishers internacionais.",contact:"Catálogo Brazil Games/ABRAGAMES",url:"https://brazilgames.org/wp-content/uploads/2025/01/BrazilGames_GDC_Catalogo_26_02_25.pdf"},
+ {cat:"Artistas e áudio BR",name:"Andromeda Sound",where:"Brasil/EUA",desc:"Música, sound design e implementação de áudio para jogos, do brasileiro Antonio Teoli.",contact:"contact@andromedasound.com",url:"https://www.andromedasound.com"},
+ {cat:"Artistas e áudio BR",name:"Split Studio",where:"Brasil",desc:"Estúdio brasileiro de animação 2D para jogos e séries. Na delegação Brazil Games.",contact:"Catálogo Brazil Games/ABRAGAMES",url:"https://brazilgames.org/wp-content/uploads/2025/01/BrazilGames_GDC_Catalogo_26_02_25.pdf"},
+ {cat:"Artistas e áudio BR",name:"ArtStation — artistas brasileiros",where:"Global",desc:"Portfólios de concept artists, ilustradores e artistas 3D; filtre por Brasil e contate pelo perfil profissional.",contact:"Perfil profissional na plataforma",url:"https://www.artstation.com"},
+ {cat:"Associações e catálogos",name:"ABRAGAMES / Brazil Games",where:"Brasil",desc:"Associação Brasileira das Desenvolvedoras de Games e projeto de exportação com a ApexBrasil. O catálogo da GDC traz dezenas de estúdios brasileiros com contatos comerciais.",contact:"Catálogo oficial em PDF",url:"https://brazilgames.org/wp-content/uploads/2025/01/BrazilGames_GDC_Catalogo_26_02_25.pdf"},
+ {cat:"Associações e catálogos",name:"Lista de publishers indie-friendly",where:"Global",desc:"Lista curada e atualizada de publishers que trabalham com indies, com página da Steam de cada uma para checar catálogo e contato.",contact:"Lista pública",url:"https://mandragoragames.com/tpost/3mbh739sb1-the-list-of-indie-friendly-game-publishe"}
+];
+let contactCat="Todos",contactQuery="";
+function renderContacts(){
+ const cats=["Todos",...new Set(CONTACTS.map(c=>c.cat))];
+ document.getElementById("contactChips").innerHTML=cats.map(c=>`<button class="chip ${c===contactCat?"active":""}" onclick="setContactCat('${c}')">${c}</button>`).join("");
+ const q=contactQuery.toLowerCase();
+ const list=CONTACTS.filter(c=>(contactCat==="Todos"||c.cat===contactCat)&&(!q||(c.name+" "+c.where+" "+c.desc+" "+c.cat).toLowerCase().includes(q)));
+ document.getElementById("contactGrid").innerHTML=list.length?list.map(c=>`<article class="card"><div class="pad"><span class="cat">${esc(c.cat)} · ${esc(c.where)}</span><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><p><strong>Contato:</strong> ${esc(c.contact)}</p><div class="actions"><a class="btn" href="${c.url}" target="_blank" rel="noopener">Abrir contato oficial ↗</a></div></div></article>`).join(""):"<p class='sub'>Nenhum contato encontrado.</p>";
+}
+function setContactCat(c){contactCat=c;renderContacts()}
+document.getElementById("contactSearch").addEventListener("input",e=>{contactQuery=e.target.value;renderContacts()});
+renderContacts();
 
 const start=location.hash.replace("#","");
 if(start&&document.getElementById(start))go(start);

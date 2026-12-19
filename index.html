@@ -152,6 +152,7 @@ footer{border-top:1px solid var(--line)}
   <button data-tab="hub">Hub</button>
   <button data-tab="prototipos">Protótipos</button>
   <button data-tab="gdc">GDC</button>
+  <button data-tab="tutoriais">Tutoriais</button>
   <button data-tab="aprender">Aprender</button>
   <button data-tab="guias">Guias</button>
   <button data-tab="ferramentas">Ferramentas e assets</button>
@@ -204,6 +205,13 @@ footer{border-top:1px solid var(--line)}
     <p class="sub">Post-mortems e bastidores de jogos famosos, direto do canal oficial da Game Developers Conference, incorporados para assistir aqui. Em inglês, como foram apresentados.</p>
     <input type="search" id="gdcSearch" placeholder="Buscar palestra, jogo ou tema…">
     <div class="grid" id="gdcGrid"></div>
+  </section>
+
+  <section id="tutoriais">
+    <h2>Tutoriais oficiais: Godot, Unity e Unreal</h2>
+    <p class="sub">Playlists e vídeos dos canais oficiais das três engines, incorporados para assistir aqui dentro do portal. A playlist de cada canal traz todos os vídeos publicados; a curadoria diária acrescenta os tutoriais novos.</p>
+    <div class="chips" id="tutChips"></div>
+    <div class="grid" id="tutGrid"></div>
   </section>
 
   <section id="aprender">
@@ -369,6 +377,14 @@ const OPPS=[
  {cat:"Publicação",name:"Steam Direct",desc:"O caminho oficial para colocar seu jogo na Steam e começar a lista de desejos.",url:"https://partner.steamgames.com/steamdirect"}
 
 ];
+const TUTS=[
+ {engine:"Godot",kind:"Playlist · todos os vídeos",list:"UUKIDvfZD1ZhY4_hhbotf7wA",title:"Godot Engine — canal oficial completo",desc:"Todos os vídeos do canal oficial da Godot: showcases, novidades de versão, GodotCon e tutoriais. Engine gratuita e open source para 2D, 3D e XR."},
+ {engine:"Godot",kind:"Playlist · conferência",list:"PLeG_dAglpVo5oOrjQqDTMQadVDqe1Zsom",title:"GodotCon — palestras oficiais",desc:"Sessões da conferência oficial da Godot: design narrativo para dev solo, performance, arquitetura e casos reais de quem publica com a engine."},
+ {engine:"Unity",kind:"Playlist · iniciante",list:"PLX2vGYjWbI0S9-X2Q021GUolTqbUBB9B",title:"Unity — Beginner Scripting",desc:"Playlist oficial de scripting para iniciantes: primeiros scripts em C#, variáveis, funções e lógica de jogo passo a passo."},
+ {engine:"Unity",kind:"Playlist · intermediário",list:"PLX2vGYjWbI0S8YpPPKKvXZayCjkKj4bUP",title:"Unity — Intermediate Scripting",desc:"Playlist oficial intermediária de C# na Unity: padrões, organização de código e sistemas mais complexos."},
+ {engine:"Unreal",kind:"Playlist · todos os vídeos",list:"UUBobmJyzsJ6Ll7UbfhI4iwQ",title:"Unreal Engine — canal oficial completo",desc:"Todos os vídeos do canal oficial da Unreal: tutoriais, Blueprints, iluminação, materiais, cinemáticas e novidades de cada versão."},
+ {engine:"Unreal",kind:"Vídeo · começo",video:"pwwuUOHGHqE",title:"Introducing Unreal Engine",desc:"Vídeo oficial de introdução da Epic: o que a engine faz e por onde começar, antes de mergulhar nos tutoriais."}
+];
 const HUB=[
  {date:"2026-12-19",src:"Game Developer",cat:"Post-mortem",title:"Splitgate: o post-mortem sincero da 1047 Games",body:"<p>A 1047 Games, de Splitgate, publicou um post-mortem ponto a ponto dos seus jogos depois de demissões e rumores de fechamento. Os fundadores admitem que apressaram decisões que pediam mais cuidado, como a loja do jogo e o desligamento do Splitgate original, e que o sucesso surpresa do primeiro jogo gerou pressão para escalar rápido demais na sequência.</p><p>O estúdio considerou fechar depois do desempenho fraco de Empulse, mas decidiu continuar menor: foco em jogos indie menores, longe de vários projetos e live service ao mesmo tempo. Empulse vira gratuito e quem comprou ganha o próximo jogo do estúdio.</p><p><strong>Lição para dev solo:</strong> sucesso também quebra estúdio. Escopo, monetização e confiança da comunidade precisam estar prontos antes de crescer.</p>"},
  {date:"2026-12-19",src:"80 Level",cat:"Arte / VFX",title:"Combo estilo Elden Ring criado do zero na Unreal Engine 5",body:"<p>O artista de VFX Jacob Wynn mostrou uma sequência de ataque combinada inspirada em Elden Ring, com todos os efeitos feitos do zero: dois cortes mágicos e um ataque em área que derruba os inimigos.</p><p>O detalhe técnico interessante: o corte principal é feito de três malhas separadas (fina, média e larga), modeladas no Blender e sombreadas por vértice no Houdini para criar um degradê suave. Ele começou pelo ataque em área e só depois fez os cortes.</p><p><strong>Lição:</strong> efeito bom é construção em camadas com ordem de produção pensada, não um filtro por cima.</p>"},
@@ -474,6 +490,14 @@ function hubHtml(h){return `<article class="hubitem"><span class="cat">${esc(h.c
 function renderHub(q=""){const list=HUB.filter(h=>(h.title+h.src+h.cat+h.body).toLowerCase().includes(q.toLowerCase()));document.getElementById("hubList").innerHTML=list.length?list.map(hubHtml).join(""):"<p class='sub'>Nada encontrado no hub.</p>";document.getElementById("homeHub").innerHTML=HUB.slice(0,3).map(hubHtml).join("")}
 document.getElementById("hubSearch").addEventListener("input",e=>renderHub(e.target.value));
 renderHub();
+let tutFilter="Todas";
+function renderTuts(){
+ document.getElementById("tutChips").innerHTML=["Todas","Godot","Unity","Unreal"].map(e=>`<button class="chip ${tutFilter===e?"active":""}" onclick="tutFilter='${e}';renderTuts()">${e}</button>`).join("");
+ const list=TUTS.filter(t=>tutFilter==="Todas"||t.engine===tutFilter);
+ document.getElementById("tutGrid").innerHTML=list.map((t,i)=>{const src=t.list?`https://www.youtube-nocookie.com/embed/videoseries?list=${t.list}`:`https://www.youtube-nocookie.com/embed/${t.video}`;return `<article class="card"><div class="body"><span class="cat">${esc(t.engine)} · ${esc(t.kind)}</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p><div class="actions"><button onclick="this.closest('.card').querySelector('.player').innerHTML='<iframe src=\'${src}\' allowfullscreen loading=\'lazy\' title=\'${esc(t.title)}\'></iframe>';this.remove()">Assistir aqui</button></div><div class="player"></div></div></article>`}).join("");
+}
+renderTuts();
+
 
 function openReader(html){document.getElementById("readerBody").innerHTML=html;document.getElementById("reader").classList.add("open")}
 function closeReader(){document.getElementById("reader").classList.remove("open")}

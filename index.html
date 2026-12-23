@@ -41,7 +41,7 @@ h2{font-size:clamp(22px,4vw,32px);margin:18px 0 6px}
 .card.cinema{grid-column:1/-1}
 .card.cinema .player{aspect-ratio:16/9;max-height:78vh}
 @media(max-width:640px){.card.cinema{grid-column:1/-1;margin:0 -6px}}
-.suboverlay{position:absolute;left:4%;right:4%;bottom:9%;text-align:center;pointer-events:none;z-index:3}
+.suboverlay{position:absolute;left:4%;right:4%;bottom:12%;text-align:center;pointer-events:none;z-index:3}
 .suboverlay span{display:inline-block;background:rgba(0,0,0,.78);color:#fff;font-size:clamp(15px,2.4vw,24px);line-height:1.35;padding:4px 12px;border-radius:8px;max-width:100%}
 .playerbar{display:flex;justify-content:flex-end;padding:6px 8px;background:var(--card)}
 .expandbtn{background:var(--card);color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
@@ -489,7 +489,7 @@ main>section:not(#inicio){background:#fff;border-radius:24px;padding:clamp(18px,
 .card.cinema .player{max-height:78vh}
 .playerbar{display:flex;justify-content:flex-end;padding:7px 10px;background:#eef4fd;border-bottom:1px solid var(--line2)}
 .expandbtn{background:#fff;color:var(--blue);border:1px solid var(--line2);border-radius:999px;padding:6px 13px;cursor:pointer;font-size:13px;font-weight:700}
-.suboverlay{position:absolute;left:4%;right:4%;bottom:9%;text-align:center;pointer-events:none;z-index:3}
+.suboverlay{position:absolute;left:4%;right:4%;bottom:12%;text-align:center;pointer-events:none;z-index:3}
 .suboverlay span{display:inline-block;background:rgba(0,0,0,.78);color:#fff;font-size:clamp(15px,2.4vw,24px);line-height:1.35;padding:4px 12px;border-radius:8px}
 .pad{padding:20px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
 .pad h3{margin:0;font-size:16px;line-height:1.32;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -1076,46 +1076,93 @@ function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 // cues [inicio,fim,texto]) é exibida em overlay sincronizado via
 // IFrame API do YouTube, com a legenda nativa desligada para não duplicar.
 const EMBED_HOSTS=["www.youtube-nocookie.com","www.youtube.com","geo.dailymotion.com","www.dailymotion.com","player.vimeo.com","archive.org","rutube.ru","yandex.ru","vk.com"];
-const SUBS={};let ytPlayers={};
+const SUBS={};let ytPlayers={};let playerSeq=0;
+function maxQualityEmbed(src){
+ try{const u=new URL(src);
+  if(u.hostname.includes("vimeo"))u.searchParams.set("quality","1080p");
+  else if(u.hostname.includes("dailymotion"))u.searchParams.set("quality","1080");
+  else if(u.hostname.includes("youtube"))u.searchParams.set("vq","highres");
+  return u.toString();
+ }catch(e){return src}
+}
 function embedSrc(v){
- if(v.embed){try{const u=new URL(v.embed);if(u.protocol==="https:"&&EMBED_HOSTS.includes(u.hostname))return v.embed}catch(e){}return ""}
+ if(v.embed){try{const u=new URL(v.embed);if(u.protocol==="https:"&&EMBED_HOSTS.includes(u.hostname))return maxQualityEmbed(v.embed)}catch(e){}return ""}
  const id=v.id||v.video;if(!id)return "";
- if(v.list)return `https://www.youtube-nocookie.com/embed/videoseries?list=${v.list}&cc_load_policy=1&hl=pt-BR`;
+ if(v.list)return `https://www.youtube-nocookie.com/embed/videoseries?list=${v.list}&cc_load_policy=1&hl=pt-BR&vq=highres`;
  const cc=(v.legendaPropria&&v.legendaPropria.length)?0:1;
- return `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&cc_load_policy=${cc}&hl=pt-BR&rel=0`;
+ return `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&cc_load_policy=${cc}&hl=pt-BR&rel=0&vq=highres`;
 }
 const CCICON='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M6 10h5M13 10h5M6 14h8"/></svg>';
 function badges(v){
  let b="";
  if(v.dublagemAutomatica)b+=`<span class="ccbadge dub">${CCICON}Dublagem automática PT</span>`;
- if(v.legendaPropria&&v.legendaPropria.length)b+=`<span class="ccbadge">${CCICON}CC · PT-BR</span>`;
- else if(v.legenda){const l=String(v.legenda).trim();const code=/^(EN|PT|ES|JA|JP|KO|DE|FR|IT)\b/i.test(l)?l.slice(0,2).toUpperCase():l.replace(" (traduzível no player)","");b+=`<span class="ccbadge">${CCICON}CC · ${esc(code)}</span>`;}
+ if(v.legendaPropria&&v.legendaPropria.length)b+=`<span class="ccbadge">${CCICON}Legenda PT-BR do portal</span>`;
+ else if(v.legenda){const l=String(v.legenda).trim();const code=/^(EN|PT|ES|JA|JP|KO|DE|FR|IT)\b/i.test(l)?l.slice(0,2).toUpperCase():l.replace(" (traduzível no player)","");b+=`<span class="ccbadge">${CCICON}CC · ${esc(code)} traduzível</span>`;}
  return b;
 }
 function playerHtml(v,title,autoplay){
  let src=embedSrc(v);if(!src)return "";if(autoplay&&src.includes("youtube"))src+=(src.includes("?")?"&":"?")+"autoplay=1";
- const uid=v.id||v.video||v.embed;
+ const vid=v.id||v.video||v.embed;
+ // Instância única por player: o mesmo vídeo aparece na home e na aba;
+ // sem isso a legenda ia para o card escondido e o segundo player nunca
+ // era registrado na IFrame API.
+ const uid=vid+"__"+(++playerSeq);
  if(v.legendaPropria&&v.legendaPropria.length)SUBS[uid]=v.legendaPropria;
  const yt=src.includes("youtube")&&!v.list;
- return `<div class="playerbar"><button class="expandbtn" onclick="toggleCinema(this)" title="Ampliar player">⛶ Ampliar</button></div><div class="player"><iframe ${yt?`class="yt" data-uid="${esc(uid)}"`:""} src="${src}" title="${esc(title||v.game||v.title||"")}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="suboverlay" data-sub="${esc(uid)}"></div></div>`;
+ return `<div class="playerbar"><button class="expandbtn" onclick="toggleCinema(this)" title="Ampliar player">⛶ Ampliar</button></div><div class="player"><iframe ${yt?`class="yt" data-uid="${esc(uid)}" data-vid="${esc(vid)}"`:""} src="${src}" title="${esc(title||v.game||v.title||"")}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="suboverlay" data-sub="${esc(uid)}"></div></div>`;
 }
 function toggleCinema(btn){const c=btn.closest(".card");if(!c)return;c.classList.toggle("cinema");btn.textContent=c.classList.contains("cinema")?"⛶ Reduzir":"⛶ Ampliar";if(c.classList.contains("cinema"))c.scrollIntoView({behavior:"smooth",block:"center"})}
 document.addEventListener("focusin",e=>{const c=e.target.closest&&e.target.closest(".card");if(c&&e.target.tagName==="IFRAME")c.classList.add("cinema")});
 
 function cueText(uid,t){const cues=SUBS[uid];if(!cues)return "";for(const c of cues){if(t>=c[0]&&t<c[1])return c[2]}return ""}
+// Qualidade máxima: pede a maior qualidade que o vídeo oferece. O YouTube
+// pode reduzir conforme conexão/dispositivo; por isso reaplicamos ao dar
+// play e alguns segundos depois, sem insistir em loop.
+function applyMaxQuality(pl){
+ const now=Date.now();if(pl._lastQ&&now-pl._lastQ<8000)return;pl._lastQ=now;
+ try{
+  const levels=(pl.getAvailableQualityLevels&&pl.getAvailableQualityLevels())||[];
+  const best=levels.find(q=>q&&q!=="auto")||"highres";
+  if(pl.setPlaybackQuality)pl.setPlaybackQuality(best);
+ }catch(e){}
+}
+function applyCaptions(pl,uid){
+ if(SUBS[uid]){
+  // Legenda própria no overlay: desliga a nativa para não duplicar.
+  try{pl.unloadModule("captions")}catch(_){}
+  try{pl.unloadModule("cc")}catch(_){}
+ }else{
+  // Sem legenda própria: pede a faixa traduzida para português.
+  try{pl.loadModule("captions")}catch(_){}
+  try{pl.setOption("captions","translationLanguage",{languageCode:"pt"})}catch(_){}
+  try{pl.setOption("captions","track",{languageCode:"pt"})}catch(_){}
+ }
+}
 function initYtPlayers(){
  if(!window.YT||!YT.Player)return;
  document.querySelectorAll("iframe.yt").forEach(f=>{
   const uid=f.dataset.uid;if(ytPlayers[uid])return;
   ytPlayers[uid]=new YT.Player(f,{events:{
-   onReady:e=>{if(SUBS[uid]){try{e.target.unloadModule("captions")}catch(_){}try{e.target.unloadModule("cc")}catch(_){}}},
-   onStateChange:e=>{if(e.data===1){const c=f.closest(".card");if(c)c.classList.add("cinema")}}
+   onReady:e=>{applyCaptions(e.target,uid);applyMaxQuality(e.target)},
+   onStateChange:e=>{
+    if(e.data===1){
+     const c=f.closest(".card");if(c)c.classList.add("cinema");
+     applyCaptions(e.target,uid);applyMaxQuality(e.target);
+     setTimeout(()=>applyMaxQuality(e.target),2000);
+     setTimeout(()=>applyMaxQuality(e.target),6000);
+    }
+   },
+   onPlaybackQualityChange:e=>{applyMaxQuality(e.target)}
   }});
  });
+ // Limpa players cujo card foi rerenderizado.
+ for(const uid in ytPlayers){
+  if(!document.querySelector(`iframe.yt[data-uid="${CSS.escape(uid)}"]`))delete ytPlayers[uid];
+ }
 }
 window.onYouTubeIframeAPIReady=initYtPlayers;
 (function(){const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t);
- setInterval(()=>{initYtPlayers();for(const uid in ytPlayers){const pl=ytPlayers[uid];if(!pl.getCurrentTime||!SUBS[uid])continue;let t=0;try{t=pl.getCurrentTime()}catch(e){continue}const el=document.querySelector(`[data-sub="${CSS.escape(uid)}"]`);if(el){const txt=cueText(uid,t);el.innerHTML=txt?`<span>${esc(txt)}</span>`:""}}},250);})();
+ setInterval(()=>{initYtPlayers();for(const uid in ytPlayers){const pl=ytPlayers[uid];if(!pl.getCurrentTime||!SUBS[uid])continue;let t=0;try{t=pl.getCurrentTime()}catch(e){continue}const el=document.querySelector(`[data-sub="${CSS.escape(uid)}"]`);if(el){const txt=cueText(uid,t);const html=txt?`<span>${esc(txt)}</span>`:"";if(el.innerHTML!==html)el.innerHTML=html}}},250);})();
 const VIDEO_INDEX={};
 function thumbUrl(v){const id=v.id||v.video;return id?`https://i.ytimg.com/vi/${id}/mqdefault.jpg`:""}
 function card(v){

@@ -1088,9 +1088,9 @@ function maxQualityEmbed(src){
 function embedSrc(v){
  if(v.embed){try{const u=new URL(v.embed);if(u.protocol==="https:"&&EMBED_HOSTS.includes(u.hostname))return maxQualityEmbed(v.embed)}catch(e){}return ""}
  const id=v.id||v.video;if(!id)return "";
- if(v.list)return `https://www.youtube-nocookie.com/embed/videoseries?list=${v.list}&cc_load_policy=1&hl=pt-BR&vq=highres`;
+ if(v.list)return `https://www.youtube-nocookie.com/embed/videoseries?list=${v.list}&cc_load_policy=1&cc_lang_pref=pt&hl=pt-BR&vq=highres`;
  const cc=(v.legendaPropria&&v.legendaPropria.length)?0:1;
- return `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&cc_load_policy=${cc}&hl=pt-BR&rel=0&vq=highres`;
+ return `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&cc_load_policy=${cc}&cc_lang_pref=pt&hl=pt-BR&rel=0&vq=highres`;
 }
 const CCICON='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M6 10h5M13 10h5M6 14h8"/></svg>';
 function badges(v){
@@ -1109,7 +1109,7 @@ function playerHtml(v,title,autoplay){
  const uid=vid+"__"+(++playerSeq);
  if(v.legendaPropria&&v.legendaPropria.length)SUBS[uid]=v.legendaPropria;
  const yt=src.includes("youtube")&&!v.list;
- return `<div class="playerbar"><button class="expandbtn" onclick="toggleCinema(this)" title="Ampliar player">⛶ Ampliar</button></div><div class="player"><iframe ${yt?`class="yt" data-uid="${esc(uid)}" data-vid="${esc(vid)}"`:""} src="${src}" title="${esc(title||v.game||v.title||"")}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="suboverlay" data-sub="${esc(uid)}"></div></div>`;
+ return `<div class="playerbar"><button class="expandbtn" onclick="toggleCinema(this)" title="Ampliar player">⛶ Ampliar</button>${v.dublagemAutomatica?'<span class="dubhint">Dublagem PT: se abrir em outro idioma, engrenagem do player &gt; Trilha de áudio &gt; Português</span>':""}</div><div class="player"><iframe ${yt?`class="yt" data-uid="${esc(uid)}" data-vid="${esc(vid)}" data-dub="${v.dublagemAutomatica?1:0}"`:""} src="${src}" title="${esc(title||v.game||v.title||"")}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="suboverlay" data-sub="${esc(uid)}"></div></div>`;
 }
 function toggleCinema(btn){const c=btn.closest(".card");if(!c)return;c.classList.toggle("cinema");btn.textContent=c.classList.contains("cinema")?"⛶ Reduzir":"⛶ Ampliar";if(c.classList.contains("cinema"))c.scrollIntoView({behavior:"smooth",block:"center"})}
 document.addEventListener("focusin",e=>{const c=e.target.closest&&e.target.closest(".card");if(c&&e.target.tagName==="IFRAME")c.classList.add("cinema")});
@@ -1138,16 +1138,29 @@ function applyCaptions(pl,uid){
   try{pl.setOption("captions","track",{languageCode:"pt"})}catch(_){}
  }
 }
+
+// Áudio PT-BR nos dublados: o YouTube NÃO expõe seleção de trilha de
+// áudio no embed nem na IFrame API (sem parâmetro e sem método; hl e
+// cc_lang_pref afetam interface e legendas). O máximo real é pedir
+// interface/legenda em pt-BR (hl=pt-BR, cc_lang_pref=pt no embed) e
+// tentar as opções abaixo, que hoje são ignoradas pelo player; quem
+// decide a trilha é a preferência de idioma da conta do espectador.
+// Por isso o playerbar mostra a dica da engrenagem nos vídeos dublados.
+function applyPtAudio(pl,f){
+ if(!f||f.dataset.dub!=="1")return;
+ try{pl.setOption("audio","track",{languageCode:"pt-BR"})}catch(_){}
+ try{pl.setOption("audiotrack","track",{languageCode:"pt-BR"})}catch(_){}
+}
 function initYtPlayers(){
  if(!window.YT||!YT.Player)return;
  document.querySelectorAll("iframe.yt").forEach(f=>{
   const uid=f.dataset.uid;if(ytPlayers[uid])return;
   ytPlayers[uid]=new YT.Player(f,{events:{
-   onReady:e=>{applyCaptions(e.target,uid);applyMaxQuality(e.target)},
+   onReady:e=>{applyCaptions(e.target,uid);applyMaxQuality(e.target);applyPtAudio(e.target,f)},
    onStateChange:e=>{
     if(e.data===1){
      const c=f.closest(".card");if(c)c.classList.add("cinema");
-     applyCaptions(e.target,uid);applyMaxQuality(e.target);
+     applyCaptions(e.target,uid);applyMaxQuality(e.target);applyPtAudio(e.target,f);
      setTimeout(()=>applyMaxQuality(e.target),2000);
      setTimeout(()=>applyMaxQuality(e.target),6000);
     }

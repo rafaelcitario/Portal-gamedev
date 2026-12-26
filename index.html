@@ -643,6 +643,13 @@ main>section:not(#inicio){padding:46px 0 30px}
 .cat{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--blue)}
 .playerbar{background:#eef4fd;border-bottom:1px solid var(--line2);padding:8px 12px}
 .expandbtn{background:#fff;color:var(--blue);border:1.5px solid #c9d9f2;border-radius:999px;padding:7px 15px;font-weight:700}
+/* Compartilhar: só existe no vídeo expandido, abaixo do player à direita */
+.ccrow{align-items:center}
+.sharebtn{margin-left:auto;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(20,80,200,.28);white-space:nowrap}
+.sharebtn:hover{background:var(--blue2)}
+.watchcard{max-width:980px;margin:0 auto}
+.watchcard .pad h3{display:none}
+.watchrelated{margin-top:44px}
 /* Hub, passos, formulários sobre o azul */
 .hubitem{background:#fff;border:0;border-radius:20px;padding:26px;box-shadow:0 14px 38px rgba(6,32,74,.22)}
 .hubitem h3{color:var(--navy);font-size:20px}
@@ -751,6 +758,14 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
         <button class="stepcard" onclick="go('ferramentas')"><span class="num">03</span><h3>Produza e lance</h3><p>Ferramentas e assets gratuitos, marketing indie e contatos de publishers para o lançamento.</p><span class="arrow">Ver ferramentas →</span></button>
       </div>
       <button class="cta primary" style="width:100%;justify-content:center" onclick="go('aprender')">Iniciar minha trilha</button>
+    </div>
+  </section>
+
+  <section id="assistir">
+    <div id="watchBox"></div>
+    <div class="watchrelated" id="watchRelatedWrap">
+      <div class="sechead"><div><p class="eyebrow">Continue no portal</p><h2>Vídeos relacionados</h2></div></div>
+      <div class="grid" id="watchRelated"></div>
     </div>
   </section>
 
@@ -1177,6 +1192,96 @@ window.onYouTubeIframeAPIReady=initYtPlayers;
 (function(){const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t);
  setInterval(()=>{initYtPlayers();for(const uid in ytPlayers){const pl=ytPlayers[uid];if(!pl.getCurrentTime||!SUBS[uid])continue;let t=0;try{t=pl.getCurrentTime()}catch(e){continue}const el=document.querySelector(`[data-sub="${CSS.escape(uid)}"]`);if(el){const txt=cueText(uid,t);const html=txt?`<span>${esc(txt)}</span>`:"";if(el.innerHTML!==html)el.innerHTML=html}}},250);})();
 const VIDEO_INDEX={};
+// Compartilhamento (opção 3, aprovada em 2026-12-26): o link público é a
+// rota /v/<id> do Worker gratuito, que entrega a prévia social (miniatura,
+// título e descrição) e redireciona para assistir aqui no portal (?v=<id>).
+// O botão Compartilhar só é criado quando o vídeo expande, abaixo do player
+// no canto direito do cartão, na linha dos selos de legenda/dublagem.
+const SHARE_BASE="https://portal-gamedev-api.portal-gamedev.workers.dev/v/";
+const SHARE_ID=new URLSearchParams(location.search).get("v");
+let watchActive=Boolean(SHARE_ID);
+let watchRenderedFor=null;
+function addShareButton(el,v){
+ if(!v||!v.id||el.querySelector(".sharebtn"))return;
+ const pad=el.querySelector(".pad");if(!pad)return;
+ let row=pad.querySelector(".ccrow");
+ if(!row){row=document.createElement("div");row.className="ccrow";pad.prepend(row)}
+ const btn=document.createElement("button");
+ btn.type="button";btn.className="sharebtn";btn.textContent="↗ Compartilhar";
+ btn.setAttribute("aria-label","Compartilhar este vídeo pelo Portal Gamedev");
+ btn.onclick=()=>shareVideo(v.id,btn);
+ row.appendChild(btn);
+}
+async function shareVideo(id,btn){
+ const v=VIDEO_INDEX[id]||{};
+ const title=v.game||v.title||"Vídeo no Portal Gamedev";
+ const url=SHARE_BASE+encodeURIComponent(id);
+ const data={title:title+" · Portal Gamedev",text:"Assista no Portal Gamedev: "+title,url};
+ if(navigator.share){
+  try{await navigator.share(data);return}catch(e){if(e&&e.name==="AbortError")return}
+ }
+ let copied=false;
+ try{await navigator.clipboard.writeText(url);copied=true}catch(e){}
+ if(!copied){
+  const ta=document.createElement("textarea");ta.value=url;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{copied=document.execCommand("copy")}catch(e){}
+  ta.remove();
+ }
+ if(btn){
+  const old=btn.textContent;
+  btn.textContent=copied?"✓ Link copiado":"Copie o link da barra de endereço";
+  setTimeout(()=>{btn.textContent=old},2400);
+ }
+}
+function watchSections(){
+ return [
+  [VIDEOS,"Protótipos oficiais","prototipos"],
+  [GDC,"Palestras da GDC","gdc"],
+  [TUTS.map(tutAsVideo),"Tutoriais","tutoriais"],
+  [OTIM,"Otimização e performance","otimizacao"],
+  [CONCEPTS,"Conceitos e concept art","conceitos"],
+  [GDDS,"GDD","gdd"],
+  [MKT,"Marketing e lançamento","marketing"]
+ ];
+}
+function renderWatch(){
+ if(!watchActive||!SHARE_ID)return;
+ const box=document.getElementById("watchBox");
+ const rel=document.getElementById("watchRelated");
+ if(!box||!rel)return;
+ if(watchRenderedFor===SHARE_ID&&box.querySelector("iframe"))return;
+ let found=null;
+ for(const [list,label,tab] of watchSections()){
+  const item=list.find(v=>v&&(v.id===SHARE_ID||v.video===SHARE_ID));
+  if(item){found={item,list,label,tab};break}
+ }
+ if(!found){
+  watchRenderedFor=null;
+  box.innerHTML=`<p class="eyebrow">Assistir no Portal Gamedev</p><h2>Procurando este vídeo no acervo…</h2><p class="sub">Se ele não aparecer em alguns segundos, o link pode ser de um vídeo que saiu do portal.</p><button class="vertudo" onclick="leaveWatch('inicio')">Explorar o portal</button>`;
+  rel.innerHTML="";
+  document.getElementById("watchRelatedWrap").style.display="none";
+  go("assistir");
+  return;
+ }
+ const v=found.item;
+ const title=v.game||v.title||"Vídeo no Portal Gamedev";
+ document.title=title+" · Portal Gamedev";
+ box.innerHTML=`<div class="sechead"><div><p class="eyebrow">Assistir no Portal Gamedev · ${esc(found.label)}</p><h2>${esc(title)}</h2><p>Você está assistindo dentro do portal, com a curadoria, os selos de legenda e dublagem e a fonte creditada no cartão.</p></div><button class="vertudo" onclick="leaveWatch('${found.tab}')">Explorar ${esc(found.label)}</button></div><div class="watchcard">${card(v)}</div>`;
+ const related=found.list.filter(x=>x&&x.id&&x.id!==SHARE_ID).slice(0,4);
+ rel.innerHTML=related.map(card).join("");
+ document.getElementById("watchRelatedWrap").style.display=related.length?"":"none";
+ watchRenderedFor=SHARE_ID;
+ go("assistir");
+ const c=box.querySelector(".card");
+ if(c)openVideo(c,false,false);
+ window.scrollTo({top:0,behavior:"auto"});
+}
+function leaveWatch(tab){
+ watchActive=false;watchRenderedFor=null;
+ history.replaceState(null,"",location.pathname+"#"+tab);
+ go(tab);
+}
 function thumbUrl(v){const id=v.id||v.video;return id?`https://i.ytimg.com/vi/${id}/mqdefault.jpg`:""}
 function card(v){
  const uid=v.id||v.video||v.embed||"";
@@ -1188,13 +1293,13 @@ function card(v){
  const fonteUrl=v.id?`https://www.youtube.com/watch?v=${v.id}`:(v.img||"");
  return `<article class="card" data-uid="${esc(uid)}"><div class="thumbwrap" onclick="openVideo(this.parentElement)" role="button" aria-label="Assistir: ${esc(v.game||v.title||"")}">${th?`<img src="${th}" alt="" loading="lazy" onerror="this.remove()">`:""}<span class="playov">▶</span><span class="assistir">Assistir aqui</span>${dur?`<span class="dur"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>${esc(dur)}</span>`:""}</div><div class="pad">${badges(v)?`<div class="ccrow">${badges(v)}</div>`:""}<h3>${esc(v.game||v.title||"")}</h3><p>${esc(v.desc||"")}</p>${tags.length?`<div class="tagrow">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}<div class="sourcerow"><span class="srcname">${esc(v.studio||"Portal Gamedev")}</span>${fonteUrl?`<a href="${fonteUrl}" target="_blank" rel="noopener">Fonte ↗</a>`:""}</div>${v.id?`<div class="actions"><button data-toggle="favs:${v.id}" class="${f?"on":""}" onclick="toggle('favs','${v.id}')">${f?"♥ Favorito":"♡ Favoritar"}</button><button data-toggle="seen:${v.id}" class="${sd?"on":""}" onclick="toggle('seen','${v.id}')">✓ Assistido</button></div>`:""}</div></article>`;
 }
-function openVideo(el){
- if(el.querySelector("iframe"))return;
+function openVideo(el,autoplay=true,scroll=true){
+ if(el.querySelector("iframe")){addShareButton(el,VIDEO_INDEX[el.dataset.uid]);return}
  const v=VIDEO_INDEX[el.dataset.uid];if(!v)return;
  const tw=el.querySelector(".thumbwrap");if(!tw)return;
- tw.outerHTML=playerHtml(v,v.game||v.title,true);
- el.classList.add("cinema");initYtPlayers();
- setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),60);
+ tw.outerHTML=playerHtml(v,v.game||v.title,autoplay);
+ el.classList.add("cinema");addShareButton(el,v);initYtPlayers();
+ if(scroll)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),60);
 }
 function tutAsVideo(t){return {...t,game:t.title,studio:(t.engine||"")+(t.kind?" · "+t.kind:""),tags:String(t.tags||"").split(" ").filter(Boolean)}}
 let OTIM=[];let CONCEPTS=[],GDDS=[],MKT=[];
@@ -1262,6 +1367,10 @@ function renderTools(){
 }
 function setToolCat(c){toolCat=c;renderTools()}
 function go(tab){
+  if(watchActive&&tab!=="assistir"){
+    watchActive=false;watchRenderedFor=null;
+    history.replaceState(null,"",location.pathname+"#"+tab);
+  }
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===tab));
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1411,7 +1520,8 @@ document.getElementById("contactSearch").addEventListener("input",e=>{contactQue
 renderContacts();
 
 const start=location.hash.replace("#","");
-if(start&&document.getElementById(start))go(start);
+if(watchActive)renderWatch();
+else if(start&&document.getElementById(start))go(start);
 
 // Conteúdo via API (Cloudflare Worker, gratuito).
 // Ao abrir: mostra o cache local (ou o embutido) na hora e verifica a API
@@ -1437,6 +1547,7 @@ function renderAll(){
  document.getElementById("conceptGrid").innerHTML=CONCEPTS.map(mediaCard).join("");
  document.getElementById("gddGrid").innerHTML=GDDS.map(mediaCard).join("");
  document.getElementById("mktGrid").innerHTML=MKT.map(mediaCard).join("");
+ renderWatch();
 }
 function applyPortalData(d){
  if(!d||typeof d!=="object")return false;

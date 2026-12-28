@@ -710,6 +710,39 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
 .templatebody{white-space:pre-wrap;background:#f4f8ff;border:1px solid #d7e6fa;border-radius:14px;padding:18px;line-height:1.55;overflow:auto;max-height:58vh;font-family:var(--mono);font-size:13px}
 .docmeta{display:flex;gap:7px;flex-wrap:wrap}.docmeta span{background:#eef4ff;color:var(--blue2);border-radius:999px;padding:4px 9px;font:700 11px var(--mono);text-transform:uppercase}
 @media(max-width:640px){.saveditem{align-items:flex-start;flex-direction:column}.pathstep{padding:14px}}
+
+/* ===== UX mobile 2026-12-28: menu hamburger agrupado + atalhos inferiores =====
+   Solução híbrida: 15 seções não cabem numa barra; as 4 principais ficam
+   visíveis no rodapé do celular e o restante abre num drawer agrupado,
+   sem overflow horizontal escondido. */
+.menubtn,.drawerhead,.navgroup,.bottomnav,.navscrim{display:none}
+@media(max-width:900px){
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .topbar{padding:10px 14px;gap:10px}.topactions{gap:8px}
+ .logomark{width:46px;height:46px;border-radius:12px}.brand b{font-size:21px}
+ .searchbtn{width:48px;height:48px;padding:0;justify-content:center;border-radius:13px}
+ .menubtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;height:48px;padding:0 14px;border-radius:13px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+ .menubtn .burger{display:grid;gap:4px}.menubtn .burger i{display:block;width:20px;height:2.5px;border-radius:99px;background:#fff}
+ .navscrim{display:block;position:fixed;inset:0;background:rgba(6,32,74,.58);opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:80}
+ body.menu-open{overflow:hidden}body.menu-open .navscrim{opacity:1;pointer-events:auto}
+ nav#nav{position:fixed;top:0;left:0;bottom:0;width:min(88vw,360px);max-width:none;margin:0;padding:0 16px calc(22px + env(safe-area-inset-bottom));background:#fff;border:0;box-shadow:18px 0 48px rgba(6,32,74,.32);z-index:90;overflow-y:auto;overscroll-behavior:contain;transform:translateX(-105%);visibility:hidden;transition:transform .24s ease,visibility 0s linear .24s;display:block}
+ body.menu-open nav#nav{transform:translateX(0);visibility:visible;transition:transform .24s ease}
+ .drawerhead{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:#fff;padding:18px 2px 14px;border-bottom:1px solid #e3edfb;z-index:1}
+ .drawerhead b{color:var(--navy);font-size:19px}.drawerhead small{display:block;color:var(--mut);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+ .drawerclose{width:48px;height:48px;border-radius:13px;border:1.5px solid var(--line2);background:var(--soft);color:var(--blue);font-size:22px;font-weight:800;cursor:pointer;flex:0 0 auto}
+ .navgroup{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:22px 4px 8px}
+ nav#nav button{display:flex;align-items:center;width:100%;min-height:52px;padding:12px 14px;margin:3px 0;border-radius:14px;font-size:16.5px;text-align:left;white-space:normal}
+ nav#nav button.active{box-shadow:inset 4px 0 0 #ffd34d}
+ .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,255,255,.97);border-top:1px solid #d7e6fa;box-shadow:0 -8px 28px rgba(6,32,74,.20);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .bottomnav button{min-height:58px;border:0;border-radius:14px;background:transparent;color:var(--mut);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:5px 2px}
+ .bottomnav button span{font-size:21px;line-height:1;color:var(--blue)}
+ .bottomnav button.active{background:#e8f0ff;color:var(--blue2)}
+ .bottomnav button:focus-visible,.menubtn:focus-visible,.drawerclose:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+ .reader{z-index:100}
+ section{scroll-margin-top:86px}
+}
+@media(max-width:390px){.menubtn{padding:0 12px}.menubtn .menulabel{display:none}.brand b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){nav#nav,.navscrim{transition:none}}
 </style>
 </head>
 <body>
@@ -720,14 +753,16 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
       <span><b>Portal Gamedev</b><small>Desenhe. Prototipe. Jogue.</small></span>
     </button>
     <div class="topactions">
-      <span class="acervo"><i></i>Acervo aberto</span><button class="searchbtn" onclick="toggleSearch()" aria-label="Buscar no portal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span class="slabel">Buscar no portal</span></button>
+      <span class="acervo"><i></i>Acervo aberto</span><button class="menubtn" id="menuBtn" type="button" aria-label="Abrir menu de seções" aria-expanded="false" aria-controls="nav" onclick="toggleMenu()"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="menulabel">Menu</span></button><button class="searchbtn" onclick="toggleSearch()" aria-label="Buscar no portal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span class="slabel">Buscar no portal</span></button>
     </div>
   </div>
   <div class="searchpanel" id="searchPanel">
     <input type="search" id="globalSearch" placeholder="Buscar vídeo, matéria, ferramenta, prazo, contato, GDD…" aria-label="Buscar no portal">
     <div class="searchresults" id="searchResults"></div>
   </div>
-  <nav id="nav"><button data-tab="inicio" class="active">Início</button><button data-tab="prototipos">Protótipos</button><button data-tab="gdc">GDC</button><button data-tab="tutoriais">Tutoriais</button><button data-tab="aprender">Trilhas</button><button data-tab="conceitos">Conceitos</button><button data-tab="gdd">Aprender GDD</button><button data-tab="gdds-oficiais">GDDs oficiais</button><button data-tab="marketing">Marketing</button><button data-tab="lancamento">Lançamento</button><button data-tab="otimizacao">Otimização</button><button data-tab="ferramentas">Ferramentas</button><button data-tab="portais">Portais essenciais</button><button data-tab="oportunidades">Prazos e oportunidades</button><button data-tab="contatos">Contatos</button></nav>
+  <div class="navscrim" id="navScrim" onclick="setMenu(false,true)" aria-hidden="true"></div>
+  <nav id="nav" aria-label="Seções do portal"><div class="drawerhead"><div><b>Portal Gamedev</b><small id="drawerCurrent">Você está em Início</small></div><button class="drawerclose" type="button" aria-label="Fechar menu" onclick="setMenu(false,true)">×</button></div><span class="navgroup">Explorar</span><button data-tab="inicio" class="active">Início</button><button data-tab="prototipos">Protótipos</button><button data-tab="gdc">GDC</button><button data-tab="tutoriais">Tutoriais</button><span class="navgroup">Aprender</span><button data-tab="aprender">Trilhas</button><button data-tab="conceitos">Conceitos</button><button data-tab="gdd">Aprender GDD</button><button data-tab="gdds-oficiais">GDDs oficiais</button><span class="navgroup">Criar e lançar</span><button data-tab="marketing">Marketing</button><button data-tab="lancamento">Lançamento</button><button data-tab="otimizacao">Otimização</button><button data-tab="ferramentas">Ferramentas</button><span class="navgroup">Portas e comunidade</span><button data-tab="portais">Portais essenciais</button><button data-tab="oportunidades">Prazos e oportunidades</button><button data-tab="contatos">Contatos</button><span class="navgroup">Portal</span><button data-tab="indies">Vitrine indie</button><button data-tab="sobre">Sobre</button></nav>
+  <nav class="bottomnav" aria-label="Atalhos principais"><button type="button" data-quick="inicio" onclick="go('inicio')"><span aria-hidden="true">⌂</span>Início</button><button type="button" data-quick="prototipos" onclick="go('prototipos')"><span aria-hidden="true">▶</span>Protótipos</button><button type="button" data-quick="aprender" onclick="go('aprender')"><span aria-hidden="true">▦</span>Trilhas</button><button type="button" data-quick="oportunidades" onclick="go('oportunidades')"><span aria-hidden="true">◷</span>Prazos</button><button type="button" id="bottomMenuBtn" aria-label="Abrir menu de seções" aria-expanded="false" aria-controls="nav" onclick="toggleMenu()"><span aria-hidden="true">☰</span>Menu</button></nav>
 </header>
 <main>
   <section id="inicio" class="active">
@@ -1461,13 +1496,26 @@ function go(tab){
     watchActive=false;watchRenderedFor=null;
     history.replaceState(null,"",location.pathname+"#"+tab);
   }
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  document.querySelectorAll("#nav button[data-tab]").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  document.querySelectorAll(".bottomnav button[data-quick]").forEach(b=>b.classList.toggle("active",b.dataset.quick===tab));
+  const current=document.querySelector(`#nav button[data-tab="${tab}"]`);
+  const dc=document.getElementById("drawerCurrent");if(dc&&current)dc.textContent="Você está em "+current.textContent;
+  setMenu(false,false);
   document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===tab));
   if(tab==="aprender")renderPaths();if(tab==="oportunidades")renderOpps();if(tab==="gdds-oficiais")renderOfficialGdds();if(tab==="lancamento")renderTemplates();
   window.scrollTo({top:0,behavior:"smooth"});
   history.replaceState(null,"","#"+tab);
 }
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.querySelectorAll("#nav button[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+function setMenu(open,returnFocus=false){
+ document.body.classList.toggle("menu-open",open);
+ for(const id of ["menuBtn","bottomMenuBtn"]){const b=document.getElementById(id);if(b){b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Fechar menu de seções":"Abrir menu de seções")}}
+ if(open)setTimeout(()=>document.querySelector("#nav button.active")?.focus(),60);
+ else if(returnFocus)document.getElementById("menuBtn")?.focus();
+}
+function toggleMenu(){setMenu(!document.body.classList.contains("menu-open"))}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open"))setMenu(false,true)});
+window.matchMedia("(min-width:901px)").addEventListener?.("change",e=>{if(e.matches)setMenu(false,false)});
 document.getElementById("search").addEventListener("input",e=>renderVideos(e.target.value));
 function renderGdc(q=""){const list=GDC.filter(v=>(v.game+v.studio+v.desc+v.tags.join(" ")).toLowerCase().includes(q.toLowerCase()));document.getElementById("gdcGrid").innerHTML=list.length?list.map(card).join(""):"<p class='sub'>Nenhuma palestra encontrada.</p>"}
 document.getElementById("gdcSearch").addEventListener("input",e=>renderGdc(e.target.value));

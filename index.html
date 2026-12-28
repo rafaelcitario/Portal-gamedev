@@ -727,7 +727,7 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
     <input type="search" id="globalSearch" placeholder="Buscar vídeo, matéria, ferramenta, prazo, contato, GDD…" aria-label="Buscar no portal">
     <div class="searchresults" id="searchResults"></div>
   </div>
-  <nav id="nav"><button data-tab="inicio" class="active">Início</button><button data-tab="prototipos">Protótipos</button><button data-tab="gdc">GDC</button><button data-tab="tutoriais">Tutoriais</button><button data-tab="aprender">Trilhas</button><button data-tab="biblioteca">Minha biblioteca</button><button data-tab="conceitos">Conceitos</button><button data-tab="gdd">Aprender GDD</button><button data-tab="gdds-oficiais">GDDs oficiais</button><button data-tab="marketing">Marketing</button><button data-tab="lancamento">Lançamento</button><button data-tab="otimizacao">Otimização</button><button data-tab="ferramentas">Ferramentas</button><button data-tab="portais">Portais essenciais</button><button data-tab="oportunidades">Prazos e oportunidades</button><button data-tab="contatos">Contatos</button></nav>
+  <nav id="nav"><button data-tab="inicio" class="active">Início</button><button data-tab="prototipos">Protótipos</button><button data-tab="gdc">GDC</button><button data-tab="tutoriais">Tutoriais</button><button data-tab="aprender">Trilhas</button><button data-tab="conceitos">Conceitos</button><button data-tab="gdd">Aprender GDD</button><button data-tab="gdds-oficiais">GDDs oficiais</button><button data-tab="marketing">Marketing</button><button data-tab="lancamento">Lançamento</button><button data-tab="otimizacao">Otimização</button><button data-tab="ferramentas">Ferramentas</button><button data-tab="portais">Portais essenciais</button><button data-tab="oportunidades">Prazos e oportunidades</button><button data-tab="contatos">Contatos</button></nav>
 </header>
 <main>
   <section id="inicio" class="active">
@@ -830,12 +830,6 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
 
 
 
-  <section id="biblioteca">
-    <p class="eyebrow">Arquivo · Seu progresso</p>
-    <h2>Minha biblioteca</h2>
-    <p class="sub">Favoritos, assistidos, itens salvos e o último vídeo aberto, reunidos num lugar só. Fica salvo neste navegador, sem conta e sem coleta de dados pessoais.</p>
-    <div id="libraryBox"></div>
-  </section>
   <section id="conceitos">
     <p class="eyebrow">Arquivo · Direção visual</p>
     <h2>Conceitos e concept art</h2>
@@ -933,7 +927,7 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
 <div class="reader" id="reader" onclick="if(event.target===this)closeReader()"><div class="readerbox"><button class="close" onclick="closeReader()">X fechar</button><div id="readerBody"></div></div></div>
 <footer>
   <div class="footlinks">
-    <button onclick="go('aprender')">Trilhas</button><button onclick="go('biblioteca')">Minha biblioteca</button><button onclick="go('gdds-oficiais')">GDDs oficiais</button><button onclick="go('lancamento')">Lançamento</button><button onclick="go('oportunidades')">Prazos</button>
+    <button onclick="go('aprender')">Trilhas</button><button onclick="go('gdds-oficiais')">GDDs oficiais</button><button onclick="go('lancamento')">Lançamento</button><button onclick="go('oportunidades')">Prazos</button>
     <button onclick="go('indies')">Vitrine indie</button>
     <button onclick="go('sobre')">Sobre</button>
     <button onclick="go('tutoriais')">Tutoriais</button>
@@ -1469,7 +1463,7 @@ function go(tab){
   }
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===tab));
-  if(tab==="biblioteca")renderLibrary();if(tab==="aprender")renderPaths();if(tab==="oportunidades")renderOpps();if(tab==="gdds-oficiais")renderOfficialGdds();if(tab==="lancamento")renderTemplates();
+  if(tab==="aprender")renderPaths();if(tab==="oportunidades")renderOpps();if(tab==="gdds-oficiais")renderOfficialGdds();if(tab==="lancamento")renderTemplates();
   window.scrollTo({top:0,behavior:"smooth"});
   history.replaceState(null,"","#"+tab);
 }

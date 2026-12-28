@@ -728,12 +728,12 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
  nav#nav{position:fixed;top:0;left:0;bottom:0;width:min(88vw,360px);max-width:none;margin:0;padding:0 16px calc(22px + env(safe-area-inset-bottom));background:#fff;border:0;box-shadow:18px 0 48px rgba(6,32,74,.32);z-index:90;overflow-y:auto;overscroll-behavior:contain;transform:translateX(-105%);visibility:hidden;transition:transform .24s ease,visibility 0s linear .24s;display:block}
  body.menu-open nav#nav{transform:translateX(0);visibility:visible;transition:transform .24s ease}
  .drawerhead{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:#fff;padding:18px 2px 14px;border-bottom:1px solid #e3edfb;z-index:1}
- .drawerhead b{color:var(--navy);font-size:19px}.drawerhead small{display:block;color:var(--mut);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+ .drawerhead b{color:var(--navy);font-size:19px;white-space:nowrap}.drawerhead small{display:block;color:var(--mut);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
  .drawerclose{width:48px;height:48px;border-radius:13px;border:1.5px solid var(--line2);background:var(--soft);color:var(--blue);font-size:22px;font-weight:800;cursor:pointer;flex:0 0 auto}
  .navgroup{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:22px 4px 8px}
  nav#nav button{display:flex;align-items:center;width:100%;min-height:52px;padding:12px 14px;margin:3px 0;border-radius:14px;font-size:16.5px;text-align:left;white-space:normal}
  nav#nav button.active{box-shadow:inset 4px 0 0 #ffd34d}
- .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,255,255,.97);border-top:1px solid #d7e6fa;box-shadow:0 -8px 28px rgba(6,32,74,.20);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;top:auto;left:0;right:0;bottom:0;height:auto;z-index:70;background:rgba(255,255,255,.97);border-top:1px solid #d7e6fa;box-shadow:0 -8px 28px rgba(6,32,74,.20);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
  .bottomnav button{min-height:58px;border:0;border-radius:14px;background:transparent;color:var(--mut);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:5px 2px}
  .bottomnav button span{font-size:21px;line-height:1;color:var(--blue)}
  .bottomnav button.active{background:#e8f0ff;color:var(--blue2)}

@@ -1169,7 +1169,7 @@ const PATHS=[
   ["Contatos e pitch","Publisher certo para o estágio do jogo.",["publisher","pitch","indie","marketing"]]]}
 ];
 
-function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 // Player genérico: YouTube (id), ou embed validado de outra plataforma
 // (Dailymotion, Vimeo, Internet Archive, Yandex/Rutube). Modo cinema:

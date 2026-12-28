@@ -785,7 +785,7 @@ section{scroll-margin-top:96px}
     <div class="searchresults" id="searchResults"></div>
   </div>
   <div class="navscrim" id="navScrim" onclick="setMenu(false,true)" aria-hidden="true"></div>
-  <nav id="nav" aria-label="Seções do portal"><div class="drawerhead"><div><b>Portal Gamedev</b><small id="drawerCurrent">Você está em Início</small></div><button class="drawerclose" type="button" aria-label="Fechar menu" onclick="setMenu(false,true)">×</button></div><span class="navgroup">Explorar</span><button data-tab="inicio" class="active">Início</button><button data-tab="prototipos">Protótipos</button><button data-tab="gdc">GDC</button><button data-tab="tutoriais">Tutoriais</button><span class="navgroup">Aprender</span><button data-tab="aprender">Trilhas</button><button data-tab="conceitos">Conceitos</button><button data-tab="gdd">Aprender GDD</button><button data-tab="gdds-oficiais">GDDs oficiais</button><span class="navgroup">Criar e lançar</span><button data-tab="marketing">Marketing</button><button data-tab="lancamento">Lançamento</button><button data-tab="otimizacao">Otimização</button><button data-tab="ferramentas">Ferramentas</button><span class="navgroup">Portas e comunidade</span><button data-tab="portais">Portais essenciais</button><button data-tab="oportunidades">Prazos e oportunidades</button><button data-tab="contatos">Contatos</button><span class="navgroup">Portal</span><button data-tab="indies">Vitrine indie</button><button data-tab="sobre">Sobre</button></nav>
+  <nav id="nav" aria-label="Seções do portal"><div class="drawerhead"><div><b>Portal Gamedev</b><small id="drawerCurrent">Você está em Início</small></div><button class="drawerclose" type="button" aria-label="Fechar menu" onclick="setMenu(false,true)">×</button></div><span class="navgroup">Explorar</span><button data-tab="inicio" class="active">Início</button><button data-tab="prototipos">Protótipos</button><button data-tab="gdc">GDC</button><button data-tab="tutoriais">Tutoriais</button><span class="navgroup">Aprender</span><button data-tab="aprender">Trilhas</button><button data-tab="conceitos">Conceitos</button><button data-tab="gdd">Aprender GDD</button><button data-tab="gdds-oficiais">GDDs oficiais</button><span class="navgroup">Criar e lançar</span><button data-tab="marketing">Marketing</button><button data-tab="lancamento">Lançamento</button><button data-tab="otimizacao">Otimização</button><button data-tab="ferramentas">Ferramentas</button><span class="navgroup">Portas e comunidade</span><button data-tab="portais">Portais essenciais</button><button data-tab="oportunidades">Prazos e oportunidades</button><button data-tab="contatos">Contatos</button><span class="navgroup">Portal</span><button data-tab="sobre">Sobre</button></nav>
   <nav class="bottomnav" aria-label="Atalhos principais"><button type="button" data-quick="inicio" onclick="go('inicio')"><span aria-hidden="true">⌂</span>Início</button><button type="button" data-quick="prototipos" onclick="go('prototipos')"><span aria-hidden="true">▶</span>Protótipos</button><button type="button" data-quick="aprender" onclick="go('aprender')"><span aria-hidden="true">▦</span>Trilhas</button><button type="button" data-quick="oportunidades" onclick="go('oportunidades')"><span aria-hidden="true">◷</span>Prazos</button><button type="button" id="bottomMenuBtn" aria-label="Abrir menu de seções" aria-expanded="false" aria-controls="nav" onclick="toggleMenu()"><span aria-hidden="true">☰</span>Menu</button></nav>
 </header>
 <main>
@@ -946,16 +946,6 @@ section{scroll-margin-top:96px}
     <div class="grid" id="portals"></div>
   </section>
 
-  <section id="indies">
-    <p class="eyebrow">Arquivo · Comunidade</p>
-    <h2>Vitrine indie</h2>
-    <p class="sub">Espaço para jogos independentes, com destaque para projetos brasileiros. A vitrine começa curada e, com a comunidade, abre para envios.</p>
-    <div class="empty">
-      <p><strong>A vitrine está abrindo.</strong> Você fez ou está fazendo um jogo? Sugira seu projeto para a primeira seleção: nome do jogo, link jogável ou página oficial, uma imagem ou GIF e duas linhas sobre o que ele é.</p>
-      <p><a class="btn primary" style="display:inline-block;padding:10px 18px" href="https://github.com/rafaelcitario/Portal-gamedev/issues/new?title=Sugest%C3%A3o%20para%20a%20vitrine%20indie" target="_blank" rel="noopener">Sugerir meu jogo</a></p>
-      <p>Regras: projeto seu ou com autorização, link oficial, sem pirataria, sem vazamento e sem conteúdo roubado.</p>
-    </div>
-  </section>
 
   <section id="oportunidades">
     <p class="eyebrow">Arquivo · Portas abertas</p>
@@ -987,7 +977,7 @@ section{scroll-margin-top:96px}
 <footer>
   <div class="footlinks">
     <button onclick="go('aprender')">Trilhas</button><button onclick="go('gdds-oficiais')">GDDs oficiais</button><button onclick="go('lancamento')">Lançamento</button><button onclick="go('oportunidades')">Prazos</button>
-    <button onclick="go('indies')">Vitrine indie</button>
+    
     <button onclick="go('sobre')">Sobre</button>
     <button onclick="go('tutoriais')">Tutoriais</button>
     <button onclick="go('portais')">Fontes essenciais</button>
@@ -1559,7 +1549,7 @@ function renderPortals(){
 }
 function setPortalCat(c){portalCat=c;renderPortals()}
 function like(id){likes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];store.set("likes",likes)}
-function post(id,who,kind,title,text,tab){const on=likes.includes(id);return `<article class="post"><div class="posthead" style="padding:0"><div class="miniav">${esc(who[0])}</div><div><b>${esc(who)}</b><span>${esc(kind)}</span></div></div><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="reactions"><button class="${on?"on":""}" onclick="like('${id}')">${on?"♥ Curtido":"♡ Curtir"}</button><button onclick="go('${tab}')">Abrir</button><button onclick="go('indies')">Mostrar meu jogo</button></div></article>`}
+function post(id,who,kind,title,text,tab){const on=likes.includes(id);return `<article class="post"><div class="posthead" style="padding:0"><div class="miniav">${esc(who[0])}</div><div><b>${esc(who)}</b><span>${esc(kind)}</span></div></div><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="reactions"><button class="${on?"on":""}" onclick="like('${id}')">${on?"♥ Curtido":"♡ Curtir"}</button><button onclick="go('${tab}')">Abrir</button></div></article>`}
 function renderFeed(){
   const v=VIDEOS[0],g=GDC[0],portal=PORTALS[0];
   document.getElementById("feed").innerHTML=

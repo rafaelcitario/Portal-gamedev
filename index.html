@@ -695,6 +695,21 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
 .chip.active:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .card .pad,.pad{padding:27px}
 @media(max-width:600px){.card .pad,.pad{padding:25px}}
+
+/* ===== Features 2026-12-28: prazos, trilhas, biblioteca, lançamento, GDDs oficiais ===== */
+.actions{flex-wrap:wrap}.actions>*{flex:1 1 132px}
+.filterbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.filterbar select{flex:1 1 170px;padding:12px;border-radius:12px;border:1px solid var(--line2);background:#fff;color:var(--navy);font:inherit}
+.deadlinebadge{display:inline-flex;align-items:center;gap:6px;background:#e8f0ff;color:var(--blue2);border:1px solid #b9d0f7;border-radius:999px;padding:5px 10px;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.deadlinebadge.urgent{background:#ffe8e8;color:#9b1c1c;border-color:#f3b3b3}.deadlinebadge.soon{background:#fff3cf;color:#7a5200;border-color:#ecd28a}.deadlinebadge.expired{background:#eceff3;color:#5b6572;border-color:#cfd6df}
+.pathgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:0 0 22px}
+.pathcard{background:#fff;border-radius:20px;padding:24px;box-shadow:0 14px 38px rgba(6,32,74,.22);color:var(--navy);display:flex;flex-direction:column;gap:10px}.pathcard h3{margin:0;font-size:21px}.pathcard p{margin:0;color:#43536b;line-height:1.55}.pathcard .meta{font:700 12px var(--mono);color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.progress{height:10px;background:#dbe7fa;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.pathsteps{display:grid;gap:18px}.pathstep{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:20px}.pathstep h3{color:#fff;margin:0 0 6px}.pathstep>p{color:#d7e5fb;line-height:1.55;margin:0 0 14px}
+.savedlist{display:grid;gap:12px}.saveditem{background:#fff;border-radius:16px;padding:18px;color:var(--navy);display:flex;gap:14px;align-items:center;justify-content:space-between;box-shadow:0 10px 28px rgba(6,32,74,.18)}.saveditem h3{margin:2px 0}.saveditem p{margin:0;color:#54687f}
+.highlighted{outline:4px solid #ffd34d!important;outline-offset:3px}
+.templatebody{white-space:pre-wrap;background:#f4f8ff;border:1px solid #d7e6fa;border-radius:14px;padding:18px;line-height:1.55;overflow:auto;max-height:58vh;font-family:var(--mono);font-size:13px}
+.docmeta{display:flex;gap:7px;flex-wrap:wrap}.docmeta span{background:#eef4ff;color:var(--blue2);border-radius:999px;padding:4px 9px;font:700 11px var(--mono);text-transform:uppercase}
+@media(max-width:640px){.saveditem{align-items:flex-start;flex-direction:column}.pathstep{padding:14px}}
 </style>
 </head>
 <body>
@@ -705,14 +720,14 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
       <span><b>Portal Gamedev</b><small>Desenhe. Prototipe. Jogue.</small></span>
     </button>
     <div class="topactions">
-      <span class="acervo"><i></i>Acervo aberto</span><button class="searchbtn" onclick="toggleSearch()" aria-label="Buscar no portal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span class="slabel">Buscar vídeo</span></button>
+      <span class="acervo"><i></i>Acervo aberto</span><button class="searchbtn" onclick="toggleSearch()" aria-label="Buscar no portal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span class="slabel">Buscar no portal</span></button>
     </div>
   </div>
   <div class="searchpanel" id="searchPanel">
-    <input type="search" id="globalSearch" placeholder="Buscar vídeo, palestra, tutorial, contato…" aria-label="Buscar no portal">
+    <input type="search" id="globalSearch" placeholder="Buscar vídeo, matéria, ferramenta, prazo, contato, GDD…" aria-label="Buscar no portal">
     <div class="searchresults" id="searchResults"></div>
   </div>
-  <nav id="nav"><button data-tab="inicio" class="active">Início</button><button data-tab="prototipos">Protótipos</button><button data-tab="gdc">GDC</button><button data-tab="tutoriais">Tutoriais</button><button data-tab="conceitos">Conceitos</button><button data-tab="gdd">GDD</button><button data-tab="marketing">Marketing</button><button data-tab="otimizacao">Otimização</button><button data-tab="ferramentas">Ferramentas</button><button data-tab="portais">Portais essenciais</button><button data-tab="oportunidades">Oportunidades</button><button data-tab="contatos">Contatos</button></nav>
+  <nav id="nav"><button data-tab="inicio" class="active">Início</button><button data-tab="prototipos">Protótipos</button><button data-tab="gdc">GDC</button><button data-tab="tutoriais">Tutoriais</button><button data-tab="aprender">Trilhas</button><button data-tab="biblioteca">Minha biblioteca</button><button data-tab="conceitos">Conceitos</button><button data-tab="gdd">Aprender GDD</button><button data-tab="gdds-oficiais">GDDs oficiais</button><button data-tab="marketing">Marketing</button><button data-tab="lancamento">Lançamento</button><button data-tab="otimizacao">Otimização</button><button data-tab="ferramentas">Ferramentas</button><button data-tab="portais">Portais essenciais</button><button data-tab="oportunidades">Prazos e oportunidades</button><button data-tab="contatos">Contatos</button></nav>
 </header>
 <main>
   <section id="inicio" class="active">
@@ -733,6 +748,7 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
       </div>
     </div>
     <div class="statsblock"><div class="stats" id="stats"></div></div>
+    <div class="homesec"><div class="sechead"><div><p class="eyebrow">Calendário · Não perca a data</p><h2>Prazos chegando</h2><p>Game jams, festivais e editais ordenados pelo vencimento, com botão para salvar na agenda.</p></div><button class="vertudo" onclick="go('oportunidades')">Ver calendário</button></div><div class="grid" id="homeDeadlines"></div></div>
     <div class="homesec" id="arquivo01">
       <div class="sechead"><div><p class="eyebrow">Arquivo 01 · Processo de criação</p><h2>Protótipos de jogos que você conhece</h2><p>Só material oficial dos criadores e estúdios, sem vazamentos e sem repetição. Curadoria nova todos os dias às 11h.</p></div><button class="vertudo" onclick="go('prototipos')">Ver todos</button></div>
       <div class="grid" id="todayGrid"></div>
@@ -798,8 +814,11 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
 
   <section id="aprender">
     <p class="eyebrow">Arquivo · Trilha de estudo</p>
-    <h2>Aprender: todas as áreas</h2>
-    <p class="sub">A trilha completa para desenvolvedor solo, e o mapa de cada área para você se aprofundar na ordem que fizer sentido para o seu jogo.</p>
+    <h2>Trilhas vivas de estudo</h2>
+    <p class="sub">Escolha um objetivo. Cada trilha monta os próximos vídeos a partir do acervo, mostra seu progresso neste navegador e aponta o próximo passo sem você caçar no catálogo inteiro.</p>
+    <div class="chips" id="pathChooser"></div>
+    <div id="livePaths"></div>
+    <h2>Mapa geral do caminho</h2>
     <div id="trail"></div>
     <h2>Mapa das áreas</h2>
     <div class="grid" id="areas"></div>
@@ -810,6 +829,13 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
 
 
 
+
+  <section id="biblioteca">
+    <p class="eyebrow">Arquivo · Seu progresso</p>
+    <h2>Minha biblioteca</h2>
+    <p class="sub">Favoritos, assistidos, itens salvos e o último vídeo aberto, reunidos num lugar só. Fica salvo neste navegador, sem conta e sem coleta de dados pessoais.</p>
+    <div id="libraryBox"></div>
+  </section>
   <section id="conceitos">
     <p class="eyebrow">Arquivo · Direção visual</p>
     <h2>Conceitos e concept art</h2>
@@ -822,11 +848,28 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
     <p class="sub">Como documentar seu jogo sem travar a produção: GDD de uma página, documento vivo e exemplos reais, em português ou legendado.</p>
     <div class="grid" id="gddGrid"></div>
   </section>
+
+  <section id="gdds-oficiais">
+    <p class="eyebrow">Arquivo · Documentos reais</p>
+    <h2>GDDs oficiais de jogos reais</h2>
+    <p class="sub">Documentos de design, pitches e design bibles divulgados pelo desenvolvedor, publisher, criador original ou arquivo com origem comprovada, de qualquer época e país. Nada de vazamento. Aqui ficam o resumo em português, a lição prática e o link para ler o documento na fonte.</p>
+    <input type="search" id="officialGddSearch" placeholder="Buscar por jogo, estúdio, autor, ano ou tema…">
+    <div class="filterbar"><select id="officialGddType" aria-label="Filtrar por tipo de documento"></select><select id="officialGddDecade" aria-label="Filtrar por década"></select><select id="officialGddLang" aria-label="Filtrar por idioma"></select></div>
+    <div class="grid" id="officialGddGrid"></div>
+  </section>
   <section id="marketing">
     <p class="eyebrow">Arquivo · Divulgação indie</p>
     <h2>Marketing e lançamento</h2>
     <p class="sub">Wishlists, página da Steam, demo, trailer, GIFs e divulgação sem orçamento — em português ou com legendas em português.</p>
     <div class="grid" id="mktGrid"></div>
+  </section>
+
+  <section id="lancamento">
+    <p class="eyebrow">Arquivo · Caixa de ferramentas</p>
+    <h2>Lançamento: modelos prontos para usar</h2>
+    <p class="sub">GDD de uma página, pitch, press kit, página da Steam, plano de wishlist e orçamento. Abra, copie ou baixe em Markdown e adapte ao seu jogo.</p>
+    <input type="search" id="templateSearch" placeholder="Buscar modelo: pitch, press kit, Steam, orçamento…">
+    <div class="grid" id="templateGrid"></div>
   </section>
   <section id="otimizacao">
     <p class="eyebrow">Arquivo · Performance</p>
@@ -838,7 +881,7 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
     <p class="eyebrow">Arquivo · Produção</p>
     <h2>Ferramentas e assets gratuitos</h2>
     <p class="sub">Catálogo inicial só com opções gratuitas ou com plano gratuito real, sempre no site oficial. Confira a licença de cada asset antes de usar comercialmente.</p>
-    <div class="chips" id="toolChips"></div>
+    <input type="search" id="toolSearch" placeholder="Buscar ferramenta ou asset…"><div class="chips" id="toolChips"></div>
     <div class="grid" id="tools"></div>
   </section>
 
@@ -863,8 +906,8 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
 
   <section id="oportunidades">
     <p class="eyebrow">Arquivo · Portas abertas</p>
-    <h2>Oportunidades</h2>
-    <p class="sub">Game jams, editais, vagas e eventos. Começamos com as portas permanentes mais úteis; a lista curada cresce com o portal.</p>
+    <h2>Prazos e oportunidades</h2>
+    <p class="sub">Calendário de game jams, festivais, editais e portas permanentes, ordenado pelo vencimento. Salve na agenda, compartilhe o prazo e confira sempre as regras na página oficial.</p><input type="search" id="oppSearch" placeholder="Buscar jam, festival, edital…"><div class="chips" id="oppChips"></div>
     <div class="grid" id="opps"></div>
   </section>
 
@@ -874,7 +917,7 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
     <h2>Contatos: desenvolvedores, artistas e publishers</h2>
     <p class="sub">Contatos profissionais públicos, coletados de páginas oficiais, catálogos de associações e páginas de pitch: publishers brasileiras e estrangeiras, estúdios e equipes brasileiras, artistas e áudio. Só contato comercial divulgado publicamente — nada de e-mail ou telefone pessoal. Antes de enviar pitch, leia o que cada publisher pede: quase todas querem build jogável, trailer/GIF e pitch curto.</p>
     <input type="search" id="contactSearch" placeholder="Buscar por nome, país, gênero ou tipo…">
-    <div class="chips" id="contactChips"></div>
+    <div class="chips" id="contactChips"></div><div class="filterbar"><select id="contactGenre" aria-label="Filtrar contatos por gênero"></select><select id="contactPlatform" aria-label="Filtrar contatos por plataforma"></select><select id="contactStage" aria-label="Filtrar contatos por estágio do jogo"></select><select id="contactAccepts" aria-label="Filtrar contatos por tipo de abordagem"></select></div><p class="sub" id="contactFilterNote"></p>
     <div class="grid" id="contactGrid"></div>
   </section>
   <section id="sobre">
@@ -890,7 +933,7 @@ nav#nav button.active:focus-visible{outline:2px solid var(--blue);outline-offset
 <div class="reader" id="reader" onclick="if(event.target===this)closeReader()"><div class="readerbox"><button class="close" onclick="closeReader()">X fechar</button><div id="readerBody"></div></div></div>
 <footer>
   <div class="footlinks">
-    <button onclick="go('aprender')">Aprender</button>
+    <button onclick="go('aprender')">Trilhas</button><button onclick="go('biblioteca')">Minha biblioteca</button><button onclick="go('gdds-oficiais')">GDDs oficiais</button><button onclick="go('lancamento')">Lançamento</button><button onclick="go('oportunidades')">Prazos</button>
     <button onclick="go('indies')">Vitrine indie</button>
     <button onclick="go('sobre')">Sobre</button>
     <button onclick="go('tutoriais')">Tutoriais</button>
@@ -1082,6 +1125,56 @@ let PORTALS=[
 let CHECKS=["Protótipo divertido validado com playtest","Escopo fechado e lista de cortes feita","Página do jogo criada (itch.io e/ou Steam)","Trailer/GIFs de gameplay prontos","Build testada em máquina limpa","Preço e data definidos","Press kit simples pronto","Plano de divulgação da semana de lançamento","Backup do projeto e da build final"];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 let favs=store.get("favs",[]),seen=store.get("seen",[]),done=store.get("done",[]),onlyFavs=false,toolCat="Todas";
+let OFFICIAL_GDDS=[];
+let TEMPLATES=[{"body":"# GDD de uma página: [nome do jogo]\n\n## Fantasia central\nEm uma frase, o que o jogador sente e faz?\n\n## Público e plataformas\nQuem joga, onde joga e por quanto tempo por sessão?\n\n## Core loop\n1. O jogador faz...\n2. O jogo responde...\n3. O jogador ganha/perde...\n4. Ele decide...\n\n## Mecânicas essenciais\n- Mecânica 1:\n- Mecânica 2:\n- Mecânica 3:\n\n## Progressão\nComo o jogo muda do primeiro minuto até o final?\n\n## Direção visual e áudio\nReferências, paleta, câmera, interface e som.\n\n## Escopo fechado\nConteúdo obrigatório:\n- \n\nCortes explícitos:\n- \n\n## Protótipo que prova a ideia\nQual é a menor cena jogável que prova que o loop é divertido?\n\n## Riscos\n- Risco técnico:\n- Risco de design:\n- Como testar cedo:\n","cat":"Design","desc":"O documento mínimo para fechar ideia, core loop, escopo e cortes antes de produzir.","id":"gdd-uma-pagina","title":"GDD de uma página"},{"body":"# Pitch: [nome do jogo]\n\n## Gancho em uma frase\n[Nome] é um [gênero] em que [fantasia central], para [público], em [plataformas].\n\n## Por que agora\nMercado, comparáveis e o espaço que o jogo ocupa.\n\n## O jogo\n- Core loop:\n- Diferencial:\n- Duração e estrutura:\n- Estado atual: ideia / protótipo / demo / alfa / beta\n\n## Prova\n- Trailer ou GIF:\n- Build jogável:\n- Wishlists, seguidores ou testes:\n- Imprensa, festivais ou prêmios:\n\n## Equipe\nQuem faz o quê, experiência relevante e dedicação semanal.\n\n## Plano e orçamento\n- Marcos até o lançamento:\n- Valor procurado:\n- Uso do investimento:\n- Data alvo:\n\n## O que procuramos\nFinanciamento, porting, marketing, QA, localização, publicação ou combinação.\n\n## Contato\nNome, e-mail profissional, site e página do jogo.\n","cat":"Publisher","desc":"Estrutura de uma página para apresentar jogo, estágio, orçamento e o que você procura.","id":"pitch-publisher","title":"Pitch curto para publisher"},{"body":"Assunto: Pitch: [nome do jogo], [gênero] para [plataformas]\n\nOlá, equipe da [publisher].\n\nSou [nome], desenvolvedor de [nome do jogo], um [gênero] em que [gancho em uma frase].\n\nO projeto está em [estágio], com [demo/build jogável], lançamento alvo em [data] para [plataformas]. Hoje temos [wishlists/testes/festivais, se houver].\n\nTrailer: [link]\nBuild: [link]\nPitch deck: [link]\n\nProcuramos [financiamento, publicação, porting, marketing ou outro apoio]. O orçamento e o cronograma estão no deck.\n\nObrigado pelo tempo.\n[Nome]\n[Cargo ou estúdio]\n[Site]\n","cat":"Publisher","desc":"Mensagem curta para acompanhar build, trailer e pitch deck sem enrolação.","id":"email-pitch","title":"E-mail de pitch"},{"body":"# Press kit: [nome do jogo]\n\n## Página principal\n- [ ] Nome, logo e descrição de uma frase\n- [ ] Data, plataformas e preço\n- [ ] Desenvolvedor, país e contato de imprensa\n- [ ] Links da loja, site e redes\n\n## Mídia\n- [ ] Trailer oficial\n- [ ] GIFs de gameplay sem interface de edição\n- [ ] 8 a 12 screenshots em alta resolução\n- [ ] Key art horizontal e vertical\n- [ ] Logo com fundo transparente\n- [ ] Ícone do jogo\n\n## Texto pronto\n- [ ] Descrição curta, até 280 caracteres\n- [ ] Descrição longa\n- [ ] Lista de recursos\n- [ ] Histórico do estúdio\n- [ ] Citações e prêmios, se houver\n\n## Acesso\n- [ ] Como pedir chave ou build\n- [ ] Embargo, se existir\n- [ ] Perguntas frequentes\n- [ ] Arquivo ZIP com tudo\n","cat":"Imprensa","desc":"Tudo que jornalista, criador e festival precisam encontrar em menos de um minuto.","id":"press-kit-checklist","title":"Checklist de press kit"},{"body":"# Página da Steam: [nome do jogo]\n\n## Primeira impressão\n- [ ] Cápsula legível em tamanho pequeno\n- [ ] Nome do jogo claro na arte\n- [ ] Gênero reconhecível em 2 segundos\n- [ ] Trailer mostra gameplay nos primeiros 5 segundos\n\n## Página\n- [ ] Descrição curta com gancho e gênero\n- [ ] GIFs mostrando o core loop\n- [ ] Screenshots variadas, sem menus repetidos\n- [ ] Recursos e idiomas corretos\n- [ ] Tags coerentes com jogos comparáveis\n- [ ] Requisitos testados\n\n## Conversão\n- [ ] Botão de wishlist visível no material externo\n- [ ] Demo ou festival planejado\n- [ ] Atualizações com novidade real\n- [ ] Comunidade e suporte com responsáveis definidos\n\n## Antes de publicar\n- [ ] Revisão em português e inglês\n- [ ] Links funcionando\n- [ ] Preço regional conferido\n- [ ] Build e página apontando para o mesmo jogo\n","cat":"Steam","desc":"Cápsula, trailer, descrição, tags e demo conferidos antes de pedir wishlist.","id":"steam-pagina-checklist","title":"Checklist da página da Steam"},{"body":"# Plano de wishlist: 90 dias\n\n## Dias 1 a 15: fundação\n- Página da loja no ar\n- Cápsula e trailer curto\n- Lista de 30 comunidades e criadores do gênero\n- Um GIF forte do core loop\n\n## Dias 16 a 45: prova semanal\n- Um post visual por semana\n- Um devlog curto a cada duas semanas\n- Teste fechado com estranhos\n- Correção do maior problema encontrado\n\n## Dias 46 a 75: demo e alcance\n- Demo pública ou festival\n- Contato com criadores pequenos do gênero\n- Página de imprensa pronta\n- Coleta de e-mails ou seguidores fora da loja\n\n## Dias 76 a 90: conversão\n- Trailer final\n- Data ou janela de lançamento\n- Atualização grande na página\n- Revisão de preço, tags e descrição\n\n## Medir toda semana\n- Wishlists novas\n- Visitas na página\n- Conversão visita para wishlist\n- Post que mais trouxe clique\n- Próxima ação única da semana\n","cat":"Marketing","desc":"Calendário simples para transformar desenvolvimento em prova pública toda semana.","id":"plano-wishlist-90-dias","title":"Plano de wishlist em 90 dias"},{"body":"# Orçamento: [nome do jogo]\n\n| Item | Estimativa | Já gasto | Observação |\n|---|---:|---:|---|\n| Desenvolvimento |  |  | Horas e valor por hora |\n| Arte |  |  | Personagens, cenários, interface |\n| Áudio |  |  | Música, efeitos, implementação |\n| Ferramentas e licenças |  |  | Engine, plugins, software |\n| QA e testes |  |  | Aparelhos e testadores |\n| Localização |  |  | Por idioma e número de palavras |\n| Marketing |  |  | Arte, trailer, anúncios, festivais |\n| Taxas de loja e impostos |  |  | Conferir regra atual |\n| Reserva de emergência |  |  | 15% a 25% do total |\n| Total |  |  |  |\n\n## Conta de sobrevivência\n- Custo total:\n- Preço líquido estimado por cópia:\n- Cópias para empatar:\n- Wishlists necessárias pela conversão esperada:\n- Data limite para decidir cortar escopo:\n","cat":"Produção","desc":"Planilha em texto para separar custo, reserva e o valor mínimo que o projeto precisa recuperar.","id":"orcamento-simples","title":"Orçamento simples de jogo indie"}];
+let savedItems=store.get("savedItems",[]);
+let lastOpened=store.get("lastOpened",null);
+let chosenPath=store.get("chosenPath","unity-2d");
+let oppQuery="",oppFilter="Todos";
+let toolQuery="",hubQuery="",portalQuery="";
+let officialGddQuery="",officialGddType="Todos",officialGddDecade="Todas",officialGddLang="Todos";
+let templateQuery="";
+let contactGenre="Todos",contactPlatform="Todos",contactStage="Todos",contactAccepts="Todos";
+let SEARCH_RESULTS=[];
+const PATHS=[
+ {id:"unity-2d",title:"Unity 2D do zero",desc:"Primeiro jogo, fases, interface, visual e performance, na ordem de quem está começando.",steps:[
+  ["Primeiro jogo jogável","Saia do projeto vazio e termine um loop pequeno.",["unity","iniciante","primeiro jogo"]],
+  ["Fases e câmera 2D","Tilemaps, câmera e leitura de fase.",["unity","2d","tilemap","camera"]],
+  ["Interface do jogo","Menus, HUD e Canvas sem travar a tela.",["unity","ui","canvas","interface"]],
+  ["Visual com Shader Graph","Efeitos e materiais para dar identidade.",["unity","shader","materiais"]],
+  ["Performance na Unity","FPS estável antes de encher a cena.",["unity","performance","otimização","fps"]],
+  ["Demo e lançamento","Transforme o protótipo em página e wishlist.",["steam","demo","wishlist","lançamento"]]]},
+ {id:"pixel-art",title:"Pixel art no Aseprite",desc:"Desenho, pincel, sprites e animação para jogos 2D.",steps:[
+  ["Fundamentos no Aseprite","Ferramentas e pincel sem lutar com o programa.",["aseprite","pixel art","iniciante","pincel"]],
+  ["Sprites legíveis","Silhueta, cor e leitura em tamanho pequeno.",["aseprite","sprites","pixel art","desenho"]],
+  ["Animação de personagem","Andar, peso e ritmo quadro a quadro.",["aseprite","animação","personagem","andar"]],
+  ["Cenário e tiles","Do sprite solto para a fase montada.",["tilemap","2d","fases","pixel"]],
+  ["Direção visual","Concept, paleta e consistência.",["concept art","direção visual","paleta"]]]},
+ {id:"game-design",title:"Game design e GDD",desc:"Pilares, documento vivo, recompensas e decisões de escopo.",steps:[
+  ["Pilares de design","A frase que segura todas as decisões.",["pilares","game design","planejamento"]],
+  ["Escrever o GDD","Documento útil, não burocracia.",["gdd","documento","escrever"]],
+  ["Planejar como Sakurai","Escopo, hierarquia e recompensas.",["sakurai","planejamento","recompensas"]],
+  ["Resolver problemas de design","Casos reais e método de designer.",["gmtk","problemas","game design"]],
+  ["Estudar GDDs oficiais","Compare seu documento com jogos reais.",["gdd","documentos de design","especificação"]]]},
+ {id:"godot",title:"Godot na prática",desc:"Controller, efeitos, shaders e performance no Godot 4.",steps:[
+  ["Controller e movimento","Personagem suave e responsivo.",["godot","controller","movimento","3d"]],
+  ["VFX e partículas","Feedback visual sem pesar.",["godot","vfx","partículas","efeitos"]],
+  ["Shaders no Godot","Hit flash e efeitos de material.",["godot","shader","visual shaders"]],
+  ["Performance no Godot","Profiling e otimização.",["godot","performance","otimização","profiling"]]]},
+ {id:"blender-3d",title:"Blender e 3D para jogos",desc:"Modelagem, props low poly, materiais e otimização.",steps:[
+  ["Modelagem hard surface","Formas limpas para objetos e cenários.",["blender","modelagem","hard surface"]],
+  ["Props low poly","Assets leves com leitura forte.",["blender","low poly","props","fantasia"]],
+  ["Materiais e texturas","Superfície, cor e acabamento.",["blender","materiais","texturas","shader"]],
+  ["Otimizar o jogo 3D","FPS, LOD e custo de cena.",["otimização","performance","3d","fps"]]]},
+ {id:"lancamento",title:"Marketing e lançamento indie",desc:"Página da Steam, demo, trailer, imprensa e wishlist.",steps:[
+  ["Página que converte","Cápsula, descrição e tags.",["steam","página da loja","marketing"]],
+  ["Wishlists com método","Calendário e prova semanal.",["wishlist","steam","lançamento","planejamento"]],
+  ["Demo e Next Fest","Demo pronta para festival.",["demo","next fest","steam"]],
+  ["Trailer que vende o loop","Gancho rápido e gameplay claro.",["trailer","indie","edição"]],
+  ["Imprensa e press kit","Material pronto para jornalista e criador.",["imprensa","press kit","blogs"]],
+  ["Contatos e pitch","Publisher certo para o estágio do jogo.",["publisher","pitch","indie","marketing"]]]}
+];
+
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 // Player genérico: YouTube (id), ou embed validado de outra plataforma
@@ -1296,6 +1389,7 @@ function card(v){
 function openVideo(el,autoplay=true,scroll=true){
  if(el.querySelector("iframe")){addShareButton(el,VIDEO_INDEX[el.dataset.uid]);return}
  const v=VIDEO_INDEX[el.dataset.uid];if(!v)return;
+ if(v.id){lastOpened={id:v.id,at:Date.now()};store.set("lastOpened",lastOpened)}
  const tw=el.querySelector(".thumbwrap");if(!tw)return;
  tw.outerHTML=playerHtml(v,v.game||v.title,autoplay);
  el.classList.add("cinema");addShareButton(el,v);initYtPlayers();
@@ -1306,27 +1400,28 @@ let OTIM=[];let CONCEPTS=[],GDDS=[],MKT=[];
 function videoCount(){const n=a=>(a||[]).filter(v=>v&&(v.id||v.embed||v.video)).length;return VIDEOS.length+GDC.length+TUTS.length+n(OTIM)+n(CONCEPTS)+n(GDDS)+n(MKT)}
 function renderStats(){
  const el=document.getElementById("stats");if(!el)return;
- el.innerHTML=`<div class="stat"><b>${videoCount()}</b>vídeos no acervo</div><div class="stat"><b>${VIDEOS.length}</b>protótipos oficiais</div><div class="stat"><b>${GDC.length}</b>palestras da GDC</div><div class="stat"><b>${TUTS.length}</b>tutoriais oficiais</div><div class="stat"><b>${PORTALS.length}</b>fontes essenciais</div><div class="stat"><b>Diário</b>atualização às 11h</div>`;
+ const prazos30=OPPS.filter(o=>{const d=daysUntil(o.deadline);return d!==null&&d>=0&&d<=30}).length;
+ el.innerHTML=`<div class="stat"><b>${videoCount()}</b>vídeos no acervo</div><div class="stat"><b>${VIDEOS.length}</b>protótipos oficiais</div><div class="stat"><b>${GDC.length}</b>palestras da GDC</div><div class="stat"><b>${TUTS.length}</b>tutoriais oficiais</div><div class="stat"><b>${OFFICIAL_GDDS.length}</b>GDDs oficiais</div><div class="stat"><b>${prazos30}</b>prazos em 30 dias</div>`;
 }
 function openFeatured(){const c=document.querySelector("#featuredCard .card");if(!c)return;c.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>openVideo(c),350)}
 function toggleSearch(){const p=document.getElementById("searchPanel");p.classList.toggle("open");if(p.classList.contains("open"))document.getElementById("globalSearch").focus()}
 function globalSearch(q){
- const box=document.getElementById("searchResults");q=q.trim().toLowerCase();
- if(q.length<2){box.innerHTML="";return}
- const src=[["Protótipos","prototipos",VIDEOS],["GDC","gdc",GDC],["Tutoriais","tutoriais",TUTS.map(tutAsVideo)],["Otimização","otimizacao",OTIM],["Marketing","marketing",MKT],["Conceitos","conceitos",CONCEPTS],["GDD","gdd",GDDS]];
- let out=[];
- for(const [label,tab,list] of src){for(const v of list){const t=(v.game||v.title||"");if((t+" "+(v.studio||"")+" "+(v.desc||"")).toLowerCase().includes(q))out.push({label,tab,t});if(out.length>=8)break}if(out.length>=8)break}
- for(const c of CONTACTS){if(out.length>=8)break;if((c.name+" "+c.desc).toLowerCase().includes(q))out.push({label:"Contatos",tab:"contatos",t:c.name})}
- box.innerHTML=out.length?out.map(r=>`<button data-tab="${r.tab}" data-q="${esc(r.t)}"><span>${r.label}</span>${esc(r.t)}</button>`).join(""):`<button data-tab="" data-q=""><span>Busca</span>Nada encontrado para essa busca.</button>`;
- box.querySelectorAll("button[data-tab]").forEach(b=>b.onclick=()=>{
-  const tab=b.dataset.tab,title=b.dataset.q;if(!tab)return;
-  document.getElementById("searchPanel").classList.remove("open");
-  go(tab);
-  if(tab==="prototipos"){const i=document.getElementById("search");i.value=title;renderVideos(title)}
-  if(tab==="gdc"){const i=document.getElementById("gdcSearch");i.value=title;renderGdc(title)}
-  if(tab==="tutoriais"){const i=document.getElementById("tutSearch");i.value=title;tutQuery=title;renderTuts()}
-  if(tab==="contatos"){const i=document.getElementById("contactSearch");i.value=title;contactQuery=title;renderContacts()}
- });
+ const box=document.getElementById("searchResults");const query=normText(q.trim());
+ if(query.length<2){box.innerHTML="";SEARCH_RESULTS=[];return}
+ const entries=[];
+ const add=(label,tab,title,text,action)=>entries.push({label,tab,title,text:normText(title+" "+text),action});
+ for(const v of allVideoItems())add(v._label,v._tab,v.game||v.title,[v.studio,v.engine,v.desc,Array.isArray(v.tags)?v.tags.join(" "):v.tags].join(" "),()=>openWatchId(v.id));
+ for(const h of HUB)add("Matéria","inicio",h.title,[h.cat,h.src,h.body].join(" "),()=>{hubQuery=h.title;homeContentExpanded=true;renderHomeContent();go("inicio");setTimeout(()=>document.getElementById("homeContent")?.scrollIntoView({behavior:"smooth"}),200)});
+ for(const t of TOOLS)add("Ferramenta","ferramentas",t.name,t.cat+" "+t.desc,()=>{toolQuery=t.name;const i=document.getElementById("toolSearch");if(i)i.value=t.name;renderTools();go("ferramentas")});
+ for(const o of OPPS)add("Prazo","oportunidades",o.name,oppKind(o)+" "+o.desc+" "+(o.deadline||""),()=>{oppQuery=o.name;oppFilter="Todos";const i=document.getElementById("oppSearch");if(i)i.value=o.name;renderOpps();go("oportunidades")});
+ for(const c of CONTACTS)add("Contato","contatos",c.name,[c.cat,c.where,c.desc,...(c.genres||[]),...(c.platforms||[]),...(c.stage||[]),...(c.accepts||[])].join(" "),()=>{contactQuery=c.name;const i=document.getElementById("contactSearch");if(i)i.value=c.name;renderContacts();go("contatos")});
+ for(const x of PORTALS)add("Portal essencial","portais",x.name,x.cat+" "+x.desc,()=>{portalQuery=x.name;renderPortals();go("portais")});
+ for(const g of OFFICIAL_GDDS)add("GDD oficial","gdds-oficiais",g.game+": "+g.title,[g.studio,g.author,g.year,g.type,g.desc,g.lesson,(g.tags||[]).join(" ")].join(" "),()=>{officialGddQuery=g.game;const i=document.getElementById("officialGddSearch");if(i)i.value=g.game;renderOfficialGdds();go("gdds-oficiais")});
+ for(const t of TEMPLATES)add("Modelo","lancamento",t.title,t.cat+" "+t.desc+" "+t.body,()=>{templateQuery=t.title;const i=document.getElementById("templateSearch");if(i)i.value=t.title;renderTemplates();go("lancamento");setTimeout(()=>openTemplate(t.id),250)});
+ for(const p of PATHS)add("Trilha","aprender",p.title,p.desc+" "+p.steps.map(s=>s[0]+" "+s[1]).join(" "),()=>{choosePath(p.id);go("aprender")});
+ SEARCH_RESULTS=entries.filter(e=>e.text.includes(query)).slice(0,12);
+ box.innerHTML=SEARCH_RESULTS.length?SEARCH_RESULTS.map((r,i)=>`<button data-search-index="${i}"><span>${esc(r.label)}</span>${esc(r.title)}</button>`).join(""):`<button type="button"><span>Busca</span>Nada encontrado para essa busca.</button>`;
+ box.querySelectorAll("button[data-search-index]").forEach(b=>b.onclick=()=>{const r=SEARCH_RESULTS[Number(b.dataset.searchIndex)];document.getElementById("searchPanel").classList.remove("open");if(r)r.action()});
 }
 function renderHome(){
  renderStats();
@@ -1357,13 +1452,14 @@ function renderVideos(q=""){
   renderStats();
 }
 function setFavs(v){onlyFavs=v;renderVideos(document.getElementById("search").value)}
-function toggle(k,id){let a=store.get(k,[]);a=a.includes(id)?a.filter(x=>x!==id):[...a,id];store.set(k,a);favs=store.get("favs",[]);seen=store.get("seen",[]);const on=a.includes(id);document.querySelectorAll(`[data-toggle="${k}:${id}"]`).forEach(b=>{b.classList.toggle("on",on);b.textContent=k==="favs"?(on?"♥ Favorito":"♡ Favoritar"):"✓ Assistido"});const ff=document.getElementById("favFilter");if(ff)ff.innerHTML=`<button class="chip ${onlyFavs?"":"active"}" onclick="setFavs(false)">Todos (${VIDEOS.length})</button><button class="chip ${onlyFavs?"active":""}" onclick="setFavs(true)">★ Favoritos (${favs.length})</button>`;if(onlyFavs)renderVideos(document.getElementById("search").value)}
+function toggle(k,id){let a=store.get(k,[]);a=a.includes(id)?a.filter(x=>x!==id):[...a,id];store.set(k,a);favs=store.get("favs",[]);seen=store.get("seen",[]);const on=a.includes(id);document.querySelectorAll(`[data-toggle="${k}:${id}"]`).forEach(b=>{b.classList.toggle("on",on);b.textContent=k==="favs"?(on?"♥ Favorito":"♡ Favoritar"):"✓ Assistido"});const ff=document.getElementById("favFilter");if(ff)ff.innerHTML=`<button class="chip ${onlyFavs?"":"active"}" onclick="setFavs(false)">Todos (${VIDEOS.length})</button><button class="chip ${onlyFavs?"active":""}" onclick="setFavs(true)">★ Favoritos (${favs.length})</button>`;if(onlyFavs)renderVideos(document.getElementById("search").value);renderLibrary();if(document.getElementById("aprender")?.classList.contains("active"))renderPaths()}
 function guideHtml(g){return `<details class="guide"><summary><span>${esc(g.cat)}</span>${esc(g.title)}</summary>${g.body}</details>`}
 function renderTools(){
  const cats=["Todas",...new Set(TOOLS.map(t=>t.cat))];
  document.getElementById("toolChips").innerHTML=cats.map(c=>`<button class="chip ${c===toolCat?"active":""}" onclick="setToolCat('${c}')">${c}</button>`).join("");
- const list=TOOLS.filter(t=>toolCat==="Todas"||t.cat===toolCat);
- document.getElementById("tools").innerHTML=list.map(t=>`<article class="card"><div class="pad"><span class="cat">${esc(t.cat)}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><div class="actions"><a class="btn" href="${t.url}" target="_blank" rel="noopener">Abrir a ferramenta ↗</a></div></div></article>`).join("");
+ const q=normText(toolQuery);
+ const list=TOOLS.filter(t=>(toolCat==="Todas"||t.cat===toolCat)&&(!q||normText(t.name+" "+t.cat+" "+t.desc).includes(q)));
+ document.getElementById("tools").innerHTML=list.length?list.map(t=>{const slug=slugify(t.name);return `<article class="card" data-item-slug="${esc(slug)}"><div class="pad"><span class="cat">${esc(t.cat)}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><div class="actions"><a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">Abrir a ferramenta ↗</a>${savedButton("tool:"+slug,"Ferramenta",t.name,"ferramentas",slug,t.url)}</div></div></article>`}).join(""):"<p class='sub'>Nenhuma ferramenta encontrada.</p>";
 }
 function setToolCat(c){toolCat=c;renderTools()}
 function go(tab){
@@ -1373,6 +1469,7 @@ function go(tab){
   }
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===tab));
+  if(tab==="biblioteca")renderLibrary();if(tab==="aprender")renderPaths();if(tab==="oportunidades")renderOpps();if(tab==="gdds-oficiais")renderOfficialGdds();if(tab==="lancamento")renderTemplates();
   window.scrollTo({top:0,behavior:"smooth"});
   history.replaceState(null,"","#"+tab);
 }
@@ -1390,8 +1487,9 @@ let portalCat="Todas",likes=store.get("likes",[]);
 function renderPortals(){
   const cats=["Todas",...new Set(PORTALS.map(x=>x.cat))];
   document.getElementById("portalChips").innerHTML=cats.map(c=>`<button class="chip ${c===portalCat?"active":""}" onclick="setPortalCat('${c}')">${c}</button>`).join("");
-  const list=PORTALS.filter(x=>portalCat==="Todas"||x.cat===portalCat);
-  document.getElementById("portals").innerHTML=list.map(x=>`<article class="card"><div class="posthead"><div class="miniav">${esc(x.name[0])}</div><div><b>${esc(x.name)}</b><span>${esc(x.cat)}</span></div></div><div class="pad"><p>${esc(x.desc)}</p><div class="actions"><a class="btn" href="${x.url}" target="_blank" rel="noopener">Abrir o portal ↗</a></div></div></article>`).join("");
+ const q=normText(portalQuery);
+ const list=PORTALS.filter(x=>(portalCat==="Todas"||x.cat===portalCat)&&(!q||normText(x.name+" "+x.cat+" "+x.desc).includes(q)));
+ document.getElementById("portals").innerHTML=list.length?list.map(x=>{const slug=slugify(x.name);return `<article class="card" data-item-slug="${esc(slug)}"><div class="posthead"><div class="miniav">${esc(x.name[0])}</div><div><b>${esc(x.name)}</b><span>${esc(x.cat)}</span></div></div><div class="pad"><p>${esc(x.desc)}</p><div class="actions"><a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">Abrir o portal ↗</a>${savedButton("portal:"+slug,"Portal essencial",x.name,"portais",slug,x.url)}</div></div></article>`}).join(""):"<p class='sub'>Nenhum portal encontrado.</p>";
 }
 function setPortalCat(c){portalCat=c;renderPortals()}
 function like(id){likes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];store.set("likes",likes)}
@@ -1434,10 +1532,10 @@ function readPortal(i){const x=PORTALS[i];openReader(`<span class="cat">${esc(x.
 function readItem(kind,i){const x=kind==="tool"?TOOLS[i]:OPPS[i];openReader(`<span class="cat">${esc(x.cat)}</span><h2>${esc(x.name)}</h2><p><strong>${esc(x.desc)}</strong></p><p>Como usar no seu projeto:</p><ul><li>Comece pelo menor uso possível: um protótipo, um teste, uma página.</li><li>Confira licença e condições antes de uso comercial.</li><li>Anote o que funcionou no seu devlog.</li></ul><p>Conteúdo resumido aqui dentro para você decidir sem sair do portal.</p>`)}
 let homeContentExpanded=false;
 function renderHomeContent(){
- const items=homeContentExpanded?HUB:HUB.slice(0,6);
+ const q=normText(hubQuery);const filtered=q?HUB.filter(h=>normText(h.title+" "+h.cat+" "+h.src+" "+h.body).includes(q)):HUB;const items=homeContentExpanded||q?filtered:filtered.slice(0,6);
  document.getElementById("homeContent").innerHTML=items.map(h=>`<article class="hubitem"><span class="cat">${esc(h.cat)} · ${esc(h.src)}</span><h3>${esc(h.title)}</h3>${h.body}<p class="src">Fonte: ${esc(h.src)} · coletado em ${h.date.split("-").reverse().join("/")}</p>${h.url?`<p><a href="${h.url}" target="_blank" rel="noopener">Ler a publicação original na fonte ↗</a></p>`:""}</article>`).join("");
  const btn=document.getElementById("homeContentToggle");
- if(btn){btn.style.display=HUB.length>6?"":"none";btn.textContent=homeContentExpanded?"Mostrar menos":`Ver todos os conteúdos (${HUB.length})`;}
+ if(btn){btn.style.display=!hubQuery&&HUB.length>6?"":"none";btn.textContent=homeContentExpanded?"Mostrar menos":`Ver todos os conteúdos (${HUB.length})`;}
 }
 function toggleHomeContent(){homeContentExpanded=!homeContentExpanded;renderHomeContent();}
 renderHomeContent();
@@ -1511,17 +1609,206 @@ let contactCat="Todos",contactQuery="";
 function renderContacts(){
  const cats=["Todos",...new Set(CONTACTS.map(c=>c.cat))];
  document.getElementById("contactChips").innerHTML=cats.map(c=>`<button class="chip ${c===contactCat?"active":""}" onclick="setContactCat('${c}')">${c}</button>`).join("");
- const q=contactQuery.toLowerCase();
- const list=CONTACTS.filter(c=>(contactCat==="Todos"||c.cat===contactCat)&&(!q||(c.name+" "+c.where+" "+c.desc+" "+c.cat).toLowerCase().includes(q)));
- document.getElementById("contactGrid").innerHTML=list.length?list.map(c=>`<article class="card"><div class="pad"><span class="cat">${esc(c.cat)} · ${esc(c.where)}</span><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><p><strong>Contato:</strong> ${esc(c.contact)}</p><div class="actions"><a class="btn" href="${c.url}" target="_blank" rel="noopener">Abrir contato oficial ↗</a></div></div></article>`).join(""):"<p class='sub'>Nenhum contato encontrado.</p>";
+ fillSelect("contactGenre","Todos",contactValues("genres"),contactGenre);
+ fillSelect("contactPlatform","Todos",contactValues("platforms"),contactPlatform);
+ fillSelect("contactStage","Todos",contactValues("stage"),contactStage);
+ fillSelect("contactAccepts","Todos",contactValues("accepts"),contactAccepts);
+ const q=normText(contactQuery);
+ const list=CONTACTS.filter(c=>(contactCat==="Todos"||c.cat===contactCat)&&contactMatches(c,"genres",contactGenre)&&contactMatches(c,"platforms",contactPlatform)&&contactMatches(c,"stage",contactStage)&&contactMatches(c,"accepts",contactAccepts)&&(!q||normText(c.name+" "+c.where+" "+c.desc+" "+c.cat+" "+[...(c.genres||[]),...(c.platforms||[]),...(c.stage||[]),...(c.accepts||[])].join(" ")).includes(q)));
+ const note=document.getElementById("contactFilterNote");
+ if(note)note.textContent=`${list.length} de ${CONTACTS.length} contatos neste filtro. Gênero, plataforma e estágio só aparecem quando a fonte oficial sustenta a informação; a curadoria diária registra esses campos nos contatos novos.`;
+ document.getElementById("contactGrid").innerHTML=list.length?list.map(c=>{const slug=slugify(c.name);const tags=[...(c.genres||[]),...(c.platforms||[]),...(c.stage||[]),...(c.accepts||[])];return `<article class="card" data-item-slug="${esc(slug)}"><div class="pad"><span class="cat">${esc(c.cat)} · ${esc(c.where)}</span><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p>${tags.length?`<div class="docmeta">${tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<p><strong>Contato:</strong> ${esc(c.contact)}</p><div class="actions"><a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">Abrir contato oficial ↗</a>${savedButton("contact:"+slug,"Contato",c.name,"contatos",slug,c.url)}</div></div></article>`}).join(""):"<p class='sub'>Nenhum contato encontrado neste filtro.</p>";
 }
 function setContactCat(c){contactCat=c;renderContacts()}
 document.getElementById("contactSearch").addEventListener("input",e=>{contactQuery=e.target.value;renderContacts()});
 renderContacts();
 
+
+/* ===== Features 2026-12-28 ===== */
+function slugify(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function normText(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+function itemSlug(x){return x.id&&x.title?x.id:slugify(x.name||x.game||x.title||x.id)}
+function isSaved(key){return savedItems.some(x=>x.key===key)}
+function toggleSaved(key,type,title,tab,slug,url=""){
+ savedItems=isSaved(key)?savedItems.filter(x=>x.key!==key):[...savedItems,{key,type,title,tab,slug,url}];
+ store.set("savedItems",savedItems);renderLibrary();
+ document.querySelectorAll(`[data-save="${CSS.escape(key)}"]`).forEach(b=>{const on=isSaved(key);b.classList.toggle("on",on);b.textContent=on?"♥ Salvo":"♡ Salvar"});
+}
+function savedButton(key,type,title,tab,slug,url=""){const on=isSaved(key);return `<button data-save="${esc(key)}" class="${on?"on":""}" onclick='toggleSaved(${JSON.stringify(key)},${JSON.stringify(type)},${JSON.stringify(title)},${JSON.stringify(tab)},${JSON.stringify(slug)},${JSON.stringify(url)})'>${on?"♥ Salvo":"♡ Salvar"}</button>`}
+async function copyText(text,btn,label="✓ Copiado"){
+ let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+ if(!ok){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e){}ta.remove()}
+ if(btn){const old=btn.textContent;btn.textContent=ok?label:"Não consegui copiar";setTimeout(()=>btn.textContent=old,2200)}
+ return ok;
+}
+async function sharePortalItem(kind,slug,title,btn){
+ const param=kind==="opp"?"opp":kind==="gdd"?"gdd":"modelo";
+ const hash=kind==="opp"?"oportunidades":kind==="gdd"?"gdds-oficiais":"lancamento";
+ const url=`${location.origin}${location.pathname}?${param}=${encodeURIComponent(slug)}#${hash}`;
+ const data={title:title+" · Portal Gamedev",text:"Veja no Portal Gamedev: "+title,url};
+ if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==="AbortError")return}}
+ await copyText(url,btn,"✓ Link copiado");
+}
+function downloadText(filename,text,type="text/markdown;charset=utf-8"){
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function allVideoItems(){
+ const seenIds=new Set(),out=[];
+ for(const [list,label,tab] of watchSections())for(const raw of list){const v=raw&&raw.video?tutAsVideo(raw):raw;if(!v||!v.id||seenIds.has(v.id))continue;seenIds.add(v.id);out.push({...v,_label:label,_tab:tab})}
+ return out;
+}
+function videoById(id){return allVideoItems().find(v=>v.id===id)}
+function openWatchId(id){location.href=`${location.pathname}?v=${encodeURIComponent(id)}`}
+function pathVideos(path){
+ const pool=allVideoItems(),used=new Set();
+ return path.steps.map(([title,goal,terms])=>{
+  const scored=pool.map(v=>{const hay=normText([v.game,v.title,v.studio,v.engine,v.desc,Array.isArray(v.tags)?v.tags.join(" "):v.tags].join(" "));let score=0;for(const t of terms){const n=normText(t);if(hay.includes(n))score+=n.length>5?3:2}return{v,score}}).filter(x=>x.score>0&&!used.has(x.v.id)).sort((a,b)=>b.score-a.score).slice(0,3);
+  scored.forEach(x=>used.add(x.v.id));
+  return{title,goal,videos:scored.map(x=>x.v)};
+ });
+}
+function pathProgress(path){const steps=pathVideos(path);const ids=steps.flatMap(s=>s.videos.map(v=>v.id));const doneCount=ids.filter(id=>seen.includes(id)).length;return{steps,total:ids.length,done:doneCount,pct:ids.length?Math.round(doneCount/ids.length*100):0,next:steps.flatMap(s=>s.videos).find(v=>!seen.includes(v.id))}}
+function choosePath(id){chosenPath=id;store.set("chosenPath",id);renderPaths();document.getElementById("livePaths")?.scrollIntoView({behavior:"smooth",block:"start"})}
+function renderPaths(){
+ const chooser=document.getElementById("pathChooser"),box=document.getElementById("livePaths");if(!chooser||!box)return;
+ chooser.innerHTML=PATHS.map(p=>`<button class="chip ${p.id===chosenPath?"active":""}" onclick="choosePath('${p.id}')">${esc(p.title)}</button>`).join("");
+ const cards=PATHS.map(p=>{const pr=pathProgress(p);return `<article class="pathcard"><span class="meta">Trilha viva · ${pr.done}/${pr.total} assistidos</span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><div class="progress"><i style="width:${pr.pct}%"></i></div><p><strong>${pr.pct}%</strong> concluído${pr.next?` · próximo: ${esc(pr.next.game||pr.next.title)}`:" · trilha concluída"}</p><div class="actions"><button class="btn primary" onclick="choosePath('${p.id}')">${p.id===chosenPath?"Trilha aberta":"Abrir trilha"}</button>${pr.next?`<button onclick="openWatchId('${pr.next.id}')">Continuar</button>`:""}</div></article>`}).join("");
+ const path=PATHS.find(p=>p.id===chosenPath)||PATHS[0],pr=pathProgress(path);
+ box.innerHTML=`<div class="pathgrid">${cards}</div><div class="sechead"><div><p class="eyebrow">Agora · ${esc(path.title)}</p><h2>Próximos passos</h2><p>${pr.done} de ${pr.total} vídeos assistidos. Marque “Assistido” no cartão e a trilha avança sozinha.</p></div>${pr.next?`<button class="vertudo" onclick="openWatchId('${pr.next.id}')">Continuar de onde parei</button>`:""}</div><div class="pathsteps">${pr.steps.map((s,i)=>`<div class="pathstep"><h3>${String(i+1).padStart(2,"0")} · ${esc(s.title)}</h3><p>${esc(s.goal)}</p><div class="grid">${s.videos.length?s.videos.map(card).join(""):"<p class='sub'>A curadoria ainda não trouxe vídeo para este passo.</p>"}</div></div>`).join("")}</div>`;
+}
+function renderLibrary(){
+ const box=document.getElementById("libraryBox");if(!box)return;
+ const favVideos=favs.map(videoById).filter(Boolean),seenVideos=seen.map(videoById).filter(Boolean);
+ const last=lastOpened?videoById(lastOpened.id||lastOpened):null;
+ const pathCards=PATHS.map(p=>{const pr=pathProgress(p);return `<article class="pathcard"><span class="meta">${pr.done}/${pr.total} assistidos</span><h3>${esc(p.title)}</h3><div class="progress"><i style="width:${pr.pct}%"></i></div><div class="actions"><button onclick="choosePath('${p.id}');go('aprender')">Abrir trilha</button>${pr.next?`<button onclick="openWatchId('${pr.next.id}')">Continuar</button>`:""}</div></article>`}).join("");
+ box.innerHTML=`
+ ${last?`<h2>Continuar assistindo</h2><div class="grid">${card(last)}</div>`:""}
+ <h2>Suas trilhas</h2><div class="pathgrid">${pathCards}</div>
+ <h2>Favoritos (${favVideos.length})</h2>${favVideos.length?`<div class="grid">${favVideos.map(card).join("")}</div>`:"<div class='empty'>Nenhum vídeo favoritado ainda. Toque em Favoritar em qualquer cartão e ele aparece aqui.</div>"}
+ <h2>Assistidos (${seenVideos.length})</h2>${seenVideos.length?`<div class="grid">${seenVideos.slice(0,24).map(card).join("")}</div>`:"<div class='empty'>Nenhum vídeo marcado como assistido ainda.</div>"}
+ <h2>Salvos do portal (${savedItems.length})</h2>${savedItems.length?`<div class="savedlist">${savedItems.map(x=>`<div class="saveditem"><div><span class="cat">${esc(x.type)}</span><h3>${esc(x.title)}</h3></div><div class="actions"><button onclick="go('${esc(x.tab)}')">Abrir</button>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">Fonte ↗</a>`:""}<button onclick='toggleSaved(${JSON.stringify(x.key)},${JSON.stringify(x.type)},${JSON.stringify(x.title)},${JSON.stringify(x.tab)},${JSON.stringify(x.slug)},${JSON.stringify(x.url||"")})'>Remover</button></div></div>`).join("")}</div>`:"<div class='empty'>Prazos, contatos, modelos e GDDs oficiais salvos aparecem aqui.</div>"}`;
+}
+function parseDateOnly(v){if(!v)return null;const d=new Date(v+"T12:00:00");return isNaN(d)?null:d}
+function daysUntil(v){const d=parseDateOnly(v);if(!d)return null;const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());const target=new Date(d.getFullYear(),d.getMonth(),d.getDate());return Math.round((target-today)/86400000)}
+function fmtDate(v){const d=parseDateOnly(v);return d?d.toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"}):"sem data fechada"}
+function oppKind(o){return o.kind||o.cat||"Oportunidade"}
+function oppBadge(o){
+ const days=daysUntil(o.deadline);
+ if(days===null)return `<span class="deadlinebadge">${o.permanent?"Porta permanente":"Data a confirmar"}</span>`;
+ if(days<0)return `<span class="deadlinebadge expired">Venceu em ${fmtDate(o.deadline)}</span>`;
+ if(days===0)return `<span class="deadlinebadge urgent">Vence hoje</span>`;
+ if(days===1)return `<span class="deadlinebadge urgent">Vence amanhã</span>`;
+ if(days<=7)return `<span class="deadlinebadge urgent">Faltam ${days} dias</span>`;
+ if(days<=30)return `<span class="deadlinebadge soon">Faltam ${days} dias</span>`;
+ return `<span class="deadlinebadge">Fecha em ${fmtDate(o.deadline)}</span>`;
+}
+function calendarLinks(o){
+ if(!o.deadline)return"";
+ const start=o.deadline.replaceAll("-","");const endDate=parseDateOnly(o.deadline);endDate.setDate(endDate.getDate()+1);const end=endDate.toISOString().slice(0,10).replaceAll("-","");
+ const text=encodeURIComponent("Prazo: "+o.name),details=encodeURIComponent((o.desc||"")+"\n\nConfira as regras: "+(o.url||""));
+ const google=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${start}/${end}&details=${details}`;
+ return `<a class="btn" href="${google}" target="_blank" rel="noopener">Google Agenda</a><button onclick='downloadIcs(${JSON.stringify(o.name)},${JSON.stringify(o.deadline)},${JSON.stringify(o.desc||"")},${JSON.stringify(o.url||"")})'>Baixar .ics</button>`;
+}
+function downloadIcs(name,deadline,desc,url){
+ const start=deadline.replaceAll("-","");const endDate=parseDateOnly(deadline);endDate.setDate(endDate.getDate()+1);const end=endDate.toISOString().slice(0,10).replaceAll("-","");
+ const clean=v=>String(v||"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
+ downloadText(slugify(name)+".ics",`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Portal Gamedev//Prazos//PT-BR\r\nBEGIN:VEVENT\r\nUID:${slugify(name)}@portal-gamedev\r\nDTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").split(".")[0]}Z\r\nDTSTART;VALUE=DATE:${start}\r\nDTEND;VALUE=DATE:${end}\r\nSUMMARY:${clean("Prazo: "+name)}\r\nDESCRIPTION:${clean(desc+" Confira as regras: "+url)}\r\nURL:${url}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`,"text/calendar;charset=utf-8");
+}
+function oppCard(o){
+ const slug=itemSlug(o),key="opp:"+slug;
+ return `<article class="card" data-item-slug="${esc(slug)}"><div class="pad"><span class="cat">${esc(oppKind(o))}</span>${oppBadge(o)}<h3>${esc(o.name)}</h3><p>${esc(o.desc||"")}</p><p><strong>Prazo:</strong> ${fmtDate(o.deadline)}${o.timezone?` · ${esc(o.timezone)}`:""}${o.startDate?`<br><strong>Começa:</strong> ${fmtDate(o.startDate)}`:""}</p><div class="actions"><a class="btn primary" href="${esc(o.url||"#")}" target="_blank" rel="noopener">Abrir oficial ↗</a>${calendarLinks(o)}${savedButton(key,"Prazo",o.name,"oportunidades",slug,o.url||"")}<button onclick='sharePortalItem("opp",${JSON.stringify(slug)},${JSON.stringify(o.name)},this)'>↗ Compartilhar</button></div></div></article>`;
+}
+function sortedOpps(){return [...OPPS].sort((a,b)=>{const da=a.deadline||"9999-12-31",db=b.deadline||"9999-12-31";return da.localeCompare(db)})}
+function renderOpps(){
+ const grid=document.getElementById("opps"),chips=document.getElementById("oppChips");if(!grid)return;
+ const filters=["Todos","Esta semana","Este mês","Game jams","Festivais e editais","Permanentes","Vencidas"];
+ if(chips)chips.innerHTML=filters.map(f=>`<button class="chip ${oppFilter===f?"active":""}" onclick="setOppFilter('${f}')">${f}</button>`).join("");
+ const q=normText(oppQuery);
+ const list=sortedOpps().filter(o=>{
+  const days=daysUntil(o.deadline),kind=normText(oppKind(o));
+  if(q&&!normText(o.name+" "+o.desc+" "+oppKind(o)).includes(q))return false;
+  if(oppFilter==="Esta semana")return days!==null&&days>=0&&days<=7;
+  if(oppFilter==="Este mês")return days!==null&&days>=0&&days<=30;
+  if(oppFilter==="Game jams")return kind.includes("jam")&&(days===null||days>=0);
+  if(oppFilter==="Festivais e editais")return /(festival|edital|premio|prêmio)/.test(kind)&&(days===null||days>=0);
+  if(oppFilter==="Permanentes")return !o.deadline;
+  if(oppFilter==="Vencidas")return days!==null&&days<0;
+  return days===null||days>=0;
+ });
+ grid.innerHTML=list.length?list.map(oppCard).join(""):"<p class='sub'>Nenhum prazo encontrado neste filtro.</p>";
+ const home=document.getElementById("homeDeadlines");
+ if(home)home.innerHTML=sortedOpps().filter(o=>{const d=daysUntil(o.deadline);return d!==null&&d>=0}).slice(0,4).map(oppCard).join("");
+ highlightQueryItem();
+}
+function setOppFilter(f){oppFilter=f;renderOpps()}
+function renderTemplates(){
+ const grid=document.getElementById("templateGrid");if(!grid)return;
+ const q=normText(templateQuery);
+ const list=TEMPLATES.filter(t=>!q||normText(t.title+" "+t.cat+" "+t.desc+" "+t.body).includes(q));
+ grid.innerHTML=list.length?list.map(t=>{const key="template:"+t.id;return `<article class="card" data-item-slug="${esc(t.id)}"><div class="pad"><span class="cat">${esc(t.cat)} · Modelo</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p><div class="actions"><button class="btn primary" onclick="openTemplate('${esc(t.id)}')">Abrir modelo</button><button onclick='copyTemplate(${JSON.stringify(t.id)},this)'>Copiar</button><button onclick='downloadTemplate(${JSON.stringify(t.id)})'>Baixar .md</button>${savedButton(key,"Modelo",t.title,"lancamento",t.id)}<button onclick='sharePortalItem("template",${JSON.stringify(t.id)},${JSON.stringify(t.title)},this)'>↗ Compartilhar</button></div></div></article>`}).join(""):"<p class='sub'>Nenhum modelo encontrado.</p>";
+ highlightQueryItem();
+}
+function templateById(id){return TEMPLATES.find(t=>t.id===id)}
+function openTemplate(id){const t=templateById(id);if(!t)return;openReader(`<span class="cat">${esc(t.cat)} · Modelo do Portal Gamedev</span><h2>${esc(t.title)}</h2><p>${esc(t.desc)}</p><div class="templatebody">${esc(t.body)}</div><div class="actions" style="margin-top:14px"><button class="btn primary" onclick='copyTemplate(${JSON.stringify(id)},this)'>Copiar modelo</button><button onclick='downloadTemplate(${JSON.stringify(id)})'>Baixar .md</button></div>`)}
+function copyTemplate(id,btn){const t=templateById(id);if(t)copyText(t.body,btn,"✓ Modelo copiado")}
+function downloadTemplate(id){const t=templateById(id);if(t)downloadText(t.id+".md",t.body)}
+function officialGddCard(g){
+ const slug=g.id||slugify(g.game+" "+g.title),key="gdd:"+slug;
+ const doc=g.documentUrl||g.sourceUrl||"#";
+ return `<article class="card" data-item-slug="${esc(slug)}"><div class="pad"><span class="cat">${esc(g.type||"Documento oficial")} · ${esc(g.year||"")}</span><h3>${esc(g.game)}: ${esc(g.title)}</h3><div class="docmeta"><span>${esc(g.studio||"")}</span>${g.author?`<span>${esc(g.author)}</span>`:""}<span>${esc(g.lang||"")}</span><span>${esc(g.format||"Documento")}</span></div><p>${esc(g.desc||"")}</p><p><strong>Lição para indie:</strong> ${esc(g.lesson||"")}</p><p><strong>Por que é oficial:</strong> ${esc(g.provenance||"Fonte oficial creditada.")}</p><div class="actions"><a class="btn primary" href="${esc(doc)}" target="_blank" rel="noopener">Ler documento ↗</a>${g.sourceUrl&&g.sourceUrl!==doc?`<a class="btn" href="${esc(g.sourceUrl)}" target="_blank" rel="noopener">Fonte: ${esc(g.sourceName||"oficial")} ↗</a>`:""}${savedButton(key,"GDD oficial",g.game+": "+g.title,"gdds-oficiais",slug,doc)}<button onclick='sharePortalItem("gdd",${JSON.stringify(slug)},${JSON.stringify(g.game+": "+g.title)},this)'>↗ Compartilhar</button></div></div></article>`;
+}
+function fillSelect(id,label,values,current){
+ const el=document.getElementById(id);if(!el)return;
+ el.innerHTML=`<option value="${esc(label)}">${esc(label)}</option>`+values.map(v=>`<option value="${esc(v)}" ${v===current?"selected":""}>${esc(v)}</option>`).join("");
+ el.value=current;
+}
+function renderOfficialGdds(){
+ const grid=document.getElementById("officialGddGrid");if(!grid)return;
+ const types=[...new Set(OFFICIAL_GDDS.map(g=>g.type).filter(Boolean))].sort();
+ const decades=[...new Set(OFFICIAL_GDDS.map(g=>g.year?Math.floor(Number(g.year)/10)*10+"s":null).filter(Boolean))].sort();
+ const langs=[...new Set(OFFICIAL_GDDS.map(g=>g.lang).filter(Boolean))].sort();
+ fillSelect("officialGddType","Todos",types,officialGddType);fillSelect("officialGddDecade","Todas",decades,officialGddDecade);fillSelect("officialGddLang","Todos",langs,officialGddLang);
+ const q=normText(officialGddQuery);
+ const list=[...OFFICIAL_GDDS].sort((a,b)=>Number(b.year||0)-Number(a.year||0)).filter(g=>{
+  const decade=g.year?Math.floor(Number(g.year)/10)*10+"s":"";
+  return(!q||normText([g.game,g.title,g.studio,g.author,g.year,g.desc,g.lesson,(g.tags||[]).join(" ")].join(" ")).includes(q))&&(officialGddType==="Todos"||g.type===officialGddType)&&(officialGddDecade==="Todas"||decade===officialGddDecade)&&(officialGddLang==="Todos"||g.lang===officialGddLang);
+ });
+ grid.innerHTML=list.length?list.map(officialGddCard).join(""):"<p class='sub'>Nenhum GDD oficial encontrado neste filtro. A curadoria diária continua buscando documentos com origem comprovada.</p>";
+ highlightQueryItem();
+}
+function contactValues(field){const counts={};for(const c of CONTACTS)for(const v of(c[field]||[]))counts[v]=(counts[v]||0)+1;return Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([v,n])=>v)}
+function contactMatches(c,field,value){if(value==="Todos")return true;const vals=(c[field]||[]).map(normText);return vals.includes(normText(value))||vals.includes("qualquer")}
+function highlightQueryItem(){
+ const params=new URLSearchParams(location.search);
+ const slug=params.get("opp")||params.get("gdd")||params.get("modelo");if(!slug)return;
+ const el=document.querySelector(`[data-item-slug="${CSS.escape(slug)}"]`);if(!el)return;
+ el.classList.add("highlighted");
+}
+function openQueryItem(){
+ const params=new URLSearchParams(location.search);
+ if(params.get("opp"))go("oportunidades");
+ else if(params.get("gdd"))go("gdds-oficiais");
+ else if(params.get("modelo"))go("lancamento");
+ else return;
+ setTimeout(()=>{highlightQueryItem();document.querySelector(".highlighted")?.scrollIntoView({behavior:"smooth",block:"center"})},250);
+}
+
+renderOpps();renderPaths();renderLibrary();renderTemplates();renderOfficialGdds();
+document.getElementById("oppSearch")?.addEventListener("input",e=>{oppQuery=e.target.value;renderOpps()});
+document.getElementById("toolSearch")?.addEventListener("input",e=>{toolQuery=e.target.value;renderTools()});
+document.getElementById("officialGddSearch")?.addEventListener("input",e=>{officialGddQuery=e.target.value;renderOfficialGdds()});
+document.getElementById("officialGddType")?.addEventListener("change",e=>{officialGddType=e.target.value;renderOfficialGdds()});
+document.getElementById("officialGddDecade")?.addEventListener("change",e=>{officialGddDecade=e.target.value;renderOfficialGdds()});
+document.getElementById("officialGddLang")?.addEventListener("change",e=>{officialGddLang=e.target.value;renderOfficialGdds()});
+document.getElementById("templateSearch")?.addEventListener("input",e=>{templateQuery=e.target.value;renderTemplates()});
+document.getElementById("contactGenre")?.addEventListener("change",e=>{contactGenre=e.target.value;renderContacts()});
+document.getElementById("contactPlatform")?.addEventListener("change",e=>{contactPlatform=e.target.value;renderContacts()});
+document.getElementById("contactStage")?.addEventListener("change",e=>{contactStage=e.target.value;renderContacts()});
+document.getElementById("contactAccepts")?.addEventListener("change",e=>{contactAccepts=e.target.value;renderContacts()});
 const start=location.hash.replace("#","");
 if(watchActive)renderWatch();
 else if(start&&document.getElementById(start))go(start);
+openQueryItem();
 
 // Conteúdo via API (Cloudflare Worker, gratuito).
 // Ao abrir: mostra o cache local (ou o embutido) na hora e verifica a API
@@ -1541,7 +1828,7 @@ function renderAll(){
  document.getElementById("trail").innerHTML=TRAIL.map(([t,d])=>`<div class="step"><h3>${t}</h3><p>${d}</p></div>`).join("");
  document.getElementById("areas").innerHTML=AREAS.map(([t,d])=>`<article class="card"><div class="pad"><span class="cat">Área</span><h3>${t}</h3><p>${d}</p></div></article>`).join("");
  document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="check(${i},this.checked)"><span>${c}</span></label>`).join("");
- document.getElementById("opps").innerHTML=OPPS.map(o=>`<article class="card"><div class="pad"><span class="cat">${esc(o.cat)}</span><h3>${esc(o.name)}</h3><p>${esc(o.desc)}</p><div class="actions"><a class="btn" href="${o.url}" target="_blank" rel="noopener">Abrir ↗</a></div></div></article>`).join("");
+ renderOpps();renderPaths();renderLibrary();renderTemplates();renderOfficialGdds();
   renderHomeContent();
  document.getElementById("otimGrid").innerHTML=OTIM.map(mediaCard).join("");
  document.getElementById("conceptGrid").innerHTML=CONCEPTS.map(mediaCard).join("");
@@ -1568,6 +1855,8 @@ function applyPortalData(d){
  if(Array.isArray(d.mkt)&&d.mkt.length)MKT=d.mkt;
  if(Array.isArray(d.otimizacao))OTIM=d.otimizacao;
  if(Array.isArray(d.contacts)&&d.contacts.length)CONTACTS=d.contacts;
+ if(Array.isArray(d.officialGdds))OFFICIAL_GDDS=d.officialGdds;
+ if(Array.isArray(d.templates)&&d.templates.length)TEMPLATES=d.templates;
  return true;
 }
 // Cache local imediato: se existir, já é o conteúdo da API da última visita.
